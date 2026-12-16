@@ -116,6 +116,32 @@ function megaPanel(item) {
   </div>
 </div>`;
 }
+/* "Magasins" drop-down: same panel as the room mega menus, one column per city (real addresses from SITE.stores) */
+const mapsUrl = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Mobilia ${s.address}, ${s.city}, Maroc`)}`;
+function storesPanel() {
+  const cities = [...new Set(SITE.stores.map(s => s.city))];
+  const groups = cities.map(c => `<div class="mega__group">
+      <h3 class="label">${esc(c)}</h3>
+      <ul class="mega__list mega__list--stores" role="list">${SITE.stores.filter(s => s.city === c).map(s => `<li>
+        <a href="${s.page || 'index.html#magasins'}"${s.page ? ' target="_blank" rel="noopener"' : ''}>${esc(s.name)}<span>${esc(s.tag)}</span></a>
+        <p class="mega__store-meta">${esc(s.address)}<br>${s.phones.map(t => `<a href="tel:+212${t.replace(/\s/g, '').replace(/^0/, '')}">${esc(t)}</a>`).join(' · ')}
+          · <a href="${mapsUrl(s)}" target="_blank" rel="noopener">Itinéraire</a></p>
+      </li>`).join('')}</ul>
+    </div>`).join('');
+  return `<div class="mega mega--stores" id="mega-stores" role="region" aria-label="Nos magasins">
+  <div class="container mega__inner">
+    <div class="mega__groups mega__groups--stores">
+      ${groups}
+      <div class="mega__all"><a class="link-arrow" href="index.html#magasins">Tous nos magasins ${icon('arrow', 'i-arrow')}</a></div>
+    </div>
+    <div class="mega__contact">
+      <span class="label muted">Une question avant de venir ?</span>
+      <a class="mega__feature-title" href="tel:${SITE.phone.tel}">${esc(SITE.phone.label)}</a>
+      <a class="btn btn--wa btn--sm" href="${wa('Bonjour Mobilia, je souhaite passer dans un de vos magasins.')}" target="_blank" rel="noopener" data-wa-context="stores-menu">${icon('whatsapp', 'wa-icon')}Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</div>`;
+}
 function header() {
   const nav = DB.nav.map(item => item.groups
     ? `<li class="nav__item"><button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-${item.id}">${esc(item.label)}</button>${megaPanel(item)}</li>`
@@ -123,10 +149,10 @@ function header() {
   return `<header class="header" data-header>
   <div class="container header__inner">
     <button class="icon-btn header__menu" type="button" data-open="mnav" aria-label="Menu" aria-controls="mnav">${icon('menu')}</button>
-    <a class="header__logo" href="index.html" aria-label="Mobilia Home — accueil"><img src="${LOGO}" alt="Mobilia Home" width="600" height="236"></a>
+    <a class="header__logo" href="index.html" aria-label="Mobilia Home — accueil"><img src="${LOGO}" alt="Mobilia Home" width="900" height="355"></a>
     <nav class="header__nav" aria-label="Navigation principale"><ul class="nav" role="list">${nav}</ul></nav>
     <div class="header__utils">
-      <a class="header__text-link" href="index.html#magasins">${icon('pin')}Magasins</a>
+      <div class="nav__item header__stores"><button class="nav__link header__text-link" type="button" aria-expanded="false" aria-controls="mega-stores">${icon('pin')}Magasins</button>${storesPanel()}</div>
       <button class="icon-btn" type="button" data-open="search" aria-label="Rechercher" aria-controls="search">${icon('search')}</button>
       <a class="icon-btn header__util--desktop" href="${SITE.shopUrl}/account" aria-label="Mon compte">${icon('user')}</a>
       <a class="icon-btn header__util--desktop" href="collection.html?list=favoris" aria-label="Favoris">${icon('heart')}<span class="count" data-wish-count></span></a>

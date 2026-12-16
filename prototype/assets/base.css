@@ -7,6 +7,8 @@
   --taupe: #6C625B;
   --saffron: #F0BA16;
   --saffron-deep: #C99500;
+  --chocolate: #4E2A1E;     /* logo brown — hero banner */
+  --gold: #D9A926;          /* logo gold, lifted for contrast on chocolate */
 
   /* Neutrals */
   --ink: #24201D;
@@ -41,7 +43,7 @@
   --fs-small: .875rem;
   --fs-label: .75rem;
   --fs-price: 1.0625rem;
-  --fs-nav: .9375rem;
+  --fs-nav: 1.0625rem;
 
   /* Spacing scale (4px base) */
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
@@ -60,11 +62,11 @@
   --t: .45s;
   --t-slow: .9s;
 
-  --header-h: 72px;
+  --header-h: 88px;
   --announce-h: 36px;
 }
 
-@media (max-width: 1023px) { :root { --header-h: 60px; } }
+@media (max-width: 1023px) { :root { --header-h: 64px; } }
 
 /* --- Reset ------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }

@@ -21,6 +21,10 @@
     "main_nav": "Navigation principale",
     "see_all": "Tout l’univers {{ name }}",
     "stores": "Magasins",
+    "stores_all": "Tous nos magasins",
+    "stores_question": "Une question avant de venir ?",
+    "stores_whatsapp": "Écrire sur WhatsApp",
+    "stores_message": "Bonjour Mobilia, je souhaite passer dans un de vos magasins.",
     "account": "Mon compte",
     "advice_whatsapp": "Conseil déco sur WhatsApp"
   },
