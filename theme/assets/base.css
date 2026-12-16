@@ -63,10 +63,10 @@
   --t-slow: .9s;
 
   --header-h: 88px;
-  --announce-h: 36px;
+  --announce-h: 46px;
 }
 
-@media (max-width: 1023px) { :root { --header-h: 64px; } }
+@media (max-width: 1023px) { :root { --header-h: 64px; --announce-h: 42px; } }
 
 /* --- Reset ------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
