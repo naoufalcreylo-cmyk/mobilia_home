@@ -36,6 +36,7 @@ const NAV = [
   { id: 'jardin', label: 'Jardin', link: 'espace-dexterieur' },
   { id: 'packs', label: 'Packs', link: 'packs' },
   { id: 'outlet', label: 'Outlet', link: 'outlet-roches-noires' },
+  { id: 'office', label: 'Office', url: 'https://www.mobiliaoffice.ma' },
 ];
 
 // Primary category = first match in this specificity order (singular labels for cards).

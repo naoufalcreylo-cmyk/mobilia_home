@@ -13,9 +13,10 @@ export function badges(p) {
   return b.join('');
 }
 
+/* Rule: a reduced price is red, bold and larger than the struck-through price */
 export function priceHtml(p, { showOff = true } = {}) {
   const off = pct(p);
-  return `<span class="price">${money(p.p)}</span>` +
+  return `<span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p)}</span>` +
     (p.cp ? `<s class="price price--compare"><span class="visually-hidden">Prix initial </span>${money(p.cp)}</s>` : '') +
     (showOff && off >= 5 ? `<span class="card__off">−${off}&nbsp;%</span>` : '');
 }
@@ -44,11 +45,10 @@ export function card(p, o = {}) {
     ${p.a ? `<button class="card__quick" type="button" data-quick="${esc(p.h)}">${icon('eye')}Aperçu rapide</button>` : ''}
   </div>
   <div class="card__body">
-    <p class="card__cat label">${esc(p.c)}</p>
     <h3 class="card__title"><a href="${productUrl(p)}">${esc(p.n)}</a></h3>
     ${p.tl && !o.compact ? `<p class="card__tl">${esc(p.tl)}</p>` : ''}
-    ${p.d ? `<p class="card__dims">${esc(p.d)}</p>` : ''}
     <p class="card__price">${priceHtml(p)}</p>
+    ${p.cp > p.p ? `<p class="card__save">Économisez ${money(p.cp - p.p)}</p>` : ''}
   </div>
 </article>`;
 }

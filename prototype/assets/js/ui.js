@@ -51,17 +51,14 @@ function announcement() {
   const msgs = SITE.announcements
     .filter(m => !m.text.includes('{superDealsMax}') || max >= 10)
     .map(m => ({ ...m, text: m.text.replace('{superDealsMax}', max) }));
+  const many = msgs.length > 1;
   return `<div class="announce" role="region" aria-label="Annonces">
   <div class="container announce__inner">
-    <button class="announce__nav" type="button" data-ann="-1" aria-label="Annonce précédente">${icon('chev-l')}</button>
+    ${many ? `<button class="announce__nav" type="button" data-ann="-1" aria-label="Annonce précédente">${icon('chev-l')}</button>` : ''}
     <div class="announce__track" aria-live="polite">
       ${msgs.map((m, i) => `<p class="announce__msg${i ? '' : ' is-active'}"${i ? ' aria-hidden="true"' : ''}><a href="${m.href}"${i ? ' tabindex="-1"' : ''}>${m.text}</a></p>`).join('')}
     </div>
-    <button class="announce__nav" type="button" data-ann="1" aria-label="Annonce suivante">${icon('chev-r')}</button>
-    <div class="announce__side">
-      <a href="index.html#magasins">Nos magasins</a>
-      <a href="tel:${SITE.phone.tel}">${SITE.phone.label}</a>
-    </div>
+    ${many ? `<button class="announce__nav" type="button" data-ann="1" aria-label="Annonce suivante">${icon('chev-r')}</button>` : ''}
   </div>
 </div>`;
 }
@@ -84,7 +81,6 @@ function bindAnnouncement() {
 /* ---------------------------------------------------------------------- */
 /* Header + mega menu                                                      */
 /* ---------------------------------------------------------------------- */
-const colCount = h => DB.cols.get(h)?.n ?? 0;
 /* Clean merchandising label for a collection (nav label first, then the Shopify title) */
 export function colLabel(h) {
   for (const n of DB.nav) { if (n.link === h) return n.label; for (const g of n.groups || []) for (const [hh, l] of g.items) if (hh === h) return l; }
@@ -94,7 +90,7 @@ function megaPanel(item) {
   const groups = item.groups.map(g => `<div class="mega__group">
       <h3 class="label">${esc(g.title)}</h3>
       <ul class="mega__list" role="list">${g.items.map(([h, l]) =>
-        `<li><a href="${collectionUrl(h)}">${esc(l)}<span>${colCount(h)}</span></a></li>`).join('')}</ul>
+        `<li><a href="${collectionUrl(h)}">${esc(l)}</a></li>`).join('')}</ul>
     </div>`).join('');
   const f = item.feature; const fp = DB.get(f.handle);
   const [h2, l2] = (item.groups[1] || item.groups[0]).items[item.groups[1] ? 0 : 1] || [];
@@ -112,27 +108,30 @@ function megaPanel(item) {
       <span class="label muted">${esc(f.eyebrow)}</span><span class="mega__feature-title">${esc(f.title)}</span></a>` : ''}
     ${secondImg ? `<a class="mega__feature" href="${collectionUrl(second.h)}" style="grid-column: 10 / span 3">
       <div class="media">${img(secondImg, { alt: '', sizes: '22vw', max: 720 })}</div>
-      <span class="label muted">${colCount(second.h)} pièces</span><span class="mega__feature-title">${esc(l2)}</span></a>` : ''}
+      <span class="label muted">${esc(item.groups[1]?.title || item.label)}</span><span class="mega__feature-title">${esc(l2)}</span></a>` : ''}
   </div>
 </div>`;
 }
 /* "Magasins" drop-down: same panel as the room mega menus, one column per city (real addresses from SITE.stores) */
 const mapsUrl = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Mobilia ${s.address}, ${s.city}, Maroc`)}`;
-function storesPanel() {
-  const cities = [...new Set(SITE.stores.map(s => s.city))];
-  const groups = cities.map(c => `<div class="mega__group">
-      <h3 class="label">${esc(c)}</h3>
-      <ul class="mega__list mega__list--stores" role="list">${SITE.stores.filter(s => s.city === c).map(s => `<li>
-        <a href="${s.page || 'index.html#magasins'}"${s.page ? ' target="_blank" rel="noopener"' : ''}>${esc(s.name)}<span>${esc(s.tag)}</span></a>
-        <p class="mega__store-meta">${esc(s.address)}<br>${s.phones.map(t => `<a href="tel:+212${t.replace(/\s/g, '').replace(/^0/, '')}">${esc(t)}</a>`).join(' · ')}
+const tel = t => `tel:+212${t.replace(/\s/g, '').replace(/^0/, '')}`;
+const storeCities = () => [...new Set(SITE.stores.map(s => s.city))];
+function storeItems(c) {
+  return SITE.stores.filter(s => s.city === c).map(s => `<li>
+        <p class="mega__store-name">${esc(s.name)}${s.tag === 'Outlet' ? '<span>Outlet</span>' : ''}</p>
+        <p class="mega__store-meta">${esc(s.address)}<br>${s.phones.map(t => `<a href="${tel(t)}">${esc(t)}</a>`).join(' · ')}
           · <a href="${mapsUrl(s)}" target="_blank" rel="noopener">Itinéraire</a></p>
-      </li>`).join('')}</ul>
+      </li>`).join('');
+}
+function storesPanel() {
+  const groups = storeCities().map((c, i) => `<div class="mega__group mega__city mega__city--${i % 2 ? 'mustard' : 'cocoa'}">
+      <h3 class="label">Showroom ${esc(c)}</h3>
+      <ul class="mega__list mega__list--stores" role="list">${storeItems(c)}</ul>
     </div>`).join('');
   return `<div class="mega mega--stores" id="mega-stores" role="region" aria-label="Nos magasins">
   <div class="container mega__inner">
     <div class="mega__groups mega__groups--stores">
       ${groups}
-      <div class="mega__all"><a class="link-arrow" href="index.html#magasins">Tous nos magasins ${icon('arrow', 'i-arrow')}</a></div>
     </div>
     <div class="mega__contact">
       <span class="label muted">Une question avant de venir ?</span>
@@ -145,7 +144,7 @@ function storesPanel() {
 function header() {
   const nav = DB.nav.map(item => item.groups
     ? `<li class="nav__item"><button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-${item.id}">${esc(item.label)}</button>${megaPanel(item)}</li>`
-    : `<li class="nav__item"><a class="nav__link${item.id === 'outlet' ? ' nav__link--outlet' : ''}" href="${collectionUrl(item.link)}">${esc(item.label)}</a></li>`).join('');
+    : `<li class="nav__item"><a class="nav__link${item.id === 'outlet' ? ' nav__link--outlet' : ''}" href="${item.url || collectionUrl(item.link)}">${esc(item.label)}</a></li>`).join('');
   return `<header class="header" data-header>
   <div class="container header__inner">
     <button class="icon-btn header__menu" type="button" data-open="mnav" aria-label="Menu" aria-controls="mnav">${icon('menu')}</button>
@@ -167,9 +166,6 @@ function bindHeader() {
   const onScroll = () => {
     const y = scrollY;
     hdr.classList.toggle('is-scrolled', y > 8);
-    const hide = y > 400 && y > last + 4 && !hdr.classList.contains('is-open');
-    if (y < last - 4 || y < 400) { hdr.classList.remove('is-hidden'); document.body.classList.remove('header-hidden'); }
-    else if (hide) { hdr.classList.add('is-hidden'); document.body.classList.add('header-hidden'); }
     last = y;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -194,6 +190,13 @@ function bindHeader() {
     li.addEventListener('mouseleave', () => { if (!fine.matches) return; clearTimeout(tOpen); tClose = setTimeout(close, 180); });
   });
   $$('.nav__item:not(:has([aria-controls]))').forEach(li => li.addEventListener('mouseenter', () => { clearTimeout(tOpen); close(); }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href$="#magasins"]'); if (!a) return;
+    e.preventDefault();
+    if (matchMedia('(min-width: 1024px)').matches) { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => open($('.header__stores .nav__link')), 250); return; }
+    openLayerEl($('#mnav'), { focus: '#mnav-stores-btn' });
+    const t = $('#mnav-stores-btn'); t.setAttribute('aria-expanded', 'true'); $('#mnav-stores').hidden = false;
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) { const b = current; close(); b.focus(); } });
   document.addEventListener('click', e => { if (current && !e.target.closest('.nav__item')) close(); });
   hdr.addEventListener('focusout', e => { if (current && !hdr.contains(e.relatedTarget)) close(); });
@@ -204,12 +207,12 @@ function bindHeader() {
 /* ---------------------------------------------------------------------- */
 function mobileNav() {
   const rooms = DB.nav.map(item => {
-    if (!item.groups) return `<li><a class="mnav__link" href="${collectionUrl(item.link)}">${esc(item.label)}${icon('arrow', 'icon')}</a></li>`;
+    if (!item.groups) return `<li><a class="mnav__link" href="${item.url || collectionUrl(item.link)}">${esc(item.label)}${icon('arrow', 'icon')}</a></li>`;
     const fp = DB.get(item.feature.handle);
     return `<li><button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-${item.id}">${esc(item.label)}${icon('plus')}</button>
     <div class="mnav__panel" id="mnav-${item.id}" hidden>
       ${item.groups.map(g => `<h3 class="label">${esc(g.title)}</h3><ul role="list">${g.items.map(([h, l]) =>
-        `<li><a href="${collectionUrl(h)}">${esc(l)}<span>${colCount(h)}</span></a></li>`).join('')}</ul>`).join('')}
+        `<li><a href="${collectionUrl(h)}">${esc(l)}</a></li>`).join('')}</ul>`).join('')}
       ${fp ? `<a class="mnav__feature" href="${collectionUrl(item.feature.link)}"><div class="media">${img(fp.i[0][0], { alt: '', sizes: '96px', max: 240 })}</div>
         <span><span class="label muted">${esc(item.feature.eyebrow)}</span><br><span class="h4">${esc(item.feature.title)}</span></span></a>` : ''}
     </div></li>`;
@@ -220,9 +223,11 @@ function mobileNav() {
     <div class="drawer__head"><img src="${LOGO}" alt="Mobilia Home" width="110" height="43" style="width:110px">
       <button class="icon-btn" type="button" data-close aria-label="Fermer le menu">${icon('close')}</button></div>
     <div class="drawer__body mnav__body">
-      <ul class="mnav__rooms" role="list">${rooms}</ul>
+      <ul class="mnav__rooms" role="list">${rooms}
+        <li><button class="mnav__toggle" type="button" id="mnav-stores-btn" aria-expanded="false" aria-controls="mnav-stores">Nos magasins${icon('plus')}</button>
+          <div class="mnav__panel mnav__stores" id="mnav-stores" hidden>${storeCities().map((c, i) => `<div class="mega__city mega__city--${i % 2 ? 'mustard' : 'cocoa'}"><h3 class="label">Showroom ${esc(c)}</h3><ul class="mega__list--stores" role="list">${storeItems(c)}</ul></div>`).join('')}</div></li>
+      </ul>
       <div class="mnav__util">
-        <a href="index.html#magasins">${icon('pin')}Nos magasins</a>
         <a href="${wa('Bonjour Mobilia, j’aimerais être conseillé(e) pour mon intérieur.')}" target="_blank" rel="noopener">${icon('whatsapp')}Conseil déco sur WhatsApp</a>
         <a href="collection.html?list=favoris">${icon('heart')}Mes favoris</a>
         <a href="${SITE.shopUrl}/account">${icon('user')}Mon compte</a>
@@ -274,7 +279,7 @@ function renderSearch(q) {
     const recentP = DB.list(JSON.parse(localStorage.getItem('mobilia:recent') || '[]')).slice(0, 4);
     const sugg = recentP.length ? recentP : DB.list(SITE.selection[0].products).slice(0, 4);
     box.innerHTML = `<div class="search__results">
-      <div class="search__col"><h3 class="label">Recherches populaires</h3><ul class="search__terms" role="list">${POPULAR.map(([h, l]) => `<li><a href="${collectionUrl(h)}">${l}<span>${colCount(h)}</span></a></li>`).join('')}</ul></div>
+      <div class="search__col"><h3 class="label">Recherches populaires</h3><ul class="search__terms" role="list">${POPULAR.map(([h, l]) => `<li><a href="${collectionUrl(h)}">${l}</a></li>`).join('')}</ul></div>
       <div class="search__col"><h3 class="label">${recentP.length ? 'Vus récemment' : 'Nos salons du moment'}</h3><div class="search__products">${sugg.map(miniProduct).join('')}</div></div>
     </div>`;
     status.textContent = ''; markLoaded(box); return;
@@ -286,7 +291,7 @@ function renderSearch(q) {
   status.textContent = `${res.length} produit${res.length > 1 ? 's' : ''} trouvé${res.length > 1 ? 's' : ''}`;
   if (!res.length && !cats.length) {
     box.innerHTML = `<div class="search__results"><div class="search__empty" style="grid-column:1/-1">
-      <p class="h3">Aucun résultat pour « ${esc(q)} ».</p>
+      <p class="h3">Aucun résultat pour « ${esc(q)} »</p>
       <p class="muted" style="margin:.75rem 0 1.5rem">Vérifiez l’orthographe, essayez un terme plus général, ou décrivez-nous ce que vous cherchez.</p>
       <div class="empty-state__links" style="justify-content:flex-start">${POPULAR.slice(0, 4).map(([h, l]) => `<a class="chip" href="${collectionUrl(h)}">${l}</a>`).join('')}</div>
       <a class="btn btn--wa" style="margin-top:1.5rem" href="${wa(`Bonjour Mobilia, je recherche : ${q}`)}" target="_blank" rel="noopener">${icon('whatsapp', 'wa-icon')}Demander à un conseiller</a>
@@ -339,7 +344,7 @@ function renderCart() {
   if (!lines.length) {
     body.innerHTML = `<div class="empty-state">
       <div class="empty-state__mark">${icon('bag')}</div>
-      <p class="h3">Votre panier attend sa première pièce.</p>
+      <p class="h3">Votre panier attend sa première pièce</p>
       <p>Commencez par une pièce de vie, ou laissez-nous vous conseiller.</p>
       <div class="empty-state__links">${SITE.rooms.slice(0, 4).map(r => `<a class="chip" href="${r.href}">${esc(r.title)}</a>`).join('')}</div>
     </div>`;
@@ -358,7 +363,7 @@ function renderCart() {
       <a class="media" href="${productUrl(p)}">${img(p.i[0]?.[0], { alt: '', sizes: '96px', max: 240 })}</a>
       <div>
         <div class="cart-line__top"><div><p class="label muted" style="font-size:.625rem">${esc(p.c)}</p><a class="cart-line__name" href="${productUrl(p)}">${esc(p.n)}</a>${p.d ? `<p class="cart-line__meta">${esc(p.d)}</p>` : ''}</div>
-          <div class="cart-line__price"><span class="price">${money(p.p * q)}</span>${p.cp ? `<s class="price price--compare small">${money(p.cp * q)}</s>` : ''}</div></div>
+          <div class="cart-line__price"><span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p * q)}</span>${p.cp ? `<s class="price price--compare small">${money(p.cp * q)}</s>` : ''}</div></div>
         <div class="cart-line__bottom">
           <div class="qty qty--sm"><button type="button" data-qty="-1" aria-label="Diminuer la quantité de ${esc(p.n)}">${icon('minus', 'icon')}</button><input type="number" min="0" max="99" value="${q}" aria-label="Quantité ${esc(p.n)}" data-qty-input><button type="button" data-qty="1" aria-label="Augmenter la quantité de ${esc(p.n)}">${icon('plus', 'icon')}</button></div>
           <button class="cart-line__remove" type="button" data-remove>Supprimer</button>
@@ -444,10 +449,10 @@ function footer() {
   return `<footer class="footer on-dark" id="contact">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__brand"><img src="${LOGO}" alt="Mobilia Home" width="600" height="236" loading="lazy">
+      <div class="footer__brand"><img src="${LOGO}" alt="Mobilia Home" width="900" height="355" loading="lazy">
         <p>Depuis 30 ans, Mobilia Home meuble les intérieurs marocains : salons, salles à manger, chambres et rangements, au prix d’usine, livrés et montés chez vous.</p></div>
       <div class="footer__news">
-        <h2 class="h3">Rejoignez la famille Mobilia.</h2>
+        <h2 class="h3">Rejoignez la famille Mobilia</h2>
         <p>Promotions, nouveaux produits et soldes, directement dans votre boîte de réception.</p>
         <form class="footer__form" data-newsletter novalidate>
           <label class="visually-hidden" for="nl-email">Adresse e-mail</label>
@@ -463,7 +468,7 @@ function footer() {
         <li><a class="link-u" href="index.html#magasins">Nos magasins</a></li>
         <li><a class="link-u" href="${SITE.shopUrl}/blogs/news">Blog</a></li>
         <li><a class="link-u" href="${SITE.shopUrl}/pages/mobilia-pro-votre-partenaire-pour-l-amenagement-de-bureaux-et-de-maisons">Mobilia Pro</a></li>
-        <li><a class="link-u" href="${collectionUrl('fauteuil-et-chaise-de-bureau')}">Mobilia Office</a></li></ul></div>
+        <li><a class="link-u" href="https://www.mobiliaoffice.ma" target="_blank" rel="noopener">Mobilia Office</a></li></ul></div>
       <div><h3 class="label">Services</h3><ul role="list">
         <li><a class="link-u" href="index.html#services">Livraison express</a></li>
         <li><a class="link-u" href="index.html#services">Montage gratuit</a></li>
@@ -478,7 +483,7 @@ function footer() {
         <li><a class="link-u" href="${wa('Bonjour Mobilia (service réclamation)')}" target="_blank" rel="noopener">Service réclamation</a></li></ul></div>
       <div class="footer__contact"><h3 class="label">Nous contacter</h3><ul role="list">
         <li><span>Service client</span><a href="tel:${SITE.phone.tel}">${SITE.phone.label}</a></li>
-        <li><span>WhatsApp</span><a href="${wa('Bonjour Mobilia')}" target="_blank" rel="noopener">+212 661 05 47 42</a></li>
+        <li><span>WhatsApp</span><a href="${wa('Bonjour Mobilia')}" target="_blank" rel="noopener">${SITE.phone.label}</a></li>
         <li><span>E-mail</span><a href="mailto:${SITE.email}">${SITE.email}</a></li></ul>
         <div class="footer__social">${SITE.social.map(s => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}">${icon(s.id)}</a>`).join('')}</div>
       </div>
@@ -486,10 +491,9 @@ function footer() {
     <div class="footer__bottom">
       <p>© ${new Date().getFullYear()} Mobilia Home. Tous droits réservés.</p>
       <div class="footer__legal"><a href="${SITE.shopUrl}/pages/privacy-policies">Confidentialité</a><a href="${SITE.shopUrl}/pages/terms-of-service">Conditions</a><a href="${SITE.shopUrl}/pages/refund-policy">Remboursement</a></div>
-      <div class="footer__pay" aria-label="Moyens de paiement"><span>${icon('shield', 'icon')}&nbsp;Paiement sécurisé</span><span>Virement</span><span>En magasin</span></div>
+      <div class="footer__pay" aria-label="Moyens de paiement"><span>Virement</span><span>En magasin</span></div>
     </div>
   </div>
-  <div class="footer__wordmark" aria-hidden="true" data-text="Mobilia Home"></div>
 </footer>`;
 }
 

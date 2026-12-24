@@ -1,137 +1,156 @@
-/* Mobilia Home — homepage. Each function mirrors one Shopify section (sections/*.liquid). */
-import { SITE, $, $$, esc, money, pct, img, productUrl, collectionUrl, wa, observeList, markLoaded, jsonld } from './core.js';
+/* Mobilia Home — homepage. Each function mirrors one Shopify section (sections/*.liquid).
+   Layout rules (owner, Dec 2026): tight spacing between sections, one-line titles, no full stops in
+   titles, no product counts, sale price red/bold with the saving shown on cards. */
+import { SITE, $, $$, esc, money, img, productUrl, collectionUrl, wa, observeList, markLoaded, jsonld } from './core.js';
 import { icon } from './icons.js';
-import { card, priceHtml } from './card.js';
+import { card } from './card.js';
 import { accordion, reveal } from './ui.js';
 
 let DB;
 const head = (eyebrow, title, aside = '', id = '') => `<div class="section-head">
-  <div><span class="label">${eyebrow}</span><h2 class="h2 section-head__title"${id ? ` id="${id}"` : ''}>${title}</h2></div>
+  <div>${eyebrow ? `<span class="label">${eyebrow}</span>` : ''}<h2 class="h2 section-head__title"${id ? ` id="${id}"` : ''}>${title}</h2></div>
   ${aside ? `<div class="section-head__aside">${aside}</div>` : ''}</div>`;
+const railNav = (id, label) => `<div class="rail__nav" data-rail-nav="${id}">
+  <button class="icon-btn" type="button" data-rail-prev aria-label="${label} précédents" disabled>${icon('arrow')}</button>
+  <button class="icon-btn" type="button" data-rail-next aria-label="${label} suivants">${icon('arrow')}</button></div>`;
+const priceTag = p => `${p.cp > p.p ? `<span class="price--sale">${money(p.p)}</span> <s class="muted">${money(p.cp)}</s>` : money(p.p)}`;
 
-/* 03 Hero — shoppable editorial composition */
+/* 03 Hero — carousel: the copy, the CTAs and the photo change together */
 function hero() {
-  const h = SITE.hero; const p = DB.get(h.product);
+  const slides = SITE.hero.map(h => ({ ...h, p: DB.get(h.product) })).filter(h => h.p);
   const rooms = SITE.rooms.slice(0, 6);
-  return `<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  const slide = (h, i) => `<div class="hero__slide container hero__grid${i ? '' : ' is-active'}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${slides.length}"${i ? ' inert' : ''} data-slide="${i}">
     <div class="hero__copy">
       <p class="label hero__eyebrow">${esc(h.eyebrow)}</p>
-      <h1 class="display hero__title" id="hero-title">${h.title}</h1>
+      ${i ? `<h2 class="display hero__title">${h.title}</h2>` : `<h1 class="display hero__title" id="hero-title">${h.title}</h1>`}
       <p class="body-l hero__text">${esc(h.text)}</p>
       <div class="hero__ctas">
         <a class="btn" href="${h.primary.href}">${esc(h.primary.label)} ${icon('arrow', 'i-arrow')}</a>
         <a class="link-arrow" href="${h.secondary.href}">${esc(h.secondary.label)} ${icon('arrow')}</a>
       </div>
-      <ol class="hero__index" role="list" aria-label="Pièces de vie">${rooms.map((r, i) => `<li><a href="${r.href}"><span>0${i + 1}</span>${esc(r.title)}</a></li>`).join('')}</ol>
+      <ol class="hero__index" role="list" aria-label="Pièces de vie">${rooms.map((r, k) => `<li><a href="${r.href}"><span>0${k + 1}</span>${esc(r.title)}</a></li>`).join('')}</ol>
     </div>
     <div class="hero__media">
-      <div class="media">${img(p.i[0][0], { alt: `${p.c} ${p.n} dans un salon lumineux`, sizes: '(min-width:1024px) 58vw, 100vw', eager: true, max: 2000, w0: p.i[0][1], h0: p.i[0][2] })}</div>
-      <span class="hero__hotspot" style="left:${h.hotspot.x}%;top:${h.hotspot.y}%" aria-hidden="true"></span>
-      <a class="hero__tag" href="${productUrl(p)}" data-handle="${esc(p.h)}">
+      <div class="media">${img(h.p.i[0][0], { alt: `${h.p.c} ${h.p.n}`, sizes: '(min-width:1024px) 58vw, 100vw', eager: !i, max: 2000, w0: h.p.i[0][1], h0: h.p.i[0][2] })}</div>
+      ${h.hotspot ? `<span class="hero__hotspot" style="left:${h.hotspot.x}%;top:${h.hotspot.y}%" aria-hidden="true"></span>` : ''}
+      <a class="hero__tag" href="${productUrl(h.p)}" data-handle="${esc(h.p.h)}">
         <span class="pin" aria-hidden="true"></span>
-        <p><span class="label muted" style="font-size:.625rem">${esc(p.c)}</span><strong>${esc(p.n)}</strong>${money(p.p)}${p.cp ? ` <s class="muted">${money(p.cp)}</s>` : ''}</p>
+        <p><span class="label muted" style="font-size:.625rem">${esc(h.p.c)}</span><strong>${esc(h.p.n)}</strong>${priceTag(h.p)}</p>
         ${icon('arrow')}
       </a>
     </div>
-  </div>
+  </div>`;
+  return `<section class="hero" aria-labelledby="hero-title" aria-roledescription="carrousel">
+  <div class="hero__slides">${slides.map(slide).join('')}</div>
+  ${slides.length > 1 ? `<div class="hero__controls">
+    <button class="hero__arrow" type="button" data-hero="-1" aria-label="Diapositive précédente">${icon('chev-l')}</button>
+    <div class="hero__dots">${slides.map((h, i) => `<button type="button" data-hero-dot="${i}" aria-label="Diapositive ${i + 1} : ${esc(h.eyebrow)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+    <button class="hero__arrow" type="button" data-hero="1" aria-label="Diapositive suivante">${icon('chev-r')}</button>
+  </div>` : ''}
 </section>`;
 }
+function bindHero() {
+  const slides = $$('.hero__slide'); if (slides.length < 2) return;
+  const dots = $$('[data-hero-dot]'); let i = 0, timer;
+  const show = n => {
+    slides[i].classList.remove('is-active'); slides[i].inert = true; dots[i].removeAttribute('aria-current');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('is-active'); slides[i].inert = false; dots[i].setAttribute('aria-current', 'true');
+    markLoaded(slides[i]);
+  };
+  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), 6500); };
+  $$('[data-hero]').forEach(b => b.addEventListener('click', () => { show(i + +b.dataset.hero); play(); }));
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+  const root = $('.hero');
+  root.addEventListener('mouseenter', () => clearInterval(timer)); root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', () => clearInterval(timer));
+  play();
+}
 
-/* 04 Trust */
+/* 04 Trust — plain beige band */
 const trust = () => `<section class="trust" aria-label="Nos engagements"><div class="container">
   <ul class="trust__list" role="list">${SITE.trust.map(t => `<li class="trust__item"><span class="trust__k">${t.k}</span><span class="trust__v">${esc(t.v)}</span></li>`).join('')}</ul>
 </div></section>`;
 
-/* 05 Shop by room — asymmetric editorial grid with real piece counts */
+/* 05 Shop by room — horizontal rail of tall photos, label under each image */
 function rooms() {
-  const cls = ['a', 'b', 'c', 'd', 'e', 'f'];
-  const tiles = SITE.rooms.map((r, i) => {
-    const p = DB.get(r.image); const n = new Set(r.collections.flatMap(h => DB.cols.get(h)?.ps || [])).size;
-    const sizes = i === 0 ? '(min-width:1024px) 58vw, 100vw' : '(min-width:1024px) 40vw, 50vw';
-    return `<a class="room room--${cls[i]} reveal" href="${r.href}">
-      <div class="media">${img(p?.i[0][0], { alt: '', sizes, max: i === 0 ? 1600 : 1200 })}</div>
-      <span class="room__label"><span><span class="room__title">${esc(r.title)}</span><span class="room__meta" style="display:block">${n} pièces</span></span><span class="room__go">${icon('arrow')}</span></span>
-    </a>`;
-  }).join('');
+  const extra = (SITE.roomsExtra || []).map(h => {
+    const c = DB.cols.get(h); const p = DB.collection(h).find(x => x.a && x.i.length);
+    return c && p ? { title: colTitle(h), href: collectionUrl(h), src: p.i[0][0] } : null;
+  }).filter(Boolean);
+  const items = [...SITE.rooms.map(r => ({ title: r.title, href: r.href, src: DB.get(r.image)?.i[0][0] })), ...extra];
   return `<section class="section" aria-labelledby="rooms-title"><div class="container">
-  ${head('Par pièce de vie', 'Aménagez chaque <em>espace</em>.', 'Pensez votre intérieur pièce par pièce : salons, salles à manger, chambres et rangements, réunis au même endroit.', 'rooms-title')}
-  <div class="rooms__grid">${tiles}</div>
+  <div class="section-head section-head--rail"><h2 class="h2 section-head__title" id="rooms-title">Aménagez chaque <em>espace</em></h2>${railNav('rooms', 'Univers')}</div>
+  <div class="rail" data-rail="rooms"><ul class="rail__track rooms__rail" role="list">${items.map(r => `<li><a class="room-card" href="${r.href}">
+      <div class="media">${img(r.src, { alt: '', sizes: '(min-width:1024px) 22vw, 70vw', max: 900 })}</div>
+      <span class="room-card__title">${esc(r.title)}</span></a></li>`).join('')}</ul></div>
 </div></section>`;
 }
+function colTitle(h) {
+  for (const n of DB.nav) for (const g of n.groups || []) for (const [hh, l] of g.items) if (hh === h) return l;
+  return DB.cols.get(h)?.t || h;
+}
 
-/* 06 Campaign — discount ceiling computed from live prices, never hard-coded */
+/* 06 Campaign — compact yellow panel aligned on the product row + rail of real sale products */
 function campaign() {
   const c = SITE.campaign;
-  const ps = DB.list(c.products).filter(p => p.a).slice(0, 3);
-  const max = Math.max(0, ...ps.map(pct)); // ceiling of what is actually shown
-  return `<section class="section section--linen" aria-labelledby="camp-title"><div class="container campaign__grid">
-  <div class="campaign__panel reveal">
-    <div><span class="label">${esc(c.eyebrow)}</span><h2 class="campaign__title" id="camp-title">${c.title}</h2>
-      ${max >= 10 ? `<p class="campaign__upto"><span>jusqu’à</span><strong>−${max}&nbsp;%</strong></p>` : ''}</div>
-    <div><p class="campaign__text">${esc(c.text)}</p>
-      <a class="btn" style="margin-top:1.75rem" href="${c.cta.href}">${esc(c.cta.label)} ${icon('arrow', 'i-arrow')}</a></div>
+  const ps = DB.list(c.products).filter(p => p.a && p.cp > p.p);
+  const max = Math.max(0, ...ps.map(p => Math.round((1 - p.p / p.cp) * 100))); // ceiling of what is shown
+  return `<section class="section section--linen" aria-labelledby="camp-title"><div class="container">
+  <div class="campaign__grid">
+    <div class="campaign__panel">
+      <span class="label">${esc(c.eyebrow)}</span>
+      <h2 class="campaign__title" id="camp-title">Les soldes</h2>
+      ${max >= 10 ? `<p class="campaign__upto"><span>jusqu’à</span><strong>−${max}&nbsp;%</strong></p>` : ''}
+      ${railNav('camp', 'Produits')}
+      <a class="btn" href="${c.cta.href}">${esc(c.cta.label)} ${icon('arrow', 'i-arrow')}</a>
+    </div>
+    <div class="rail campaign__rail" data-rail="camp"><ul class="rail__track" role="list" data-list="super_deals">${ps.map(p => `<li>${card(p, { compact: true, sizes: '(min-width:1024px) 18vw, 60vw', list: 'super_deals' })}</li>`).join('')}</ul></div>
   </div>
-  <div class="campaign__products" data-list="super_deals">${ps.map(p => card(p, { compact: true, sizes: '(min-width:1024px) 18vw, 60vw', list: 'super_deals' })).join('')}</div>
 </div></section>`;
 }
 
-/* 07 Selection — one grid, four merchandising angles */
-function selection() {
-  const tabs = SITE.selection;
-  return `<section class="section" aria-labelledby="sel-title"><div class="container">
-  <div class="section-head">
-    <div><span class="label">La sélection du moment</span><h2 class="h2 section-head__title" id="sel-title">Nos pièces <em>favorites</em>.</h2></div>
-    <div class="tabs" role="tablist" aria-label="Sélection">${tabs.map((t, i) => `<button class="chip" type="button" role="tab" id="tab-${t.id}" aria-selected="${!i}" aria-controls="sel-panel" data-tab="${t.id}"${i ? ' tabindex="-1"' : ''}>${esc(t.label)}</button>`).join('')}</div>
-  </div>
-  <div class="selection__panel" id="sel-panel" role="tabpanel" aria-labelledby="tab-${tabs[0].id}" data-list="selection_${tabs[0].id}">${selGrid(tabs[0])}</div>
-  <div class="selection__foot"><a class="btn btn--ghost" data-sel-all href="${collectionUrl(tabs[0].collection)}">Voir toute la collection ${icon('arrow', 'i-arrow')}</a></div>
-</div></section>`;
-}
-const selGrid = t => `<div class="product-grid">${DB.list(t.products).slice(0, 8).map(p => card(p, { list: 'selection_' + t.id })).join('')}</div>`;
-function bindSelection() {
-  const tabs = $$('[data-tab]'); const panel = $('#sel-panel');
-  const select = btn => {
-    const t = SITE.selection.find(x => x.id === btn.dataset.tab);
-    tabs.forEach(b => { const on = b === btn; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-    panel.classList.add('is-loading');
-    setTimeout(() => {
-      panel.innerHTML = selGrid(t); panel.setAttribute('aria-labelledby', btn.id); panel.dataset.list = 'selection_' + t.id;
-      $('[data-sel-all]').href = collectionUrl(t.collection); markLoaded(panel); panel.classList.remove('is-loading');
-    }, 180);
-  };
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => select(b));
-    b.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n);
-    });
+/* Rails: prev/next scroll by one view; buttons disable at the ends */
+function bindRails() {
+  $$('[data-rail]').forEach(rail => {
+    const track = $('.rail__track', rail); const nav = $(`[data-rail-nav="${rail.dataset.rail}"]`); if (!nav) return;
+    const prev = $('[data-rail-prev]', nav), next = $('[data-rail-next]', nav);
+    const step = () => Math.max(track.clientWidth * .85, 240);
+    const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   });
 }
 
-/* 08 Brand story */
+/* Product pin on a photo: a dot + a small tag naming the product (same language as the hero tag) */
+const pin = (p, spot) => p && spot ? `<a class="pin-tag" href="${productUrl(p)}" style="left:${spot.x}%;top:${spot.y}%" data-handle="${esc(p.h)}">
+  <span class="pin-tag__dot" aria-hidden="true"></span>
+  <span class="pin-tag__card"><span class="label muted">${esc(p.c)}</span><strong>${esc(p.n)}</strong>${priceTag(p)}</span></a>` : '';
+
+/* 08 Brand story — copy column aligned top/bottom with the photos, products pinned on the photos */
 function story() {
   const s = SITE.story; const [a, b] = DB.list(s.images);
   return `<section class="section section--linen" aria-labelledby="story-title"><div class="container story__grid">
-  <div class="story__media reveal">
-    <div class="media">${img(a.i[0][0], { alt: `${a.c} ${a.n}`, sizes: '(min-width:1024px) 55vw, 82vw', max: 1600 })}</div>
-    <div class="media">${img(b.i[0][0], { alt: `${b.c} ${b.n}`, sizes: '(min-width:1024px) 20vw, 32vw', max: 720 })}</div>
+  <div class="story__media">
+    <div class="media story__main">${img(a.i[0][0], { alt: `${a.c} ${a.n}`, sizes: '(min-width:1024px) 45vw, 82vw', max: 1600 })}${pin(a, s.spots?.[0])}</div>
+    <div class="media story__side">${img(b.i[0][0], { alt: `${b.c} ${b.n}`, sizes: '(min-width:1024px) 18vw, 40vw', max: 720 })}${pin(b, s.spots?.[1])}</div>
   </div>
-  <div class="story__copy reveal">
-    <span class="label">${esc(s.eyebrow)}</span>
+  <div class="story__copy">
+    <div><span class="label">${esc(s.eyebrow)}</span>
     <h2 class="h2" id="story-title">${s.title}</h2>
-    <p class="body-l">${esc(s.text)}</p>
+    <p class="body-l">${esc(s.text)}</p></div>
     <ol class="story__pillars" role="list">${s.pillars.map((p, i) => `<li><b>0${i + 1}</b><div><strong>${esc(p.t)}</strong><span>${esc(p.d)}</span></div></li>`).join('')}</ol>
     <a class="link-arrow" href="${s.cta.href}">${esc(s.cta.label)} ${icon('arrow')}</a>
   </div>
 </div></section>`;
 }
 
-/* 09 Shop the look */
+/* 09 Shop the look — numbered markers name every product that is visible in the scene */
 function looks() {
   const L = SITE.looks;
   return `<section class="section" aria-labelledby="looks-title"><div class="container">
-  ${head('Inspirations achetables', 'Composez la pièce, <em>pas seulement</em> le meuble.', 'Chaque scène réunit une pièce maîtresse et les meubles de notre catalogue qui l’accompagnent. Ajoutez-les directement au panier.', 'looks-title')}
+  ${head('', 'Composez la <em>pièce</em>', '', 'looks-title')}
   <div class="tabs looks__tabs" role="tablist" aria-label="Scènes">${L.map((l, i) => `<button class="chip" type="button" role="tab" aria-selected="${!i}" aria-controls="look-${l.id}" id="look-tab-${l.id}" data-look="${l.id}"${i ? ' tabindex="-1"' : ''}>${esc(l.label)}</button>`).join('')}</div>
   ${L.map((l, i) => look(l, i)).join('')}
 </div></section>`;
@@ -139,23 +158,26 @@ function looks() {
 function look(l, i) {
   const hero = DB.get(l.hero); const pair = DB.list(l.pair).filter(p => p.a).slice(0, 4);
   if (!hero) return '';
-  const total = [hero, ...pair].reduce((s, p) => s + p.p, 0);
+  const all = [hero, ...pair];
+  const total = all.reduce((s, p) => s + p.p, 0);
+  // spots: { handle: {x, y} } — the hero is always in its own photo; other pieces get a marker
+  // once a scene image showing them is supplied (see docs/05-scenes-a-generer.md)
+  const spots = { [hero.h]: l.spot, ...(l.spots || {}) };
+  const num = h => all.findIndex(p => p.h === h) + 1;
   const row = (p, main) => `<li class="look__row${main ? ' is-hl' : ''}" data-handle="${esc(p.h)}">
-    <div class="media">${img(p.i[0][0], { alt: '', sizes: '76px', max: 240 })}</div>
-    <div><span class="look__tag">${main ? 'Dans la scène' : 'À associer'} · ${esc(p.c)}</span><a href="${productUrl(p)}"><strong>${esc(p.n)}</strong></a><span class="price">${money(p.p)}</span></div>
+    <div class="media">${img(p.i[0][0], { alt: '', sizes: '104px', max: 320 })}</div>
+    <div><span class="look__tag">${spots[p.h] ? `<b class="look__num">${num(p.h)}</b>` : ''}${esc(p.c)}</span><a href="${productUrl(p)}"><strong>${esc(p.n)}</strong></a>${p.cp > p.p ? `<span class="price price--sale">${money(p.p)}</span>` : `<span class="price">${money(p.p)}</span>`}</div>
     <button class="icon-btn" type="button" data-add="${esc(p.h)}" data-list="shop_the_look" aria-label="Ajouter ${esc(p.n)} au panier">${icon('plus')}</button></li>`;
   return `<div class="look" id="look-${l.id}" role="tabpanel" aria-labelledby="look-tab-${l.id}" data-list="look_${l.id}"${i ? ' hidden' : ''}>
   <div class="look__scene">
-    <div class="media">${img(hero.i[0][0], { alt: `${l.label} : ${hero.c} ${hero.n}`, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600 })}</div>
-    <button class="look__spot" type="button" style="left:${l.spot.x}%;top:${l.spot.y}%" aria-expanded="false" aria-controls="pop-${l.id}" aria-label="Voir ${esc(hero.n)}"></button>
-    <a class="look__pop" id="pop-${l.id}" href="${productUrl(hero)}" style="left:min(calc(${l.spot.x}% + 28px), calc(100% - 270px));top:calc(${l.spot.y}% - 50px)">
-      <div class="media">${img(hero.i[0][0], { alt: '', sizes: '72px', max: 240 })}</div>
-      <p><span class="label muted" style="font-size:.625rem">${esc(hero.c)}</span><strong>${esc(hero.n)}</strong>${money(hero.p)}</p></a>
+    <div class="media">${img(l.scene || hero.i[0][0], { alt: `${l.label} : ${all.filter(p => spots[p.h]).map(p => `${p.c} ${p.n}`).join(', ')}`, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600 })}</div>
+    ${all.filter(p => spots[p.h]).map(p => `<a class="look__mark" href="${productUrl(p)}" style="left:${spots[p.h].x}%;top:${spots[p.h].y}%">
+      <span class="look__mark-label"><strong>${esc(p.n)}</strong><span>${esc(p.c)}</span></span><b>${num(p.h)}</b></a>`).join('')}
   </div>
   <div class="look__side">
-    <div><h3 class="h3">${esc(l.title)}</h3><p class="look__intro">${esc(l.intro)}</p></div>
+    <h3 class="h3">${esc(l.title)}</h3>
     <ul class="look__list" role="list">${row(hero, true)}${pair.map(p => row(p)).join('')}</ul>
-    <div class="look__total"><span class="small muted">L’ensemble, ${pair.length + 1} pièces</span><span class="price">${money(total)}</span></div>
+    <div class="look__total"><span class="small muted">L’ensemble</span><span class="price">${money(total)}</span></div>
     <button class="btn btn--block" type="button" data-add-look="${l.id}">Ajouter l’ensemble au panier</button>
   </div>
 </div>`;
@@ -170,11 +192,6 @@ function bindLooks() {
     b.addEventListener('click', sel);
     b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
   });
-  $$('.look__spot').forEach(s => s.addEventListener('click', () => {
-    const open = s.getAttribute('aria-expanded') !== 'true'; s.setAttribute('aria-expanded', open);
-    $('#' + s.getAttribute('aria-controls')).classList.toggle('is-open', open);
-    $$('.look__row.is-hl', s.closest('.look')).forEach(r => r.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }));
-  }));
   $$('[data-add-look]').forEach(b => b.addEventListener('click', async () => {
     const l = SITE.looks.find(x => x.id === b.dataset.addLook);
     const { cart } = await import('./core.js'); const { addToCart } = await import('./ui.js');
@@ -184,151 +201,37 @@ function bindLooks() {
   }));
 }
 
-/* 10 Packs — composition + savings as the hero information */
-function packs() {
-  const P = SITE.packs.map(x => ({ ...x, p: DB.get(x.handle) })).filter(x => x.p);
-  const tile = ({ p, name, items, badge }, i) => {
-    const save = p.cp ? p.cp - p.p : 0;
-    return `<article class="pack ${i ? 'pack--sm' : 'pack--hero'} reveal" data-handle="${esc(p.h)}">
-      <div class="media">${img(p.i[0][0], { alt: `${name}`, sizes: i ? '(min-width:1024px) 20vw, 120px' : '(min-width:1024px) 48vw, 100vw', max: i ? 720 : 1600 })}
-        <span class="badge pack__count">${esc(badge)}</span></div>
-      <div style="display:grid;gap:.75rem">
-        <h3 class="pack__name"><a href="${productUrl(p)}">${esc(name)}</a></h3>
-        <ul class="pack__items" role="list">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="pack__price">${priceHtml(p, { showOff: false })}</p>
-        ${save ? `<p class="pack__save">Vous économisez ${money(save)}</p>` : ''}
-      </div></article>`;
-  };
-  return `<section class="section section--linen" aria-labelledby="packs-title"><div class="container">
-  ${head('Packs Mobilia', 'Des packs pour aménager <em>plus simplement</em>.', 'Des ensembles coordonnés, pensés par pièce, avec un prix d’ensemble plus doux que l’achat séparé.', 'packs-title')}
-  <div class="packs__grid" data-list="packs">${P.map(tile).join('')}</div>
-  <div class="selection__foot"><a class="btn btn--ghost" href="${collectionUrl('packs')}">Tous les packs ${icon('arrow', 'i-arrow')}</a></div>
-</div></section>`;
-}
-
-/* 11 Interior project (Home Décor) */
+/* 11 Interior project (Home Décor) — both columns share the same top and bottom lines */
 const project = () => {
   const s = SITE.project;
   return `<section class="section project on-dark" aria-labelledby="proj-title"><div class="container project__grid">
   <div class="project__copy">
-    <span class="label">${esc(s.eyebrow)}</span>
-    <h2 class="h1" id="proj-title">${esc(s.title)}</h2>
-    <p class="body-l">${esc(s.text)}</p>
+    <div><h2 class="h2" id="proj-title">${esc(s.title)}</h2>
+    <p class="body-l">${esc(s.text)}</p></div>
     <div class="project__ctas">
       <a class="btn btn--light" href="${wa(s.message)}" target="_blank" rel="noopener" data-wa-context="project">${icon('whatsapp')}Parler à un conseiller déco</a>
       <a class="btn btn--outline-light" href="#magasins">Venir en showroom</a>
     </div>
   </div>
-  <ol class="project__steps" role="list">${s.steps.map((st, i) => `<li class="project__step reveal"><b>0${i + 1}</b><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div></li>`).join('')}</ol>
+  <ol class="project__steps" role="list">${s.steps.map(st => `<li class="project__step"><b aria-hidden="true">${st.e}</b><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div></li>`).join('')}</ol>
 </div></section>`;
 };
 
-/* 12 Outlet — isolated dark section so markdowns never define the brand */
-function outlet() {
-  const o = SITE.outlet; const max = DB.maxDiscount(o.collection);
-  const store = SITE.stores.find(s => s.tag === 'Outlet');
-  const groups = {};
-  DB.collection(o.collection).filter(p => p.a && p.c !== 'Autres pièces').forEach(p => { const g = groups[p.c] ||= { n: 0, min: Infinity }; g.n++; g.min = Math.min(g.min, p.p); });
-  const rows = Object.entries(groups).sort((a, b) => b[1].n - a[1].n).slice(0, 6);
-  return `<section class="section section--night outlet on-dark" aria-labelledby="outlet-title">
-  <div class="outlet__word" aria-hidden="true">Outlet</div>
-  <div class="container outlet__grid">
-    <div class="outlet__copy">
-      <span class="label">Mobilia Outlet${max >= 10 ? ` · jusqu’à −${max} %` : ''}</span>
-      <h2 class="h1" id="outlet-title">${o.title}</h2>
-      <p>${esc(o.text)}</p>
-      ${store ? `<p class="outlet__addr">${icon('pin')}<span>${esc(store.address)}, ${esc(store.city)}<br><a href="tel:${store.phones[0].replace(/\s/g, '')}">${esc(store.phones[0])}</a></span></p>` : ''}
-      <a class="btn btn--saffron" href="${collectionUrl(o.collection)}">Découvrir l’Outlet ${icon('arrow', 'i-arrow')}</a>
-    </div>
-    <ul class="outlet__index" role="list">${rows.map(([c, g]) => `<li><a href="${collectionUrl(o.collection)}&type=${encodeURIComponent(c)}">
-        <span class="outlet__cat">${esc(c)}</span><span class="outlet__n">${g.n} pièce${g.n > 1 ? 's' : ''}</span><span class="outlet__from">dès <b>${money(g.min)}</b></span>${icon('arrow')}</a></li>`).join('')}</ul>
-  </div>
-</section>`;
-}
-
 /* 13 Services */
 const services = () => `<section class="section" id="services" aria-labelledby="serv-title"><div class="container">
-  ${head('Nos services', 'Bien plus qu’un <em>meuble</em>.', 'De la livraison express au conseil en décoration, nous vous accompagnons jusqu’à l’installation.', 'serv-title')}
+  ${head('Nos services', 'Bien plus qu’un <em>meuble</em>', '', 'serv-title')}
   <div class="services__grid">${SITE.services.map(s => `<div class="service${s.feature ? ' service--feature' : ''}">
     ${icon(s.icon)}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
     ${s.feature ? `<a class="link-arrow" href="${wa('Bonjour Mobilia, je souhaite bénéficier du service Home Décor.')}" target="_blank" rel="noopener" data-wa-context="home_decor">Prendre conseil ${icon('arrow')}</a>` : ''}</div>`).join('')}</div>
 </div></section>`;
 
-/* 14 Stores — city filter, tap-to-call, directions, WhatsApp */
-const maps = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Mobilia ${s.address}, ${s.city}, Maroc`)}`;
-function storeHtml(s) {
-  return `<article class="store" data-city="${esc(s.city)}">
-    <div class="store__name"><h3>${esc(s.name)}</h3><span class="badge ${s.tag === 'Outlet' ? 'badge--dark' : 'badge--muted'}">${esc(s.city)} · ${esc(s.tag)}</span></div>
-    <p class="store__addr">${esc(s.address)}, ${esc(s.city)}</p>
-    <p class="store__phones">${s.phones.map(t => `<a href="tel:+212${t.replace(/\s/g, '').replace(/^0/, '')}">${esc(t)}</a>`).join('')}</p>
-    ${s.hours ? `<p class="store__hours">${esc(s.hours)}</p>` : ''}
-    <div class="store__actions">
-      <a class="btn btn--ghost btn--sm" href="${maps(s)}" target="_blank" rel="noopener">${icon('map')}Itinéraire</a>
-      <a class="btn btn--wa btn--sm" href="${wa(`Bonjour Mobilia, je souhaite passer au showroom ${s.name} (${s.city}).`)}" target="_blank" rel="noopener" data-wa-context="store">${icon('whatsapp', 'wa-icon')}Prévenir de ma visite</a>
-    </div></article>`;
-}
-function stores() {
-  const cities = [...new Set(SITE.stores.map(s => s.city))];
-  const p = DB.get('salon-angle-calypso-260x340-confort-lounge-maroc');
-  return `<section class="section section--linen" id="magasins" aria-labelledby="stores-title"><div class="container">
-  ${head('Nos showrooms', 'Découvrez Mobilia <em>près de chez vous</em>.', 'Venez voir, toucher et essayer nos salons avant de choisir. Nos conseillers vous accueillent à Casablanca et à Rabat.', 'stores-title')}
-  <div class="stores__grid">
-    <div class="stores__media"><div class="media">${img(p.i[0][0], { alt: '', sizes: '(min-width:1024px) 48vw, 100vw', max: 1600 })}</div></div>
-    <div class="stores__list">
-      <div class="tabs" role="group" aria-label="Filtrer par ville">
-        <button class="chip" type="button" aria-pressed="true" data-city="">Toutes</button>
-        ${cities.map(c => `<button class="chip" type="button" aria-pressed="false" data-city="${esc(c)}">${esc(c)} <span class="muted">${SITE.stores.filter(s => s.city === c).length}</span></button>`).join('')}
-      </div>
-      <div aria-live="polite">${SITE.stores.map(storeHtml).join('')}</div>
-    </div>
-  </div>
-</div></section>`;
-}
-function bindStores() {
-  $$('[data-city]').filter(b => b.tagName === 'BUTTON').forEach(b => b.addEventListener('click', () => {
-    $$('button[data-city]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $$('.store').forEach(s => { s.hidden = b.dataset.city && s.dataset.city !== b.dataset.city; });
-  }));
-}
-
-/* 15 Journal */
-function journal() {
-  const J = SITE.journal;
-  const fmt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  return `<section class="section" aria-labelledby="journal-title"><div class="container">
-  ${head('Inspirations & conseils', 'Le journal <em>Mobilia</em>.', '<a class="link-arrow" href="https://mobilia.ma/blogs/news">Tous les articles ' + icon('arrow') + '</a>', 'journal-title')}
-  <div class="journal__grid">${J.map((a, i) => `<article class="post${i ? '' : ' post--lead'} reveal">
-    <div class="media">${img(a.img, { alt: '', sizes: i ? '(min-width:1024px) 22vw, 120px' : '(min-width:1024px) 48vw, 100vw', max: i ? 720 : 1200 })}</div>
-    <div><p class="label post__meta">${esc(a.tag)} · <time datetime="${a.date}">${fmt(a.date)}</time></p>
-      <h3 class="post__title"><a href="${a.href}">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p></div>
-  </article>`).join('')}</div>
-</div></section>`;
-}
-
 /* 16 FAQ */
-const faq = () => `<section class="section section--flush-top" id="faq" aria-labelledby="faq-title"><div class="container faq__grid">
-  <div class="faq__head"><span class="label">Questions fréquentes</span><h2 class="h2" id="faq-title">Tout savoir avant de <em>commander</em>.</h2>
-    <p>Livraison, montage, paiement, sur-mesure : les réponses de notre service client.</p>
+const faq = () => `<section class="section" id="faq" aria-labelledby="faq-title"><div class="container faq__grid">
+  <div class="faq__head"><span class="label">Questions fréquentes</span><h2 class="h2" id="faq-title">Tout savoir avant de <em>commander</em></h2>
+    <p>Livraison, montage, paiement, sur-mesure : les réponses de notre service client</p>
     <a class="btn btn--wa" href="${wa('Bonjour Mobilia, j’ai une question.')}" target="_blank" rel="noopener" data-wa-context="faq">${icon('whatsapp', 'wa-icon')}Poser une autre question</a></div>
   <div class="faq__list">${accordion(SITE.faq.map(f => ({ title: esc(f.q), html: `<p>${esc(f.a)}</p>` })), { lg: true, open: 0 })}</div>
 </div></section>`;
-
-/* 17 Final CTA */
-function finalCta() {
-  const p = DB.get('salon-angle-lumia-400x220-panoramique-bois-massif');
-  return `<section class="final on-dark" aria-labelledby="final-title">
-  <div class="media">${img(p.i[0][0], { alt: '', sizes: '100vw', max: 2000 })}</div>
-  <div class="container final__inner">
-    <span class="label" style="color:var(--saffron)">Mobilia Home</span>
-    <h2 class="h1" id="final-title">Votre intérieur commence <em>ici</em>.</h2>
-    <p class="body-l">Découvrez nos collections ou parlez à l’un de nos conseillers : nous vous répondons sur WhatsApp.</p>
-    <div class="final__ctas">
-      <a class="btn btn--light" href="collection.html?room=salon">Découvrir les collections ${icon('arrow', 'i-arrow')}</a>
-      <a class="btn btn--outline-light" href="${wa('Bonjour Mobilia, j’aimerais être conseillé(e) pour mon intérieur.')}" target="_blank" rel="noopener" data-wa-context="final_cta">${icon('whatsapp')}Parler à un conseiller</a>
-    </div>
-  </div>
-</section>`;
-}
 
 function schema() {
   jsonld({
@@ -347,8 +250,8 @@ function schema() {
 
 export function mountHome(db) {
   DB = db;
-  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + selection() + story() + looks() + packs() + project() + outlet() + services() + stores() + journal() + faq() + finalCta();
-  bindSelection(); bindLooks(); bindStores(); reveal(); markLoaded();
+  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + story() + looks() + project() + services() + faq();
+  bindHero(); bindRails(); bindLooks(); reveal(); markLoaded();
   $$('[data-list]').forEach(observeList);
   schema();
 }

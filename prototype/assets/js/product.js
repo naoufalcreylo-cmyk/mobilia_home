@@ -52,7 +52,7 @@ function info(p, desc) {
       ${p.d ? `<p class="pdp__dims">${icon('dims')}<span><span class="visually-hidden">Dimensions : </span>${esc(p.d)}</span></p>` : ''}
     </div>
     <div>
-      <div class="pdp__price"><span class="price">${money(p.p)}</span>${p.cp ? `<s class="price price--compare"><span class="visually-hidden">Prix initial </span>${money(p.cp)}</s>` : ''}</div>
+      <div class="pdp__price"><span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p)}</span>${p.cp ? `<s class="price price--compare"><span class="visually-hidden">Prix initial </span>${money(p.cp)}</s>` : ''}</div>
       ${p.cp ? `<p class="pdp__save"><span>Vous économisez <b>${money(p.cp - p.p)}</b></span><span class="badge badge--sale">−${off}&nbsp;%</span></p>` : ''}
       <p class="pdp__credit">Crédit gratuit ou classique possible · <a href="${wa(`Bonjour Mobilia, je souhaite des informations sur le crédit pour : ${p.t}\n${liveProductUrl(p)}`)}" target="_blank" rel="noopener" data-wa-context="credit">se renseigner</a></p>
     </div>
@@ -94,7 +94,7 @@ function complete(p) {
   }).join('');
   if (!groups) return '';
   return `<section class="section section--linen" aria-labelledby="complete-title"><div class="container complete__grid">
-    <div class="complete__intro"><span class="label">Conseil de nos stylistes</span><h2 class="h2" id="complete-title">Complétez votre <em>intérieur</em>.</h2>
+    <div class="complete__intro"><span class="label">Conseil de nos stylistes</span><h2 class="h2" id="complete-title">Complétez votre <em>intérieur</em></h2>
       <p>Des pièces choisies pour accompagner ${esc(p.c.toLowerCase())} ${esc(p.n)} et composer une pièce cohérente.</p>
       <a class="btn btn--wa" style="margin-top:1.5rem" href="${wa(`Bonjour Mobilia, je m’intéresse à ${p.t}. Pouvez-vous m’aider à composer la pièce ?\n${liveProductUrl(p)}`)}" target="_blank" rel="noopener" data-wa-context="complete_room">${icon('whatsapp', 'wa-icon')}Composer avec un conseiller</a></div>
     <div class="complete__list" data-list="complete_the_room">${groups}</div>
@@ -105,14 +105,14 @@ function recentlyViewed(p) {
   const list = DB.list(recent.items().filter(h => h !== p.h)).slice(0, 4);
   if (!list.length) return '';
   return `<section class="section" aria-labelledby="recent-title"><div class="container">
-    <div class="section-head"><div><span class="label">Votre parcours</span><h2 class="h2" id="recent-title">Vus <em>récemment</em>.</h2></div></div>
+    <div class="section-head"><div><span class="label">Votre parcours</span><h2 class="h2" id="recent-title">Vus <em>récemment</em></h2></div></div>
     <div class="product-grid" data-list="recently_viewed">${list.map(x => card(x, { compact: true, list: 'recently_viewed' })).join('')}</div>
   </div></section>`;
 }
 
 function buybar(p) {
   return `<div class="buybar" data-buybar aria-hidden="true">
-    <div class="buybar__info"><p>${esc(p.n)}</p><span class="price">${money(p.p)}</span></div>
+    <div class="buybar__info"><p>${esc(p.n)}</p><span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p)}</span></div>
     <a class="icon-btn" href="${waProduct(p)}" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp" data-wa-product="${esc(p.h)}" tabindex="-1">${icon('whatsapp', 'wa-icon')}</a>
     ${p.a ? `<button class="btn" type="button" data-add-main tabindex="-1">Ajouter au panier</button>` : ''}
   </div>`;
@@ -174,7 +174,7 @@ export async function mountProduct(db) {
   P = DB.get(params().get('p'));
   if (!P) {
     document.title = 'Produit introuvable — Mobilia Home';
-    $('#main').innerHTML = `<div class="error-state"><div><p class="display">404</p><h1 class="h2">Ce produit n’est plus disponible.</h1>
+    $('#main').innerHTML = `<div class="error-state"><div><p class="display">404</p><h1 class="h2">Ce produit n’est plus disponible</h1>
       <p>Il a peut-être été retiré de la collection. Découvrez des pièces similaires dans nos univers.</p>
       <div class="empty-state__links">${SITE.rooms.map(r => `<a class="chip" href="${r.href}">${esc(r.title)}</a>`).join('')}</div></div></div>`;
     return;

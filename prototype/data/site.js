@@ -4,27 +4,24 @@
    anything Mobilia has not published (e.g. opening hours) is left null and hidden in the UI. */
 window.MOBILIA_SITE = {
   shopUrl: 'https://mobilia.ma',
-  whatsapp: '212661054742',
+  whatsapp: '212661430645',
   email: 'triangledormobilia@gmail.com',
-  phone: { label: '06 61 05 47 64', tel: '+212661054764' },
+  phone: { label: '06 61 43 06 45', tel: '+212661430645' },
 
+  /* One message only: the sale, shown in mustard bold (computed ceiling, see {superDealsMax}) */
   announcements: [
-    { text: 'Livraison express <strong>sous 48h</strong>, partout au Maroc', href: 'index.html#services' },
-    { text: 'Super Deals : jusqu’à <strong>−{superDealsMax} %</strong> sur une sélection', href: 'collection.html?c=super-deals' },
-    { text: 'Montage <strong>offert</strong> par nos menuisiers', href: 'index.html#services' },
-    { text: 'Crédit gratuit — renseignez-vous auprès de nos conseillers', href: 'index.html#services' },
+    { text: 'Soldes : jusqu’à −{superDealsMax} % sur une sélection', href: 'collection.html?c=super-deals' },
   ],
-
   stores: [
     { id: 'bourgogne', city: 'Casablanca', name: 'Bourgogne', tag: 'Showroom',
-      address: 'Av. Dr Med Sijilmassi (ex av. du Phare), Bourgogne', phones: ['0661 05 47 64', '0522 20 27 79'], hours: null,
+      address: 'Av. Dr Med Sijilmassi (ex av. du Phare), Bourgogne', phones: ['06 61 43 06 45', '0522 20 27 79'], hours: null,
       page: 'https://mobilia.ma/pages/nos-magasins-bourgogne-casablanca' },
     { id: 'ghandi', city: 'Casablanca', name: 'Boulevard Ghandi', tag: 'Showroom',
-      address: '230, Boulevard Ghandi', phones: ['0661 05 47 66'], hours: null },
+      address: '230, Boulevard Ghandi', phones: ['06 61 43 06 45'], hours: null },
     { id: 'roches-noires', city: 'Casablanca', name: 'Roches Noires', tag: 'Outlet',
-      address: '315, Av. Ambassadeur Ben Aicha, Quartier Roches Noires', phones: ['06 62 22 63 69'], hours: null },
+      address: '315, Av. Ambassadeur Ben Aicha, Quartier Roches Noires', phones: ['06 61 43 06 45'], hours: null },
     { id: 'agdal', city: 'Rabat', name: 'Agdal', tag: 'Showroom',
-      address: '15, Avenue Hassan II, Résidence Meriam, Agdal', phones: ['0662 05 18 00', '0674 06 09 35'], hours: null },
+      address: '15, Avenue Hassan II, Résidence Meriam, Agdal', phones: ['06 61 43 06 45'], hours: null },
   ],
 
   social: [
@@ -46,16 +43,29 @@ window.MOBILIA_SITE = {
     'pack-chambre-a-coucher-dora-lit-coffre-5-pieces-metal-noir': 1,
   },
 
-  hero: {
-    eyebrow: 'Nouvelle collection',
-    title: 'Le design qui <em>transforme</em> votre intérieur.',
-    text: 'Salons sur mesure, tables, chambres : 30 ans d’expertise au prix d’usine, livrés et montés chez vous.',
-    product: 'salon-aura-canape-d-angle-design',
-    hotspot: { x: 47, y: 56 },
-    primary: { label: 'Découvrir la collection', href: 'collection.html?c=nouvelle-collection-1' },
-    secondary: { label: 'Voir nos salons', href: 'collection.html?c=salons-d-angle-sur-mesure' },
-  },
-
+  /* Hero carousel — each slide = copy + CTA + one real product photo (tag shows its live price) */
+  hero: [
+    { eyebrow: 'Nouvelle collection', title: 'Le design qui <em>transforme</em> votre intérieur',
+      text: 'Salons sur mesure, tables, chambres : 30 ans d’expertise au prix d’usine, livrés et montés chez vous',
+      product: 'salon-aura-canape-d-angle-design', hotspot: { x: 47, y: 56 },
+      primary: { label: 'Découvrir la collection', href: 'collection.html?c=nouvelle-collection-1' },
+      secondary: { label: 'Voir nos salons', href: 'collection.html?c=salons-d-angle-sur-mesure' } },
+    { eyebrow: 'Salle à manger', title: 'Recevoir autour d’une <em>belle</em> table',
+      text: 'Tables à manger, chaises et buffets en bois massif, livrés et montés par nos menuisiers',
+      product: 'table-a-manger-ronde-avec-6-chaises', hotspot: { x: 50, y: 56 },
+      primary: { label: 'Voir les tables à manger', href: 'collection.html?c=table-a-manger-1' },
+      secondary: { label: 'Toute la salle à manger', href: 'collection.html?room=sejour' } },
+    { eyebrow: 'Chambre', title: 'Une chambre <em>douce</em> et enveloppante',
+      text: 'Lits tapissés, chevets, commodes et matelas pour composer une chambre qui vous ressemble',
+      product: 'lit-tapisse-hania-160x200-tissu-bouclette-design-chic', hotspot: { x: 50, y: 60 },
+      primary: { label: 'Voir les lits', href: 'collection.html?c=lits-adulte-1' },
+      secondary: { label: 'Toute la chambre', href: 'collection.html?room=chambre' } },
+    { eyebrow: 'Offres du moment', title: 'Les <em>soldes</em> Mobilia',
+      text: 'Lits, fauteuils, tables et canapés à prix doux, dans la limite des stocks disponibles',
+      product: 'lit-tapisse-serenity-gris-clair-sommier-personnalisable', hotspot: { x: 50, y: 60 },
+      primary: { label: 'Voir toutes les offres', href: 'collection.html?c=super-deals' },
+      secondary: { label: 'Voir les lits en promo', href: 'collection.html?c=lits-adulte-1' } },
+  ],
   trust: [
     { k: '30 <em>ans</em>', v: 'd’expertise dans l’ameublement' },
     { k: '48<em>h</em>', v: 'Livraison express, partout au Maroc' },
@@ -72,12 +82,15 @@ window.MOBILIA_SITE = {
     { title: 'Jardin', href: 'collection.html?c=espace-dexterieur', collections: ['espace-dexterieur'], image: 'salon-dexterieur-belen' },
   ],
 
+  /* Extra category cards in the "Aménagez chaque espace" rail (real collections) */
+  roomsExtra: ['canape-sofa', 'table-basse-1', 'fauteuil-1', 'chaises-1', 'meuble-tv-1'],
+
   campaign: {
     eyebrow: 'Offres du moment',
     title: 'Les<br>Soldes',
     text: 'Méridiennes, lits et fauteuils à prix doux, dans la limite des stocks disponibles. Le « jusqu’à » est calculé sur les prix affichés.',
     cta: { label: 'Voir toutes les offres', href: 'collection.html?c=super-deals' },
-    products: ['meridienne-bobo-bouclette-gris-perle-sur-mesure', 'lit-tapisse-tio-creme-boucle-design-galbe-sommier', 'fauteuil-palvin-tissu-orange-socle-bois-massif'],
+    products: ['meridienne-bobo-bouclette-gris-perle-sur-mesure', 'lit-tapisse-tio-creme-boucle-design-galbe-sommier', 'fauteuil-palvin-tissu-orange-socle-bois-massif', 'lit-tapisse-serenity-gris-clair-sommier-personnalisable', 'salon-dexterieur-belen', 'table-basse-lost-3', 'lit-tapisse-blanc-velours-personnalisable', 'clic-clac-lyuba', 'fauteuil-dalia-velours-capitonne-pieds-bois', 'chaise-en-metal-cordon', 'canape-sofa-lucky-velours-vert-emeraude', 'table-gigogne-en-bois', 'lit-bamboo-confort-naturel-technologie-respirante'],
   },
 
   selection: [
@@ -89,9 +102,10 @@ window.MOBILIA_SITE = {
 
   story: {
     eyebrow: 'Mobilia Home depuis 30 ans',
-    title: 'Des meubles pensés pour être <em>vécus</em>.',
+    title: 'Des meubles pensés pour être <em>vécus</em>',
     text: 'Depuis trois décennies, Mobilia accompagne les familles marocaines dans l’aménagement de leur intérieur. Nous sélectionnons des pièces au design actuel, au prix d’usine, et nous les livrons et les montons chez vous.',
     images: ['salon-angle-mona-270x205-bois-massif-moderne', 'fauteuil-hermes-design-organique-blanc-creme'],
+    spots: [{ x: 58, y: 62 }, { x: 50, y: 58 }],
     pillars: [
       { t: 'Prix d’usine', d: 'Le design contemporain, sans intermédiaire superflu.' },
       { t: 'Sur mesure', d: 'Salons d’angle personnalisables : dimensions, angle, coloris, tissus anti-taches.' },
@@ -130,16 +144,16 @@ window.MOBILIA_SITE = {
     text: 'Envoyez-nous vos dimensions, votre budget et vos inspirations. Nos experts en décoration vous écoutent, vous conseillent et vous accompagnent — pour tous les budgets.',
     message: 'Bonjour Mobilia, j’ai un projet d’aménagement et j’aimerais être conseillé(e). Pièce : … / Dimensions : … / Budget : …',
     steps: [
-      { t: 'Vous partagez votre espace', d: 'Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée.' },
-      { t: 'Nous vous conseillons', d: 'Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés.' },
-      { t: 'Vous choisissez votre mobilier', d: 'En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit.' },
-      { t: 'Mobilia livre et installe', d: 'Livraison partout au Maroc et montage offert par nos techniciens menuisiers.' },
+      { e: '📸', t: 'Vous partagez votre espace', d: 'Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée.' },
+      { e: '💡', t: 'Nous vous conseillons', d: 'Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés.' },
+      { e: '🛋️', t: 'Vous choisissez votre mobilier', d: 'En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit.' },
+      { e: '🚚', t: 'Mobilia livre et installe', d: 'Livraison partout au Maroc et montage offert par nos techniciens menuisiers.' },
     ],
   },
 
   outlet: {
     collection: 'outlet-roches-noires',
-    title: 'Les belles pièces. Les derniers <em>prix</em>.',
+    title: 'Les belles pièces, les derniers <em>prix</em>',
     text: 'Fins de séries et pièces d’exposition à prix réduits, à découvrir en ligne et dans notre showroom de Roches Noires.',
   },
 
@@ -151,7 +165,7 @@ window.MOBILIA_SITE = {
     { icon: 'card', t: 'Crédit gratuit', d: 'Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.' },
     { icon: 'ruler', t: 'Sur mesure', d: 'Salons d’angle et packs chambre personnalisables : dimensions, coloris, tissus anti-taches.' },
     { icon: 'gift', t: 'My Wishlist', d: 'Mariage, naissance, anniversaire : ouvrez votre liste et profitez de −5 % sur les achats de vos proches, et d’un bon cadeau surprise.' },
-    { icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 05 47 64 et sur WhatsApp.' },
+    { icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.' },
   ],
 
   journal: [
@@ -180,7 +194,7 @@ window.MOBILIA_SITE = {
     { q: 'Puis-je voir les meubles avant d’acheter ?', a: 'Oui. Nos showrooms de Casablanca (Bourgogne, Boulevard Ghandi, Roches Noires) et de Rabat (Agdal) vous accueillent. Certains modèles sont disponibles à l’essai au showroom Bourgogne.' },
     { q: 'Proposez-vous un conseil en décoration ?', a: 'Oui, avec Home Décor : nos experts en décoration vous écoutent, vous conseillent et vous accompagnent dans la réalisation de vos projets. Un service adapté à tous les budgets.' },
     { q: 'Comment retourner un article ?', a: 'Pour être éligible à un retour, l’article doit être dans l’état où vous l’avez reçu, inutilisé, dans son emballage d’origine et accompagné de la preuve d’achat. Les articles soldés et les produits sur mesure ne peuvent pas être retournés. Contactez-nous à triangledormobilia@gmail.com pour toute demande.' },
-    { q: 'Comment faire une réclamation ?', a: 'Notre service client est à votre écoute au 06 61 05 47 64 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.' },
+    { q: 'Comment faire une réclamation ?', a: 'Notre service client est à votre écoute au 06 61 43 06 45 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.' },
   ],
 
   /* Rules for "Complétez votre intérieur" (in Shopify: product metafield mobilia.complements,
