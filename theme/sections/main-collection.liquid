@@ -32,18 +32,23 @@
   assign eyebrow = section.settings.eyebrow | default: parent_label
 -%}
 {%- paginate collection.products by section.settings.per_page -%}
-<header class="plp-head{% if dark %} plp-head--dark on-dark{% endif %}{% unless collection.image and section.settings.show_image %} plp-head--noimg{% endunless %}">
-  <div class="container">
+{%- liquid
+  assign hero_img = nil
+  if section.settings.show_image
+    assign hero_img = collection.image
+    if hero_img == blank
+      assign hero_img = collection.products.first.featured_media.preview_image
+    endif
+  endif
+-%}
+{%- comment -%} Full-width band: chocolate copy panel + large photo (falls back to the first product's photo) {%- endcomment -%}
+<header class="plp-hero on-dark{% if dark %} plp-hero--night{% endif %}{% unless hero_img %} plp-hero--noimg{% endunless %}">
+  <div class="plp-hero__copy">
     {% render 'breadcrumbs', collection: collection %}
-    <div class="plp-head__grid">
-      <div class="plp-head__copy">
-        {%- if eyebrow != blank -%}<p class="label" style="color:{% if dark %}var(--saffron){% else %}var(--taupe){% endif %};margin-bottom:1rem">{{ eyebrow }}</p>{%- endif -%}
-        <h1 class="h1 plp-head__title">{{ collection.title }}</h1>
-        {%- if collection.description != blank -%}<div class="plp-head__desc body-l rte">{{ collection.description }}</div>{%- endif -%}
-      </div>
-      {%- if collection.image and section.settings.show_image -%}
-        <div class="plp-head__media media">{% render 'image', image: collection.image, sizes: '33vw', max: 960, eager: true, alt: '' %}</div>
-      {%- endif -%}
+    <div class="plp-hero__text">
+      {%- if eyebrow != blank -%}<p class="label plp-hero__eyebrow">{{ eyebrow }}</p>{%- endif -%}
+      <h1 class="plp-hero__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="plp-hero__desc rte">{{ collection.description }}</div>{%- endif -%}
     </div>
     {%- if siblings -%}
       <nav class="subnav" aria-label="{{ 'collections.subnav' | t }}"><div class="scroller">
@@ -54,6 +59,9 @@
       </div></nav>
     {%- endif -%}
   </div>
+  {%- if hero_img -%}
+    <div class="plp-hero__media media">{% render 'image', image: hero_img, sizes: '(min-width:1024px) 55vw, 100vw', max: 1600, eager: true, alt: '' %}</div>
+  {%- endif -%}
 </header>
 
 <div class="toolbar"><div class="container toolbar__inner">

@@ -5,7 +5,7 @@
 window.MOBILIA_SITE = {
   shopUrl: 'https://mobilia.ma',
   whatsapp: '212661430645',
-  email: 'triangledormobilia@gmail.com',
+  email: 'direction@mobilia.ma',
   phone: { label: '06 61 43 06 45', tel: '+212661430645' },
 
   /* One message only: the sale, shown in mustard bold (computed ceiling, see {superDealsMax}) */
@@ -197,7 +197,7 @@ window.MOBILIA_SITE = {
     { q: 'Puis-je personnaliser mon salon ?', a: 'Nos salons d’angle sont personnalisables : dimensions ajustables, choix de l’angle, large choix de coloris et tissus anti-taches. Faites une demande de devis personnalisé à nos conseillers.' },
     { q: 'Puis-je voir les meubles avant d’acheter ?', a: 'Oui. Nos showrooms de Casablanca (Bourgogne, Boulevard Ghandi, Roches Noires) et de Rabat (Agdal) vous accueillent. Certains modèles sont disponibles à l’essai au showroom Bourgogne.' },
     { q: 'Proposez-vous un conseil en décoration ?', a: 'Oui, avec Home Décor : nos experts en décoration vous écoutent, vous conseillent et vous accompagnent dans la réalisation de vos projets. Un service adapté à tous les budgets.' },
-    { q: 'Comment retourner un article ?', a: 'Pour être éligible à un retour, l’article doit être dans l’état où vous l’avez reçu, inutilisé, dans son emballage d’origine et accompagné de la preuve d’achat. Les articles soldés et les produits sur mesure ne peuvent pas être retournés. Contactez-nous à triangledormobilia@gmail.com pour toute demande.' },
+    { q: 'Comment retourner un article ?', a: 'Pour être éligible à un retour, l’article doit être dans l’état où vous l’avez reçu, inutilisé, dans son emballage d’origine et accompagné de la preuve d’achat. Les articles soldés et les produits sur mesure ne peuvent pas être retournés. Contactez-nous à direction@mobilia.ma pour toute demande.' },
     { q: 'Comment faire une réclamation ?', a: 'Notre service client est à votre écoute au 06 61 43 06 45 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.' },
   ],
 
@@ -217,7 +217,7 @@ window.MOBILIA_SITE = {
     'Table basse': ['fauteuil-1', 'meuble-tv-1', 'poufs'],
     'Table de coin': ['fauteuil-1', 'table-basse-1', 'poufs'],
     'Meuble TV': ['table-basse-1', 'buffets', 'petit-rangement-1'],
-    'Table à manger': ['chaises-1', 'buffets', 'console-1'],
+    'Table à manger': ['chaises-1', 'buffets', 'meuble-tv-1', 'salons-d-angle-sur-mesure'],
     'Chaise': ['table-a-manger-1', 'buffets', 'console-1'],
     'Buffet': ['table-a-manger-1', 'chaises-1', 'console-1'],
     'Console': ['meuble-a-chaussures-1', 'buffets', 'petit-rangement-1'],

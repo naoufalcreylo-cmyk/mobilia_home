@@ -77,18 +77,19 @@ function headHtml() {
     ${c.kind === 'room' ? `<a class="chip is-active" aria-current="page" href="">Tout</a>` : ''}
     ${c.sub.map(([h, l]) => `<a class="chip${h === c.handle ? ' is-active' : ''}" href="${collectionUrl(h)}"${h === c.handle ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}
   </div></nav>` : '';
-  return `<header class="plp-head${c.dark ? ' plp-head--dark on-dark' : ''}${c.image ? '' : ' plp-head--noimg'}"><div class="container">
-    <ol class="crumbs" role="list" aria-label="Fil d’Ariane"><li><a href="index.html">Accueil</a></li>${c.crumbs.map(([l, href]) => `<li>${href ? `<a href="${href}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol>
-    <div class="plp-head__grid">
-      <div class="plp-head__copy">
-        <p class="label" style="color:${c.dark ? 'var(--saffron)' : 'var(--taupe)'};margin-bottom:1rem">${esc(c.eyebrow)}</p>
-        <h1 class="h1 plp-head__title">${esc(c.title)}</h1>
-        ${c.desc ? `<p class="plp-head__desc body-l">${esc(c.desc)}</p>` : ''}
+  /* Full-width band: chocolate copy panel + large photo (outlet and search/favourites keep a plain band) */
+  return `<header class="plp-hero on-dark${c.dark ? ' plp-hero--night' : ''}${c.image ? '' : ' plp-hero--noimg'}">
+    <div class="plp-hero__copy">
+      <ol class="crumbs" role="list" aria-label="Fil d’Ariane"><li><a href="index.html">Accueil</a></li>${c.crumbs.map(([l, href]) => `<li>${href ? `<a href="${href}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol>
+      <div class="plp-hero__text">
+        <p class="label plp-hero__eyebrow">${esc(c.eyebrow)}</p>
+        <h1 class="plp-hero__title">${esc(c.title)}</h1>
+        ${c.desc ? `<p class="plp-hero__desc">${esc(c.desc)}</p>` : ''}
       </div>
-      ${c.image ? `<div class="plp-head__media media">${img(c.image, { alt: '', sizes: '33vw', max: 960, eager: true })}</div>` : ''}
+      ${sub}
     </div>
-    ${sub}
-  </div></header>`;
+    ${c.image ? `<div class="plp-hero__media media">${img(c.image, { alt: '', sizes: '(min-width:1024px) 55vw, 100vw', max: 1600, eager: true })}</div>` : ''}
+  </header>`;
 }
 function filtersHtml(list) {
   const groups = Object.entries(FACETS).map(([k, f]) => {

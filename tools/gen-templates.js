@@ -20,6 +20,8 @@ const strip = s => s.replace(/<[^>]+>/g, '');
 // Homepage (owner layout rules, Dec 2026): tight spacing, one-line titles without full stops, no product
 // counts. Removed sections: selection, packs, outlet, stores, journal, final CTA.
 const CAT = require('../prototype/data/catalog.json');
+// Menu label of a collection (e.g. 'buffets' -> 'Buffet'): the kind of piece expected from it
+const labelOf = h => { for (const n of CAT.nav) for (const gr of n.groups || []) for (const [hh, l] of gr.items) if (hh === h) return l; return (CAT.collections.find(c => c.h === h) || {}).t || ''; };
 const navTitle = h => { for (const n of CAT.nav) for (const g of n.groups || []) for (const [hh, l] of g.items) if (hh === h) return l; return h; };
 const firstProduct = h => (CAT.products.find(p => p.a && p.i.length && p.cl.includes(h)) || {}).h || '';
 const lookSpots = l => {
@@ -96,7 +98,11 @@ const product = {
       },
       block_order: ['title', 'price', 'stock', 'custom', 'buy', 'perks', 'details'],
     },
-    complete: { type: 'complete-the-room', settings: {} },
+    complete: { type: 'complete-the-room', settings: {}, ...blocks('rule', Object.entries(S.complements), ([type, cols]) => {
+      const s = { product_type: type };
+      cols.slice(0, 4).forEach((h, i) => { s['collection_' + (i + 1)] = h; s['kind_' + (i + 1)] = labelOf(h); });
+      return s;
+    }) },
     recent: { type: 'recently-viewed', settings: {} },
   },
   order: ['main', 'complete', 'recent'],

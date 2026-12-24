@@ -44,7 +44,388 @@
     },
     "complete": {
       "type": "complete-the-room",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "rule_1": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Salon d'angle",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "fauteuil-1",
+            "kind_2": "Fauteuil",
+            "collection_3": "meuble-tv-1",
+            "kind_3": "Meuble TV",
+            "collection_4": "poufs",
+            "kind_4": "Pouf"
+          }
+        },
+        "rule_2": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Salon en U",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "fauteuil-1",
+            "kind_2": "Fauteuil",
+            "collection_3": "meuble-tv-1",
+            "kind_3": "Meuble TV"
+          }
+        },
+        "rule_3": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Salon marocain",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "table-de-coin",
+            "kind_2": "Table de coin",
+            "collection_3": "poufs",
+            "kind_3": "Pouf"
+          }
+        },
+        "rule_4": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Salon 3 2 1",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "meuble-tv-1",
+            "kind_2": "Meuble TV",
+            "collection_3": "table-de-coin",
+            "kind_3": "Table de coin"
+          }
+        },
+        "rule_5": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Salon",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "fauteuil-1",
+            "kind_2": "Fauteuil",
+            "collection_3": "meuble-tv-1",
+            "kind_3": "Meuble TV"
+          }
+        },
+        "rule_6": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Canapé",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "fauteuil-1",
+            "kind_2": "Fauteuil",
+            "collection_3": "poufs",
+            "kind_3": "Pouf"
+          }
+        },
+        "rule_7": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Clic-clac",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "poufs",
+            "kind_2": "Pouf",
+            "collection_3": "table-de-coin",
+            "kind_3": "Table de coin"
+          }
+        },
+        "rule_8": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Méridienne",
+            "collection_1": "fauteuil-1",
+            "kind_1": "Fauteuil",
+            "collection_2": "table-de-coin",
+            "kind_2": "Table de coin",
+            "collection_3": "poufs",
+            "kind_3": "Pouf"
+          }
+        },
+        "rule_9": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Fauteuil",
+            "collection_1": "table-de-coin",
+            "kind_1": "Table de coin",
+            "collection_2": "poufs",
+            "kind_2": "Pouf",
+            "collection_3": "table-basse-1",
+            "kind_3": "Table basse"
+          }
+        },
+        "rule_10": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Pouf",
+            "collection_1": "fauteuil-1",
+            "kind_1": "Fauteuil",
+            "collection_2": "table-basse-1",
+            "kind_2": "Table basse",
+            "collection_3": "table-de-coin",
+            "kind_3": "Table de coin"
+          }
+        },
+        "rule_11": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Table basse",
+            "collection_1": "fauteuil-1",
+            "kind_1": "Fauteuil",
+            "collection_2": "meuble-tv-1",
+            "kind_2": "Meuble TV",
+            "collection_3": "poufs",
+            "kind_3": "Pouf"
+          }
+        },
+        "rule_12": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Table de coin",
+            "collection_1": "fauteuil-1",
+            "kind_1": "Fauteuil",
+            "collection_2": "table-basse-1",
+            "kind_2": "Table basse",
+            "collection_3": "poufs",
+            "kind_3": "Pouf"
+          }
+        },
+        "rule_13": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Meuble TV",
+            "collection_1": "table-basse-1",
+            "kind_1": "Table basse",
+            "collection_2": "buffets",
+            "kind_2": "Buffet",
+            "collection_3": "petit-rangement-1",
+            "kind_3": "Étagère & bibliothèque"
+          }
+        },
+        "rule_14": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Table à manger",
+            "collection_1": "chaises-1",
+            "kind_1": "Chaise",
+            "collection_2": "buffets",
+            "kind_2": "Buffet",
+            "collection_3": "meuble-tv-1",
+            "kind_3": "Meuble TV",
+            "collection_4": "salons-d-angle-sur-mesure",
+            "kind_4": "Salon d'angle"
+          }
+        },
+        "rule_15": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Chaise",
+            "collection_1": "table-a-manger-1",
+            "kind_1": "Table à manger",
+            "collection_2": "buffets",
+            "kind_2": "Buffet",
+            "collection_3": "console-1",
+            "kind_3": "Console"
+          }
+        },
+        "rule_16": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Buffet",
+            "collection_1": "table-a-manger-1",
+            "kind_1": "Table à manger",
+            "collection_2": "chaises-1",
+            "kind_2": "Chaise",
+            "collection_3": "console-1",
+            "kind_3": "Console"
+          }
+        },
+        "rule_17": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Console",
+            "collection_1": "meuble-a-chaussures-1",
+            "kind_1": "Meuble à chaussures",
+            "collection_2": "buffets",
+            "kind_2": "Buffet",
+            "collection_3": "petit-rangement-1",
+            "kind_3": "Étagère & bibliothèque"
+          }
+        },
+        "rule_18": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Lit",
+            "collection_1": "matelas",
+            "kind_1": "Matelas",
+            "collection_2": "chevet",
+            "kind_2": "Chevet",
+            "collection_3": "commode-1",
+            "kind_3": "Commode"
+          }
+        },
+        "rule_19": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Pack",
+            "collection_1": "matelas",
+            "kind_1": "Matelas",
+            "collection_2": "armoire-1",
+            "kind_2": "Armoire",
+            "collection_3": "commode-1",
+            "kind_3": "Commode"
+          }
+        },
+        "rule_20": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Matelas",
+            "collection_1": "lits-adulte-1",
+            "kind_1": "Lit adulte",
+            "collection_2": "chevet",
+            "kind_2": "Chevet",
+            "collection_3": "commode-1",
+            "kind_3": "Commode"
+          }
+        },
+        "rule_21": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Chevet",
+            "collection_1": "lits-adulte-1",
+            "kind_1": "Lit adulte",
+            "collection_2": "commode-1",
+            "kind_2": "Commode",
+            "collection_3": "matelas",
+            "kind_3": "Matelas"
+          }
+        },
+        "rule_22": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Commode",
+            "collection_1": "chevet",
+            "kind_1": "Chevet",
+            "collection_2": "armoire-1",
+            "kind_2": "Armoire",
+            "collection_3": "lits-adulte-1",
+            "kind_3": "Lit adulte"
+          }
+        },
+        "rule_23": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Armoire",
+            "collection_1": "commode-1",
+            "kind_1": "Commode",
+            "collection_2": "chevet",
+            "kind_2": "Chevet",
+            "collection_3": "meuble-a-chaussures-1",
+            "kind_3": "Meuble à chaussures"
+          }
+        },
+        "rule_24": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Lit enfant",
+            "collection_1": "bureaux-enfants",
+            "kind_1": "Bureau junior",
+            "collection_2": "chaises-de-bureaux",
+            "kind_2": "Chaise de bureau",
+            "collection_3": "matelas",
+            "kind_3": "Matelas"
+          }
+        },
+        "rule_25": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Bureau junior",
+            "collection_1": "chaises-de-bureaux",
+            "kind_1": "Chaise de bureau",
+            "collection_2": "lits-enfants",
+            "kind_2": "Lit enfant & junior",
+            "collection_3": "petit-rangement-1",
+            "kind_3": "Étagère & bibliothèque"
+          }
+        },
+        "rule_26": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Chaise de bureau",
+            "collection_1": "bureaux-enfants",
+            "kind_1": "Bureau junior",
+            "collection_2": "petit-rangement-1",
+            "kind_2": "Étagère & bibliothèque",
+            "collection_3": "lits-enfants",
+            "kind_3": "Lit enfant & junior"
+          }
+        },
+        "rule_27": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Meuble à chaussures",
+            "collection_1": "console-1",
+            "kind_1": "Console",
+            "collection_2": "armoire-1",
+            "kind_2": "Armoire",
+            "collection_3": "petit-rangement-1",
+            "kind_3": "Étagère & bibliothèque"
+          }
+        },
+        "rule_28": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Étagère",
+            "collection_1": "meuble-tv-1",
+            "kind_1": "Meuble TV",
+            "collection_2": "buffets",
+            "kind_2": "Buffet",
+            "collection_3": "console-1",
+            "kind_3": "Console"
+          }
+        },
+        "rule_29": {
+          "type": "rule",
+          "settings": {
+            "product_type": "Jardin",
+            "collection_1": "espace-dexterieur",
+            "kind_1": "Espace d'exterieur"
+          }
+        }
+      },
+      "block_order": [
+        "rule_1",
+        "rule_2",
+        "rule_3",
+        "rule_4",
+        "rule_5",
+        "rule_6",
+        "rule_7",
+        "rule_8",
+        "rule_9",
+        "rule_10",
+        "rule_11",
+        "rule_12",
+        "rule_13",
+        "rule_14",
+        "rule_15",
+        "rule_16",
+        "rule_17",
+        "rule_18",
+        "rule_19",
+        "rule_20",
+        "rule_21",
+        "rule_22",
+        "rule_23",
+        "rule_24",
+        "rule_25",
+        "rule_26",
+        "rule_27",
+        "rule_28",
+        "rule_29"
+      ]
     },
     "recent": {
       "type": "recently-viewed",

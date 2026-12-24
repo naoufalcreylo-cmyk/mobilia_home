@@ -1,21 +1,50 @@
 {%- comment -%}
   "Complétez votre intérieur". Priority:
-  1. product metafield mobilia.complements (list of product references) — stylist-curated
-  2. Shopify complementary recommendations (Search & Discovery app > Complementary products),
-     lazy-loaded through /recommendations/products?intent=complementary&section_id=…
+  1. product metafield mobilia.complements (list of product references): stylist-curated
+  2. category rules (blocks "Règle"): for a product type, up to 4 collections; from each one the first
+     available piece of the expected kind (e.g. "Buffet") is shown, so a console filed as a buffet is skipped
+  3. Shopify complementary recommendations (Search & Discovery app), lazy-loaded through
+     /recommendations/products?intent=complementary&section_id=…
 {%- endcomment -%}
 {%- liquid
   assign curated = product.metafields.mobilia.complements.value
+  assign ptype = product.metafields.mobilia.category.value | default: product.type
+  assign rule = nil
+  for block in section.blocks
+    if block.settings.product_type == ptype
+      assign rule = block
+      break
+    endif
+  endfor
   if recommendations.performed
     assign items = recommendations.products
   else
     assign items = curated
   endif
+  assign use_rule = false
+  if items == blank and rule != nil
+    assign use_rule = true
+  endif
+  assign n_cols = 3
+  if use_rule
+    assign n_cols = 0
+    for i in (1..4)
+      assign ck = 'collection_' | append: i
+      if rule.settings[ck] != blank
+        assign n_cols = n_cols | plus: 1
+      endif
+    endfor
+  elsif items.size > 3
+    assign n_cols = 4
+  endif
+  assign wait_reco = false
+  if curated == blank and use_rule == false and recommendations.performed == false
+    assign wait_reco = true
+  endif
 -%}
 <section class="section section--linen" aria-labelledby="complete-{{ section.id }}"
-  {%- if curated == blank and recommendations.performed == false %} data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=3&intent=complementary&section_id={{ section.id }}"{% endif %}
-  {%- if curated == blank and recommendations.performed == false %} hidden{% endif %}>
-  {%- if items.size > 0 -%}
+  {%- if wait_reco %} data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=4&intent=complementary&section_id={{ section.id }}" hidden{% endif %}>
+  {%- if items.size > 0 or use_rule -%}
   <div class="container complete__grid">
     <div class="complete__intro">
       <span class="label">{{ section.settings.eyebrow }}</span>
@@ -24,15 +53,53 @@
       {%- capture compose_msg -%}{{ 'products.compose_message' | t: title: product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
       <a class="btn btn--wa" style="margin-top:1.5rem" href="{% render 'whatsapp-url', message: compose_msg %}" target="_blank" rel="noopener" data-wa-context="complete_room">{% render 'icon', name: 'whatsapp', class: 'wa-icon' %}{{ section.settings.cta_label }}</a>
     </div>
-    <div class="complete__list" data-list="complete_the_room">
-      {%- for p in items limit: 3 -%}
-        <div class="complete__group">
-          <span class="label">{{ p.metafields.mobilia.category.value | default: p.type }}</span>
-          {% render 'product-card', product: p, compact: true, list: 'complete_the_room', sizes: '(min-width:1024px) 20vw, 66vw' %}
-          {%- assign col = p.collections.first -%}
-          {%- if col -%}<a class="link-arrow" href="{{ col.url }}">{{ 'products.all_models' | t }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
-        </div>
-      {%- endfor -%}
+    <div class="complete__list" data-list="complete_the_room" style="--n: {{ n_cols }}">
+      {%- if use_rule -%}
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign ck = 'collection_' | append: i
+            assign tk = 'kind_' | append: i
+            assign col = rule.settings[ck]
+            assign kind = rule.settings[tk]
+            assign pick = nil
+            if col != blank
+              for p in col.products
+                if p.available and p.id != product.id and p.featured_media
+                  assign p_kind = p.metafields.mobilia.category.value | default: p.type
+                  assign p_name = p.title | downcase
+                  assign k_down = kind | downcase
+                  if kind == blank or p_kind == kind
+                    assign wrong_name = false
+                    if kind != blank and p_name contains 'console' and k_down != 'console'
+                      assign wrong_name = true
+                    endif
+                    unless wrong_name
+                      assign pick = p
+                      break
+                    endunless
+                  endif
+                endif
+              endfor
+            endif
+          -%}
+          {%- if pick -%}
+            <div class="complete__group">
+              <span class="label">{{ kind | default: col.title }}</span>
+              {% render 'product-card', product: pick, compact: true, list: 'complete_the_room', sizes: '(min-width:1024px) 18vw, 66vw' %}
+              <a class="link-arrow" href="{{ col.url }}">{{ 'products.all_models' | t }} {% render 'icon', name: 'arrow' %}</a>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for p in items limit: 4 -%}
+          <div class="complete__group">
+            <span class="label">{{ p.metafields.mobilia.category.value | default: p.type }}</span>
+            {% render 'product-card', product: p, compact: true, list: 'complete_the_room', sizes: '(min-width:1024px) 18vw, 66vw' %}
+            {%- assign col = p.collections.first -%}
+            {%- if col -%}<a class="link-arrow" href="{{ col.url }}">{{ 'products.all_models' | t }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
     </div>
   </div>
   {%- endif -%}
@@ -45,6 +112,19 @@
     { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Complétez votre <em>intérieur</em>" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "Des pièces choisies pour accompagner ce modèle et composer une pièce cohérente." },
     { "type": "text", "id": "cta_label", "label": "Bouton WhatsApp", "default": "Composer avec un conseiller" }
+  ],
+  "blocks": [
+    { "type": "rule", "name": "Règle par catégorie", "settings": [
+      { "type": "text", "id": "product_type", "label": "Pour les produits de type", "info": "Type ou métachamp mobilia.category, ex. Table à manger" },
+      { "type": "collection", "id": "collection_1", "label": "Collection 1" },
+      { "type": "text", "id": "kind_1", "label": "Type attendu 1", "info": "ex. Chaise (vide : tous)" },
+      { "type": "collection", "id": "collection_2", "label": "Collection 2" },
+      { "type": "text", "id": "kind_2", "label": "Type attendu 2" },
+      { "type": "collection", "id": "collection_3", "label": "Collection 3" },
+      { "type": "text", "id": "kind_3", "label": "Type attendu 3" },
+      { "type": "collection", "id": "collection_4", "label": "Collection 4" },
+      { "type": "text", "id": "kind_4", "label": "Type attendu 4" }
+    ] }
   ]
 }
 {% endschema %}

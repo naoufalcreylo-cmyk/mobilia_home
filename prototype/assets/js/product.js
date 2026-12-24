@@ -1,5 +1,5 @@
 /* Mobilia Home — product page (templates/product.json + main-product section). */
-import { SITE, $, $$, esc, money, pct, dims, img, imgUrl, productUrl, collectionUrl, liveProductUrl, wishlist, recent, wa, waProduct, loadDescriptions, observeList, compatible, markLoaded, jsonld, track, gaItem, params } from './core.js';
+import { SITE, $, $$, esc, norm, money, pct, dims, img, imgUrl, productUrl, collectionUrl, liveProductUrl, wishlist, recent, wa, waProduct, loadDescriptions, observeList, compatible, markLoaded, jsonld, track, gaItem, params } from './core.js';
 import { icon } from './icons.js';
 import { card, badges } from './card.js';
 import { accordion, addToCart, reveal } from './ui.js';
@@ -83,20 +83,25 @@ function complete(p) {
   const rule = SITE.complements[p.c]; if (!rule) return '';
   const labelOf = h => { for (const n of DB.nav) for (const g of n.groups || []) for (const [hh, l] of g.items) if (hh === h) return l; return DB.cols.get(h)?.t || h; };
   const seen = new Set([p.h]);
-  const groups = rule.slice(0, 3).map(h => {
-    const pick = DB.collection(h).filter(x => x.a && !seen.has(x.h) && x.i.length && compatible(p, x, h))
-      .sort((a, b) => Math.abs(a.p - p.p * .35) - Math.abs(b.p - p.p * .35))[0]; // harmonious price point for the piece
+  const shown = [];
+  const groups = rule.slice(0, 4).map(h => {
+    const pool = DB.collection(h).filter(x => x.a && !seen.has(x.h) && x.i.length && compatible(p, x, h));
+    const want = norm(labelOf(h)).replace(/s$/, '');
+    // the piece must be of the group's own kind: category and name (some consoles are filed as buffets)
+    const cats = [...new Set(DB.products.map(x => norm(x.c).replace(/s$/, '')))].filter(k => k && !k.startsWith(want) && !want.startsWith(k));
+    const same = pool.filter(x => norm(x.c).startsWith(want) && !cats.some(k => norm(x.n).startsWith(k)));
+    const pick = (same.length ? same : pool).sort((a, b) => Math.abs(a.p - p.p * .35) - Math.abs(b.p - p.p * .35))[0]; // harmonious price point for the piece
     if (!pick) return '';
-    seen.add(pick.h);
+    seen.add(pick.h); shown.push(h);
     return `<div class="complete__group"><span class="label">${esc(labelOf(h))}</span>${card(pick, { compact: true, list: 'complete_the_room', sizes: '(min-width:1024px) 20vw, 66vw' })}
       <a class="link-arrow" href="${collectionUrl(h)}">Tous les modèles ${icon('arrow')}</a></div>`;
   }).join('');
   if (!groups) return '';
   return `<section class="section section--linen" aria-labelledby="complete-title"><div class="container complete__grid">
     <div class="complete__intro"><span class="label">Conseil de nos stylistes</span><h2 class="h2" id="complete-title">Complétez votre <em>intérieur</em></h2>
-      <p>Des pièces choisies pour accompagner ${esc(p.c.toLowerCase())} ${esc(p.n)} et composer une pièce cohérente.</p>
+      <p>Des pièces choisies pour accompagner ${esc(norm(p.n).startsWith(norm(p.c)) ? p.n.charAt(0).toLowerCase() + p.n.slice(1) : `${p.c.toLowerCase()} ${p.n}`)} et composer une pièce cohérente.</p>
       <a class="btn btn--wa" style="margin-top:1.5rem" href="${wa(`Bonjour Mobilia, je m’intéresse à ${p.t}. Pouvez-vous m’aider à composer la pièce ?\n${liveProductUrl(p)}`)}" target="_blank" rel="noopener" data-wa-context="complete_room">${icon('whatsapp', 'wa-icon')}Composer avec un conseiller</a></div>
-    <div class="complete__list" data-list="complete_the_room">${groups}</div>
+    <div class="complete__list" data-list="complete_the_room" style="--n:${shown.length}">${groups}</div>
   </div></section>`;
 }
 
