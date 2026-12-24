@@ -16,7 +16,7 @@ const NAV = [
       ['canape-sofa', 'Canapé & sofa'], ['canapes-clic-clac', 'Clic-clac'], ['meridienne-1', 'Méridienne'],
       ['fauteuil-1', 'Fauteuil'], ['poufs', 'Pouf'] ] } ],
     feature: { handle: 'salon-angle-lumia-400x220-panoramique-bois-massif', eyebrow: 'Sur mesure', title: "Salons d'angle personnalisables", link: 'salons-d-angle-sur-mesure' } },
-  { id: 'sejour', label: 'Salle à manger', groups: [
+  { id: 'sejour', label: 'Séjour et salle à manger', groups: [
     { title: 'Salle à manger', items: [
       ['table-a-manger-1', 'Table à manger'], ['chaises-1', 'Chaise'], ['buffets', 'Buffet'], ['console-1', 'Console'] ] },
     { title: 'Séjour', items: [

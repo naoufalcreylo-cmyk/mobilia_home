@@ -87,11 +87,11 @@ Filtres recommandés dans *Search & Discovery* : Type de produit, Prix, Disponib
 
 - **main-menu** (3 niveaux) :
   `Salon` → `Salons` (Salon d’angle, Salon en U, Salon marocain, Salon 3 2 1) · `Assises` (Canapé & sofa, Clic-clac, Méridienne, Fauteuil, Pouf)
-  `Salle à manger` → `Salle à manger` (Table à manger, Chaise, Buffet, Console) · `Séjour` (Table basse, Table de coin, Meuble TV)
+  `Séjour et salle à manger` → `Salle à manger` (Table à manger, Chaise, Buffet, Console) · `Séjour` (Table basse, Table de coin, Meuble TV)
   `Chambre` → `Chambre adulte` (Lit, Chevet, Commode, Matelas) · `Chambre enfant` (Lit enfant & junior, Bureau junior, Chaise de bureau)
   `Rangement` → Armoire, Meuble à chaussures, Commode, Étagère & bibliothèque
   `Jardin`, `Packs`, `Outlet` (liens directs), puis `Office` → lien web `https://www.mobiliaoffice.ma`, à droite d’Outlet
-- **pieces-de-vie** : index du hero (Salon, Salle à manger, Chambre, Rangement, Chambre enfant, Jardin)
+- **pieces-de-vie** : index du hero (Salon, Séjour et salle à manger, Chambre, Rangement, Chambre enfant, Jardin)
 - **footer-collections**, **footer-mobilia**, **footer-services**, **footer-aide**, **footer** (légal)
 
 Recommandé : créer des **collections automatiques par pièce** (`salon`, `salle-a-manger`, `chambre`) basées sur le type de produit, pour que « Tout l’univers salon » mène à une vraie page indexable.
@@ -101,7 +101,7 @@ Recommandé : créer des **collections automatiques par pièce** (`salon`, `sall
 - Toutes les URLs `/collections/*` et `/products/*` existantes sont conservées.
 - Collection Outlet : appliquer le modèle `collection.outlet` (en-tête sombre).
 - Page Favoris : créer la page `/pages/favoris` avec le modèle `page.wishlist`, puis la choisir dans *Paramètres du thème > Marque*.
-- Format monétaire conseillé (*Paramètres > Général*) : `{{amount_no_decimals_with_space_separator}} DH`.
+- Format monétaire conseillé (*Paramètres > Général*) : `{{amount_no_decimals_with_space_separator}} Dh`.
 
 ## 7. Analytics
 

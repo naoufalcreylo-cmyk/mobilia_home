@@ -1,0 +1,25 @@
+{%- comment -%}
+  Normalises a dimensions string for display: "L190* D100* H80CM" -> "L 190 × D 100 × H 80 cm",
+  "160x200cm" -> "160 × 200 cm". Param: d (string). Liquid has no regex, so digits are looped.
+{%- endcomment -%}
+{%- liquid
+  assign out = d | append: '' | replace: '*', ' × ' | replace: '×', ' × ' | replace: ' x ', ' × ' | replace: ' X ', ' × '
+  assign letters = 'L,P,H,D,l,p,h,d' | split: ','
+  for n in (0..9)
+    assign ns = n | append: ''
+    assign sx = ns | append: 'x'
+    assign s_upper_x = ns | append: 'X'
+    assign sm = ns | append: ' × '
+    assign scm = ns | append: 'cm'
+    assign s_upper_cm = ns | append: 'CM'
+    assign scm2 = ns | append: ' cm'
+    assign out = out | replace: sx, sm | replace: s_upper_x, sm | replace: s_upper_cm, scm2 | replace: scm, scm2
+    for letter in letters
+      assign from = letter | append: ns
+      assign to = letter | upcase | append: ' ' | append: ns
+      assign out = out | replace: from, to
+    endfor
+  endfor
+  assign out = out | replace: ' CM', ' cm' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | strip
+-%}
+{{- out -}}

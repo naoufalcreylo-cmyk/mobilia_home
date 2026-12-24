@@ -25,9 +25,7 @@
         },
         "perks": {
           "type": "perks",
-          "settings": {
-            "store_link": "/#magasins"
-          }
+          "settings": {}
         },
         "details": {
           "type": "details",

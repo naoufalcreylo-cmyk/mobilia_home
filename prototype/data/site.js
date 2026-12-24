@@ -32,7 +32,7 @@ window.MOBILIA_SITE = {
   ],
 
   /* Free delivery threshold published on /pages/nos-services */
-  freeShipping: { threshold: 2500, note: 'Livraison gratuite dans un rayon de 25 km dès 2 500 DH d’achat.' },
+  freeShipping: { threshold: 2500, note: 'Livraison gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.' },
 
   /* "Merchandised" images: index of the clean lifestyle photo to use on cards/editorial slots
      (in Shopify: reorder product media, or metafield mobilia.card_image). */
@@ -50,7 +50,7 @@ window.MOBILIA_SITE = {
       product: 'salon-aura-canape-d-angle-design', hotspot: { x: 47, y: 56 },
       primary: { label: 'Découvrir la collection', href: 'collection.html?c=nouvelle-collection-1' },
       secondary: { label: 'Voir nos salons', href: 'collection.html?c=salons-d-angle-sur-mesure' } },
-    { eyebrow: 'Salle à manger', title: 'Recevoir autour d’une <em>belle</em> table',
+    { eyebrow: 'Séjour et salle à manger', title: 'Recevoir autour d’une <em>belle</em> table',
       text: 'Tables à manger, chaises et buffets en bois massif, livrés et montés par nos menuisiers',
       product: 'table-a-manger-ronde-avec-6-chaises', hotspot: { x: 50, y: 56 },
       primary: { label: 'Voir les tables à manger', href: 'collection.html?c=table-a-manger-1' },
@@ -75,7 +75,7 @@ window.MOBILIA_SITE = {
 
   rooms: [
     { title: 'Salon', href: 'collection.html?room=salon', collections: ['salons-d-angle-sur-mesure', 'salon-en-u', 'salon-marocain', 'salon-3-2-1', 'canape-sofa', 'canapes-clic-clac', 'meridienne-1', 'fauteuil-1', 'poufs'], image: 'salon-angle-lumia-400x220-panoramique-bois-massif' },
-    { title: 'Salle à manger', href: 'collection.html?room=sejour', collections: ['table-a-manger-1', 'chaises-1', 'buffets', 'console-1'], image: 'table-a-manger-ronde-avec-6-chaises' },
+    { title: 'Séjour et salle à manger', href: 'collection.html?room=sejour', collections: ['table-a-manger-1', 'chaises-1', 'buffets', 'console-1'], image: 'table-a-manger-ronde-avec-6-chaises' },
     { title: 'Chambre', href: 'collection.html?room=chambre', collections: ['lits-adulte-1', 'chevet', 'commode-1', 'matelas'], image: 'lit-terracotta-design-audacieux-confort-premium' },
     { title: 'Rangement', href: 'collection.html?c=rangements', collections: ['armoire-1', 'meuble-a-chaussures-1', 'petit-rangement-1', 'rangements'], image: 'buffet-1' },
     { title: 'Chambre enfant', href: 'collection.html?room=enfant', collections: ['lits-enfants', 'bureaux-enfants', 'chaises-de-bureaux'], image: 'lit-enfant-tapisse-arc-en-ciel-90x200-multicolore' },
@@ -96,7 +96,7 @@ window.MOBILIA_SITE = {
   selection: [
     { id: 'salons', label: 'Salons', collection: 'salons-d-angle-sur-mesure', products: ['salon-angle-mona-270x205-bois-massif-moderne', 'salon-angle-lumia-400x220-panoramique-bois-massif', 'salon-angle-valmora-390x290-design-organique-bois-massif', 'salon-angle-calypso-260x340-confort-lounge-maroc', 'salon-d-angle-harmony', 'salon-d-angle-optima-280x200-bois-massif-moderne', 'salon-en-u-cosmo-200-400-200-bois-massif', 'salon-angle-magellan-280x200-pieds-metal-noir'] },
     { id: 'chambre', label: 'Chambre', collection: 'lits-adulte-1', products: ['lit-tapisse-hania-160x200-tissu-bouclette-design-chic', 'lit-terracotta-design-audacieux-confort-premium', 'lit-tapisse-dolce-velours-beige-personnalisable', 'lit-pure-elegance-minimaliste-serenite-absolue', 'lit-tapisse-capiton-velours-bleu-sommier-personnalisable', 'lit-tapisse-fresh-velours-vert-olive-pieds-bois', 'lit-tapisse-tio-creme-boucle-design-galbe-sommier', 'lit-enjoy-personnalisable-couleurs-dimensions'] },
-    { id: 'table', label: 'Salle à manger', collection: 'table-a-manger-1', products: ['table-a-manger-ronde-avec-6-chaises', 'table-a-manger-avec-6-chaises-4', 'ensemble-table-a-manger-dayton-en-bois-massif-6-chaises-180x100-cm', 'table-manger-en-bois', 'tablea-manger-en-marbre-avec-6-chaise', 'table-a-manger-plateau-en-ceramique-avec-6-chaise', 'table-ronde-1m-avec-4-chaises', 'buffet-chic-bois-massif'] },
+    { id: 'table', label: 'Séjour et salle à manger', collection: 'table-a-manger-1', products: ['table-a-manger-ronde-avec-6-chaises', 'table-a-manger-avec-6-chaises-4', 'ensemble-table-a-manger-dayton-en-bois-massif-6-chaises-180x100-cm', 'table-manger-en-bois', 'tablea-manger-en-marbre-avec-6-chaise', 'table-a-manger-plateau-en-ceramique-avec-6-chaise', 'table-ronde-1m-avec-4-chaises', 'buffet-chic-bois-massif'] },
     { id: 'doux', label: 'Petits prix', collection: 'table-basse-1', products: ['fauteuil-hermes-design-organique-blanc-creme', 'fauteuil-palvin-tissu-orange-socle-bois-massif', 'table-basse-lyora-raffinement-naturel', 'duo-tables-basses-brave-ref-2555-bois-massif', 'pouf-andrya-rond-bouclette-socle-bois', 'table-de-chevet-1', 'buffet-uno', 'trio-table-basse-en-bois-1'] },
   ],
 
@@ -121,7 +121,7 @@ window.MOBILIA_SITE = {
       hero: 'salon-angle-valmora-390x290-design-organique-bois-massif', spot: { x: 22, y: 56 }, scene: 'assets/img/scenes/scene-salon.jpg',
       pair: ['duo-tables-basses-brave-ref-2555-bois-massif', 'fauteuil-hermes-design-organique-blanc-creme', 'pouf-andrya-rond-bouclette-socle-bois', 'meuble-tv-chic'],
       spots: { 'duo-tables-basses-brave-ref-2555-bois-massif': { x: 41, y: 68 }, 'fauteuil-hermes-design-organique-blanc-creme': { x: 85, y: 64 }, 'pouf-andrya-rond-bouclette-socle-bois': { x: 66, y: 76 }, 'meuble-tv-chic': { x: 68, y: 52 } } },
-    { id: 'sejour', label: 'Salle à manger', title: 'Une table ronde pour six convives', intro: 'Bois chaleureux, assises enveloppantes et rangements assortis.',
+    { id: 'sejour', label: 'Séjour et salle à manger', title: 'Une table ronde pour six convives', intro: 'Bois chaleureux, assises enveloppantes et rangements assortis.',
       hero: 'table-a-manger-ronde-avec-6-chaises', spot: { x: 43, y: 57 }, scene: 'assets/img/scenes/scene-salle-a-manger.jpg',
       pair: ['buffet-chic-bois-massif', 'buffet-1', 'console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre'],
       spots: { 'buffet-chic-bois-massif': { x: 27, y: 45 }, 'buffet-1': { x: 63, y: 44 }, 'console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre': { x: 85, y: 55 } } },
@@ -163,7 +163,7 @@ window.MOBILIA_SITE = {
 
   services: [
     { icon: 'truck', t: 'Livraison express', d: 'Recevez vos achats sous 48h, qu’ils soient effectués en magasin ou en ligne. Livraison partout au Maroc.' },
-    { icon: 'pin', t: 'Livraison offerte', d: 'Gratuite dans un rayon de 25 km dès 2 500 DH d’achat.' },
+    { icon: 'pin', t: 'Livraison offerte', d: 'Gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.' },
     { icon: 'tool', t: 'Montage gratuit', d: 'Une équipe de techniciens menuisiers formés et expérimentés installe votre mobilier.' },
     { icon: 'spark', t: 'Home Décor', d: 'Un service conseil en décoration adapté à tous les budgets.', feature: true },
     { icon: 'card', t: 'Crédit gratuit', d: 'Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.' },
@@ -190,7 +190,7 @@ window.MOBILIA_SITE = {
   /* Every answer below restates information published by Mobilia (services page, product pages, refund policy). */
   faq: [
     { q: 'Quels sont les délais de livraison ?', a: 'Avec notre service Livraison Express, vous recevez vos achats sous 48h, qu’ils soient effectués en magasin ou en ligne. Nous préparons soigneusement votre commande et la livrons directement à votre adresse, partout au Maroc.' },
-    { q: 'La livraison est-elle gratuite ?', a: 'La livraison est gratuite dans un rayon de 25 km dès 2 500 DH d’achat. Au-delà, la livraison reste disponible partout au Maroc : notre service client vous en précise les conditions.' },
+    { q: 'La livraison est-elle gratuite ?', a: 'La livraison est gratuite dans un rayon de 25 km dès 2 500 Dh d’achat. Au-delà, la livraison reste disponible partout au Maroc : notre service client vous en précise les conditions.' },
     { q: 'Le montage est-il inclus ?', a: 'Oui, le montage est gratuit. Notre équipe est composée de techniciens menuisiers formés et expérimentés dans les travaux d’ébénisterie, de montage et d’aménagement.' },
     { q: 'Quels sont les moyens de paiement ?', a: 'Vous pouvez régler en ligne de façon sécurisée, par virement bancaire ou en magasin. Pour les modèles fabriqués sur mesure, une avance de 30 % est demandée pour lancer la fabrication.' },
     { q: 'Puis-je payer en plusieurs fois ?', a: 'Oui. Nous proposons des crédits gratuits ou classiques, à des taux très intéressants, offerts par des organismes de crédit de renom. Renseignez-vous auprès de nos conseillers en showroom ou sur WhatsApp.' },

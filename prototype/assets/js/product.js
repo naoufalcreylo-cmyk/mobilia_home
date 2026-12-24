@@ -1,5 +1,5 @@
 /* Mobilia Home — product page (templates/product.json + main-product section). */
-import { SITE, $, $$, esc, money, pct, img, imgUrl, productUrl, collectionUrl, liveProductUrl, wishlist, recent, wa, waProduct, loadDescriptions, observeList, compatible, markLoaded, jsonld, track, gaItem, params } from './core.js';
+import { SITE, $, $$, esc, money, pct, dims, img, imgUrl, productUrl, collectionUrl, liveProductUrl, wishlist, recent, wa, waProduct, loadDescriptions, observeList, compatible, markLoaded, jsonld, track, gaItem, params } from './core.js';
 import { icon } from './icons.js';
 import { card, badges } from './card.js';
 import { accordion, addToCart, reveal } from './ui.js';
@@ -19,21 +19,21 @@ function gallery(p) {
   const imgs = p.i.length ? p.i : [];
   return `<div class="gallery${imgs.length < 2 ? ' gallery--single' : ''}" data-gallery tabindex="0" aria-label="Galerie photos, ${imgs.length} image${imgs.length > 1 ? 's' : ''}">
     ${imgs.map(([src, w, h], i) => `<figure class="gallery__item media" data-index="${i}">
-      ${img(src, { alt: i ? `${p.c} ${p.n}, vue ${i + 1}` : `${p.c} ${p.n}`, sizes: i ? '(min-width:1024px) 29vw, 100vw' : '(min-width:1024px) 58vw, 100vw', eager: i === 0, max: 2000, w0: w, h0: h })}
+      ${img(src, { alt: i ? `${p.c} ${p.n}, vue ${i + 1}` : `${p.c} ${p.n}`, sizes: '(min-width:1024px) 48vw, 100vw', eager: i === 0, max: 2000, w0: w, h0: h })}
       ${i === 0 ? `<button class="gallery__zoom" type="button" data-zoom="0" aria-label="Agrandir les photos">${icon('zoom')}</button>` : ''}
     </figure>`).join('')}
   </div>
-  ${imgs.length > 1 ? `<div class="gallery__dots" aria-hidden="true">${imgs.map((_, i) => `<span${i ? '' : ' class="is-active"'}></span>`).join('')}</div>` : ''}`;
+  ${imgs.length > 1 ? `<div class="gallery__dots" aria-hidden="true">${imgs.map((_, i) => `<span${i ? '' : ' class="is-active"'}></span>`).join('')}</div>
+  <div class="gallery__thumbs">${imgs.map(([src], i) => `<button type="button" data-go="${i}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}><img src="${imgUrl(src, 200)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
 }
 
 function perks(custom) {
   const items = [
     custom
-      ? ['truck', 'Livraison partout au Maroc', 'Délai de fabrication confirmé par votre conseiller · livraison gratuite dans un rayon de 25 km dès 2 500 DH']
-      : ['truck', 'Livraison express sous 48h', 'Partout au Maroc · gratuite dans un rayon de 25 km dès 2 500 DH'],
+      ? ['truck', 'Livraison partout au Maroc', 'Délai de fabrication confirmé par votre conseiller · livraison gratuite dans un rayon de 25 km dès 2 500 Dh']
+      : ['truck', 'Livraison express sous 48h', 'Partout au Maroc · gratuite dans un rayon de 25 km dès 2 500 Dh'],
     ['tool', 'Montage offert', 'Par nos techniciens menuisiers'],
-    ['shield', 'Paiement sécurisé', 'En ligne, par virement ou en magasin'],
-    ['store', 'Voir en showroom', '<a href="index.html#magasins">Casablanca & Rabat</a> · 4 adresses'],
+    ['shield', 'Paiement sécurisé (en cours)', 'En ligne, par virement ou en magasin'],
   ];
   return `<ul class="pdp__perks" role="list">${items.map(([i, t, d]) => `<li>${icon(i)}<div><strong>${t}</strong><span>${d}</span></div></li>`).join('')}</ul>`;
 }
@@ -46,15 +46,14 @@ function info(p, desc) {
     <div class="pdp__crumbs"><ol class="crumbs" role="list" aria-label="Fil d’Ariane"><li><a href="index.html">Accueil</a></li>${crumbs.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ol>
       <div class="card__badges" style="position:static">${badges(p, { save: false })}</div></div>
     <div>
-      <p class="label pdp__cat">${esc(p.c)}</p>
       <h1 class="h1 pdp__title">${esc(p.n)}</h1>
       ${p.tl ? `<p class="pdp__tl">${esc(p.tl)}</p>` : ''}
-      ${p.d ? `<p class="pdp__dims">${icon('dims')}<span><span class="visually-hidden">Dimensions : </span>${esc(p.d)}</span></p>` : ''}
+      ${p.d ? `<p class="pdp__dims">${icon('dims')}<span><span class="visually-hidden">Dimensions : </span>${esc(dims(p.d))}</span></p>` : ''}
     </div>
     <div>
       <div class="pdp__price"><span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p)}</span>${p.cp ? `<s class="price price--compare"><span class="visually-hidden">Prix initial </span>${money(p.cp)}</s>` : ''}</div>
       ${p.cp ? `<p class="pdp__save"><span>Vous économisez <b>${money(p.cp - p.p)}</b></span><span class="badge badge--sale">−${off}&nbsp;%</span></p>` : ''}
-      <p class="pdp__credit">Crédit gratuit ou classique possible · <a href="${wa(`Bonjour Mobilia, je souhaite des informations sur le crédit pour : ${p.t}\n${liveProductUrl(p)}`)}" target="_blank" rel="noopener" data-wa-context="credit">se renseigner</a></p>
+      <p class="pdp__credit">Crédit gratuit ou classique possible · <a href="${wa(`Bonjour Mobilia, je souhaite des informations sur le crédit pour : ${p.t}\n${liveProductUrl(p)}`)}" target="_blank" rel="noopener" data-wa-context="credit">Se renseigner</a></p>
     </div>
     <p class="pdp__stock">${p.a ? '<span class="dot"></span>Disponible — commande en ligne ou en showroom' : '<span class="dot dot--off"></span>Indisponible en ligne — contactez-nous pour un réassort'}</p>
     ${custom ? `<div class="pdp__custom">${icon('ruler')}<div><strong>Personnalisable sur mesure</strong>Dimensions, angle, coloris et tissus anti-taches.
@@ -73,8 +72,8 @@ function info(p, desc) {
 /* Accordion content: only sections that exist in Mobilia's own description, plus site-wide verified service info */
 function details(p, desc) {
   const out = desc.map(s => ({ title: esc(s.t.replace(/\s*\(.*?\)\s*$/, '')), html: s.h }));
-  if (!desc.length && p.d) out.push({ title: 'Dimensions', html: `<p>${esc(p.d)}</p>` });
-  if (!desc.some(s => /livraison/i.test(s.t))) out.push({ title: 'Livraison & montage', html: `<p>Livraison express sous 48h, partout au Maroc. Livraison gratuite dans un rayon de 25 km dès 2 500 DH d’achat.</p><p>Montage gratuit par notre équipe de techniciens menuisiers.</p>` });
+  if (!desc.length && p.d) out.push({ title: 'Dimensions', html: `<p>${esc(dims(p.d))}</p>` });
+  if (!desc.some(s => /livraison/i.test(s.t))) out.push({ title: 'Livraison & montage', html: `<p>Livraison express sous 48h, partout au Maroc. Livraison gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.</p><p>Montage gratuit par notre équipe de techniciens menuisiers.</p>` });
   out.push({ title: 'Service client & réclamations', html: `<p>Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut. Notre service client est à votre écoute au <a href="tel:${SITE.phone.tel}">${SITE.phone.label}</a> et sur <a href="${wa(`Bonjour Mobilia (service réclamation) — ${p.t}`)}" target="_blank" rel="noopener">WhatsApp</a>.</p>` });
   return out;
 }
@@ -181,7 +180,7 @@ export async function mountProduct(db) {
   }
   const p = P;
   const desc = (await loadDescriptions())[p.h] || [];
-  document.title = `${p.c} ${p.n}${p.d ? ' ' + p.d : ''} — Mobilia Home`;
+  document.title = `${p.c} ${p.n}${p.d ? ' ' + dims(p.d) : ''} — Mobilia Home`;
   $('meta[name="description"]').content = `${p.t} à ${money(p.p)} chez Mobilia Home. Livraison partout au Maroc, montage offert.`;
 
   $('#main').innerHTML = `<div class="pdp container">
@@ -190,7 +189,7 @@ export async function mountProduct(db) {
       <div class="pdp__info">${info(p, desc)}</div>
     </div>
   </div>
-  <div style="height:clamp(3rem, 2rem + 4vw, 6rem)"></div>
+  <div class="pdp__after"></div>
   ${complete(p)}
   ${recentlyViewed(p)}
   ${lightbox(p)}`;
@@ -212,9 +211,12 @@ export async function mountProduct(db) {
   qty?.addEventListener('change', () => { qty.value = Math.max(1, Math.min(99, +qty.value || 1)); syncWa(); });
   document.addEventListener('click', e => { if (e.target.closest('[data-add-main]')) addToCart(p.h, +(qty?.value || 1), 'product_page'); });
 
-  // Mobile gallery dots
-  const g = $('[data-gallery]'); const dots = $$('.gallery__dots span');
-  if (dots.length) g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d, k) => d.classList.toggle('is-active', k === i)); }, { passive: true });
+  // Gallery: dots (mobile) and thumbnails (desktop) follow the visible photo
+  const g = $('[data-gallery]'); const dots = $$('.gallery__dots span'); const thumbs = $$('.gallery__thumbs [data-go]');
+  if (thumbs.length) {
+    g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d, k) => d.classList.toggle('is-active', k === i)); thumbs.forEach((t, k) => t.toggleAttribute('aria-current', k === i)); }, { passive: true });
+    thumbs.forEach(t => t.addEventListener('click', () => g.scrollTo({ left: +t.dataset.go * g.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+  }
 
   // Sticky buy bar appears once the main CTA leaves the viewport (mobile/tablet)
   const bar = $('[data-buybar]');

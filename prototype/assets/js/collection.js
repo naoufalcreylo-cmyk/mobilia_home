@@ -8,14 +8,14 @@ import { searchProducts, reveal } from './ui.js';
 
 let DB, ctx, all = [], state, shown = 0;
 const PAGE = 24;
-const ROOM_LABEL = { salon: 'Salon', sejour: 'Salle à manger', chambre: 'Chambre', enfant: 'Chambre enfant', rangement: 'Rangement', jardin: 'Jardin' };
+const ROOM_LABEL = { salon: 'Salon', sejour: 'Séjour et salle à manger', chambre: 'Chambre', enfant: 'Chambre enfant', rangement: 'Rangement', jardin: 'Jardin' };
 const ROOM_TEXT = {
   salon: 'Salons d’angle, salons en U, salons marocains, canapés, fauteuils et tables basses : tout pour composer un séjour confortable.',
   sejour: 'Tables à manger, chaises, buffets et consoles pour recevoir autour d’une belle table.',
   chambre: 'Lits, chevets, commodes et matelas pour une chambre apaisante.',
   enfant: 'Lits enfant et junior, bureaux et chaises pour grandir dans une chambre bien pensée.',
 };
-const PRICE = [[0, 2000, 'Moins de 2 000 DH'], [2000, 5000, '2 000 – 5 000 DH'], [5000, 10000, '5 000 – 10 000 DH'], [10000, 20000, '10 000 – 20 000 DH'], [20000, 1e9, 'Plus de 20 000 DH']];
+const PRICE = [[0, 2000, 'Moins de 2 000 Dh'], [2000, 5000, '2 000 – 5 000 Dh'], [5000, 10000, '5 000 – 10 000 Dh'], [10000, 20000, '10 000 – 20 000 Dh'], [20000, 1e9, 'Plus de 20 000 Dh']];
 const SORTS = [['featured', 'Pertinence'], ['new', 'Nouveautés'], ['price-asc', 'Prix croissant'], ['price-desc', 'Prix décroissant'], ['discount', 'Meilleures remises']];
 
 /* --- Source resolution ------------------------------------------------- */

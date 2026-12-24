@@ -256,5 +256,17 @@
   });
   document.addEventListener('shopify:section:load', e => { initHero(); initRails(e.target); initTabs(e.target); markLoaded(e.target); });
 
+  /* Product pins (story, "Composez la pièce"): 1st tap on the dot opens its tag, 2nd tap opens the product.
+     Opening a pin closes the others; a click elsewhere or Escape closes it. */
+  const closePins = (except) => document.querySelectorAll('.pin-tag.is-open').forEach(p => { if (p !== except) { p.classList.remove('is-open'); const d = p.querySelector('.pin-tag__dot'); if (d) d.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('click', e => {
+    const dot = e.target.closest('.pin-tag__dot');
+    if (!dot) { if (!e.target.closest('.pin-tag__card')) closePins(); return; }
+    const pin = dot.closest('.pin-tag');
+    if (pin.classList.contains('is-open') && !(window.Shopify && window.Shopify.designMode)) { location.href = dot.dataset.href; return; }
+    closePins(pin); pin.classList.add('is-open'); dot.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePins(); });
+
   window.MobiliaUI = { openLayer, closeLayer, toast, markLoaded, initReveal, initTabs, syncWish };
 })();

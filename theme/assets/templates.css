@@ -227,3 +227,30 @@
 .plp .product-grid { grid-auto-flow: row dense; }
 .plp-head__grid { align-items: center; }
 .plp-head__media { aspect-ratio: 16 / 10; }
+
+/* --- PDP round 5 (owner, Dec 2026): pinned gallery, no empty bands ------ */
+.pdp__after { height: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.pdp__sticky { gap: 1.25rem; padding-bottom: 0; }
+.pdp__save { font-size: 1.0625rem; margin-top: .75rem; }
+.pdp__save .badge { font-size: .875rem; padding: .35rem .6rem; }
+.pdp__credit { font-size: 1rem; margin-top: .6rem; }
+.pdp__credit a { font-weight: 600; color: var(--ink); }
+.gallery__thumbs { display: none; }
+@media (min-width: 1024px) {
+  .pdp__gallery { grid-column: 1 / span 6; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; }
+  .pdp__info { grid-column: 8 / -1; }
+  .pdp__sticky { position: static; }
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery__item, .gallery__item:first-child, .gallery--single .gallery__item:first-child, .gallery__item:nth-child(4):last-child, .gallery__item:nth-child(2):last-child {
+    flex: 0 0 100%; grid-column: auto; aspect-ratio: 1 / 1; max-height: calc(100vh - var(--header-h) - 8rem); scroll-snap-align: start; }
+  .gallery__thumbs { display: flex; gap: .5rem; margin-top: .6rem; overflow-x: auto; scrollbar-width: none; }
+  .gallery__thumbs button { flex: none; width: 68px; height: 68px; padding: 0; border: 1px solid transparent; opacity: .65; transition: opacity var(--t), border-color var(--t); }
+  .gallery__thumbs button:hover { opacity: 1; }
+  .gallery__thumbs button[aria-current] { opacity: 1; border-color: var(--ink); }
+  .gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .pdp__gallery { grid-column: 1 / span 6; } .pdp__info { grid-column: 7 / -1; } }
+/* Round 5: tighter gutter between the sticky gallery and the info column */
+@media (min-width: 1024px) { .pdp__gallery { grid-column: 1 / span 6; } .pdp__info { grid-column: 7 / -1; padding-left: clamp(.5rem, 2vw, 2.5rem); } .pdp__gallery .gallery__item { max-height: calc(100vh - var(--header-h) - 5rem); } }
+.pdp__credit a { white-space: nowrap; }

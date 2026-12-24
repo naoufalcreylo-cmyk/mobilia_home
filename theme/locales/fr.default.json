@@ -94,7 +94,7 @@
     "photo_n": "Photo {{ n }}",
     "previous_photo": "Photo précédente",
     "next_photo": "Photo suivante",
-    "credit_link": "se renseigner",
+    "credit_link": "Se renseigner",
     "credit_message": "Bonjour Mobilia, je souhaite des informations sur le crédit pour : {{ title }}",
     "quote_message": "Bonjour Mobilia, je souhaite un devis sur mesure pour : {{ title }}. Mes dimensions : …",
     "compose_message": "Bonjour Mobilia, je m’intéresse à {{ title }}. Pouvez-vous m’aider à composer la pièce ?"

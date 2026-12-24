@@ -1,5 +1,7 @@
 {%- comment -%}
-  Product pin on a photo: dot + small tag naming the product. Params: product, x, y (percent).
+  Product pin on a photo. Params: product, x, y (percent).
+  Only the dot shows at first: a first tap opens the tag with the product name and price,
+  a second tap (on the dot or the tag) goes to the product. Handled in theme.js (pins).
   Near the left/right edge the tag is anchored to that side so it stays inside the photo.
 {%- endcomment -%}
 {%- liquid
@@ -10,8 +12,11 @@
   elsif xn > 78
     assign side = ' pin-tag--r'
   endif
+  assign cat = product.metafields.mobilia.category.value | default: product.type
+  assign pname = product.metafields.mobilia.display_name.value | default: product.title | split: ' – ' | first
+  assign pin_id = 'pin-' | append: product.id | append: '-' | append: x | append: '-' | append: y | replace: '.', '-'
 -%}
-<a class="pin-tag{{ side }}" href="{{ product.url }}" style="left:{{ x }}%;top:{{ y }}%" data-handle="{{ product.handle }}">
-  <span class="pin-tag__dot" aria-hidden="true"></span>
-  <span class="pin-tag__card"><span class="label muted">{{ product.metafields.mobilia.category.value | default: product.type }}</span><strong>{{ product.metafields.mobilia.display_name.value | default: product.title | split: ' – ' | first }}</strong>{% render 'price', product: product, show_off: false %}</span>
-</a>
+<div class="pin-tag{{ side }}" style="left:{{ x }}%;top:{{ y }}%" data-handle="{{ product.handle }}">
+  <button class="pin-tag__dot" type="button" aria-expanded="false" aria-controls="{{ pin_id }}" data-href="{{ product.url }}" aria-label="{{ cat | append: ' ' | append: pname | strip | escape }}"></button>
+  <a class="pin-tag__card" id="{{ pin_id }}" href="{{ product.url }}"><span class="label muted">{{ cat }}</span><strong>{{ pname }}</strong>{% render 'price', product: product, show_off: false %}</a>
+</div>

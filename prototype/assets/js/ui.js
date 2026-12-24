@@ -2,7 +2,7 @@
    Theme equivalents: sections/announcement-bar, sections/header (+ snippets/mega-menu),
    snippets/drawer-menu, snippets/predictive-search, snippets/cart-drawer, sections/footer. */
 import {
-  SITE, $, $$, esc, norm, money, pct, img, productUrl, collectionUrl, cart, wishlist, on, wa, waProduct, waCart,
+  SITE, $, $$, esc, norm, money, pct, dims, img, productUrl, collectionUrl, cart, wishlist, on, wa, waProduct, waCart,
   checkoutUrl, track, gaItem, markLoaded, compatible,
 } from './core.js';
 import { icon } from './icons.js';
@@ -362,7 +362,7 @@ function renderCart() {
     <ul role="list" style="list-style:none;margin:0;padding:0">${lines.map(({ p, q }) => `<li class="cart-line" data-handle="${esc(p.h)}">
       <a class="media" href="${productUrl(p)}">${img(p.i[0]?.[0], { alt: '', sizes: '96px', max: 240 })}</a>
       <div>
-        <div class="cart-line__top"><div><p class="label muted" style="font-size:.625rem">${esc(p.c)}</p><a class="cart-line__name" href="${productUrl(p)}">${esc(p.n)}</a>${p.d ? `<p class="cart-line__meta">${esc(p.d)}</p>` : ''}</div>
+        <div class="cart-line__top"><div><p class="label muted" style="font-size:.625rem">${esc(p.c)}</p><a class="cart-line__name" href="${productUrl(p)}">${esc(p.n)}</a>${p.d ? `<p class="cart-line__meta">${esc(dims(p.d))}</p>` : ''}</div>
           <div class="cart-line__price"><span class="price${p.cp > p.p ? ' price--sale' : ''}">${money(p.p * q)}</span>${p.cp ? `<s class="price price--compare small">${money(p.cp * q)}</s>` : ''}</div></div>
         <div class="cart-line__bottom">
           <div class="qty qty--sm"><button type="button" data-qty="-1" aria-label="Diminuer la quantité de ${esc(p.n)}">${icon('minus', 'icon')}</button><input type="number" min="0" max="99" value="${q}" aria-label="Quantité ${esc(p.n)}" data-qty-input><button type="button" data-qty="1" aria-label="Augmenter la quantité de ${esc(p.n)}">${icon('plus', 'icon')}</button></div>
@@ -427,7 +427,7 @@ function openQuick(h) {
     <p class="label" style="color:var(--taupe)">${esc(p.c)}</p>
     <h2 class="h2" id="qv-title">${esc(p.n)}</h2>
     ${p.tl ? `<p class="muted">${esc(p.tl)}</p>` : ''}
-    ${p.d ? `<p class="pdp__dims">${icon('dims')}${esc(p.d)}</p>` : ''}
+    ${p.d ? `<p class="pdp__dims">${icon('dims')}${esc(dims(p.d))}</p>` : ''}
     <div class="pdp__price">${priceHtml(p, { showOff: false })}</div>
     ${p.cp ? `<p class="pdp__save">Vous économisez <b>${money(p.cp - p.p)}</b> (−${off} %)</p>` : ''}
     <div class="cart-actions" style="margin-top:.5rem">
@@ -463,7 +463,7 @@ function footer() {
       </div>
     </div>
     <div class="footer__cols">
-      <div><h3 class="label">Collections</h3><ul role="list">${[['salons-d-angle-sur-mesure', 'Salons'], ['table-a-manger-1', 'Salle à manger'], ['lits-adulte-1', 'Chambre'], ['lits-enfants', 'Chambre enfant'], ['rangements', 'Rangement'], ['espace-dexterieur', 'Jardin'], ['packs', 'Packs'], ['outlet-roches-noires', 'Outlet']].map(c).join('')}</ul></div>
+      <div><h3 class="label">Collections</h3><ul role="list">${[['salons-d-angle-sur-mesure', 'Salons'], ['table-a-manger-1', 'Séjour et salle à manger'], ['lits-adulte-1', 'Chambre'], ['lits-enfants', 'Chambre enfant'], ['rangements', 'Rangement'], ['espace-dexterieur', 'Jardin'], ['packs', 'Packs'], ['outlet-roches-noires', 'Outlet']].map(c).join('')}</ul></div>
       <div><h3 class="label">Mobilia</h3><ul role="list">
         <li><a class="link-u" href="index.html#magasins">Nos magasins</a></li>
         <li><a class="link-u" href="${SITE.shopUrl}/blogs/news">Blog</a></li>
@@ -603,3 +603,15 @@ export function mountChrome(db) {
   bindAnnouncement(); bindHeader(); bindSearch(); bindCart(); bindGlobal(); bindFab();
   document.body.classList.add('has-header');
 }
+
+/* Product pins (story, "Composez la pièce"): 1st click on the dot opens its tag, 2nd click opens the product.
+   Opening a pin closes the others; a click elsewhere or Escape closes it. Mirrors theme.js. */
+const closePins = (except) => document.querySelectorAll('.pin-tag.is-open').forEach(p => { if (p !== except) { p.classList.remove('is-open'); p.querySelector('.pin-tag__dot')?.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('click', e => {
+  const dot = e.target.closest('.pin-tag__dot');
+  if (!dot) { if (!e.target.closest('.pin-tag__card')) closePins(); return; }
+  const pin = dot.closest('.pin-tag');
+  if (pin.classList.contains('is-open')) { location.href = dot.dataset.href; return; }
+  closePins(pin); pin.classList.add('is-open'); dot.setAttribute('aria-expanded', 'true');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePins(); });

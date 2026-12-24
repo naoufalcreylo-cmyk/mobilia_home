@@ -18,7 +18,7 @@
         "room_2": {
           "type": "room",
           "settings": {
-            "title": "Salle à manger",
+            "title": "Séjour et salle à manger",
             "collection": "table-a-manger-1",
             "image_product": "table-a-manger-ronde-avec-6-chaises"
           }

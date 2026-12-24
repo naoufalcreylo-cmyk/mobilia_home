@@ -461,3 +461,13 @@
 }
 .look__scene .pin-tag__card { white-space: normal; width: max-content; max-width: 200px; }
 .look__scene .pin-tag__card strong { font-size: 1rem; }
+
+/* Round 5: pins show only the dot; first click opens the tag, second click opens the product */
+button.pin-tag__dot { border: 0; padding: 0; background: none; cursor: pointer; }
+.pin-tag__card { opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s .2s; }
+.pin-tag.is-open { z-index: 4; }
+.pin-tag.is-open .pin-tag__card { opacity: 1; visibility: visible; transition-delay: 0s; }
+.pin-tag.is-open .pin-tag__dot::after { background: var(--gold); }
+@media (max-width: 767px) {
+  .look__scene .pin-tag__card, .look__scene .pin-tag:focus-visible .pin-tag__card { clip-path: none; width: max-content; height: auto; min-width: 140px; max-width: 190px; padding: .6rem .8rem; }
+}

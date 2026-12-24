@@ -49,10 +49,15 @@
   }
 
   /* Gallery dots (mobile swipe) */
-  const g = $('[data-gallery]'); const dots = $$('.gallery__dots span');
-  if (g && dots.length) g.addEventListener('scroll', () => {
-    const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
-  }, { passive: true });
+  const g = $('[data-gallery]'); const dots = $('.gallery__dots span'); const thumbs = $('.gallery__thumbs [data-go]');
+  if (g && (dots.length || thumbs.length)) {
+    g.addEventListener('scroll', () => {
+      const i = Math.round(g.scrollLeft / g.clientWidth);
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+      thumbs.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
+    }, { passive: true });
+    thumbs.forEach(t => t.addEventListener('click', () => g.scrollTo({ left: +t.dataset.go * g.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+  }
 
   /* Lightbox */
   const lb = $('#lightbox'); const items = $$('.gallery__item[data-full]');

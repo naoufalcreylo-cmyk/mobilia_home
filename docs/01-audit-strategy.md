@@ -22,7 +22,7 @@ Sources : mobilia.ma (thème Shopify *Prestige 4.13*, exports `products.json` / 
 | Logo | Wordmark taupe `#6C625B` + accent safran `#F0BA16` (couleurs échantillonnées sur le PNG officiel) |
 | Showrooms | 4 adresses publiées : Bourgogne, Bd Ghandi, Roches Noires (Casablanca), Agdal (Rabat). Aucun horaire publié |
 | WhatsApp | Un numéro : +212 661 05 47 42 (service commercial et réclamation) |
-| Services (page *Nos services*) | Livraison express sous 48h · Livraison gratuite dans un rayon de 25 km dès 2 500 DH · Livraison partout au Maroc · Montage gratuit · Home Décor (conseil déco) · Crédit gratuit ou classique · Liste « My Wishlist » (−5 % sur les achats des proches) |
+| Services (page *Nos services*) | Livraison express sous 48h · Livraison gratuite dans un rayon de 25 km dès 2 500 Dh · Livraison partout au Maroc · Montage gratuit · Home Décor (conseil déco) · Crédit gratuit ou classique · Liste « My Wishlist » (−5 % sur les achats des proches) |
 | Paiement (fiches produits) | Virement bancaire ou en magasin ; avance de 30 % pour le sur-mesure |
 | Blog | 3 articles récents (Tendances couleurs 2027 · Petits espaces, grandes idées · L’art d’aménager son salon) |
 | Réseaux | Facebook, Instagram, TikTok, YouTube |
@@ -179,7 +179,7 @@ Toutes les URLs `/collections/*` et `/products/*` existantes sont conservées.
 Overlay plein écran : champ, recherches populaires (catégories réelles), puis en saisie : catégories correspondantes, produits avec image et prix, « Voir les N résultats ». Recherche insensible aux accents. Résultats complets sur le gabarit PLP. État « aucun résultat » avec suggestions et WhatsApp.
 
 ### Panier
-Tiroir latéral (plein écran mobile) : lignes (image, nom, catégorie, prix, quantité, supprimer), progression vers la livraison gratuite (2 500 DH, rayon 25 km), sous-total, **Finaliser la commande** (checkout Shopify), **Envoyer mon panier sur WhatsApp**, suggestion unique et discrète. État vide intentionnel.
+Tiroir latéral (plein écran mobile) : lignes (image, nom, catégorie, prix, quantité, supprimer), progression vers la livraison gratuite (2 500 Dh, rayon 25 km), sous-total, **Finaliser la commande** (checkout Shopify), **Envoyer mon panier sur WhatsApp**, suggestion unique et discrète. État vide intentionnel.
 
 ### Mobile
 Header compact (menu · logo · recherche · panier), menu en tiroir par pièce avec accordéons et visuels, barre d’achat sticky sur PDP, filtres plein écran, carrousels uniquement là où ils aident (sélection produits, packs).

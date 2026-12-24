@@ -7,7 +7,9 @@ export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'").toLowerCase();
-export const money = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' ') + ' DH';
+export const money = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' ') + ' Dh';
+/* Dimensions: a space between each letter and its number, and before the unit ("L 190 × P 100 × H 80 cm") */
+export const dims = d => String(d || '').replace(/\b([LPHDlphd])\s*(\d)/g, (m, a, b) => `${a.toUpperCase()} ${b}`).replace(/\s*[×x*]\s*/g, ' × ').replace(/(\d)\s*(cm|mm|m)\b/gi, (m, a, u) => `${a} ${u.toLowerCase()}`).trim();
 export const pct = p => (p.cp ? Math.round((1 - p.p / p.cp) * 100) : 0);
 export const params = () => new URLSearchParams(location.search);
 

@@ -32,7 +32,7 @@
     "name": "Livraison",
     "settings": [
       { "type": "number", "id": "free_shipping_threshold", "label": "Seuil de livraison offerte (DH)", "default": 2500, "info": "0 pour masquer la jauge du panier." },
-      { "type": "text", "id": "free_shipping_note", "label": "Précision sous la jauge", "default": "Livraison gratuite dans un rayon de 25 km dès 2 500 DH d’achat." }
+      { "type": "text", "id": "free_shipping_note", "label": "Précision sous la jauge", "default": "Livraison gratuite dans un rayon de 25 km dès 2 500 Dh d’achat." }
     ]
   },
   {

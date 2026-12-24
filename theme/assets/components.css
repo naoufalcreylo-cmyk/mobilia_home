@@ -399,3 +399,15 @@ html.is-locked { overflow: hidden; }
 @media (min-width: 1280px) and (max-width: 1439px) { .nav__link { font-size: 1.0625rem; padding: 0 .6rem; } .nav__link::after { left: .6rem; right: .6rem; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .header__text-link, .header__stores .nav__link { font-size: .9375rem; padding: 0 .4rem; } .nav__link { padding: 0 .42rem; } .header__inner { gap: .75rem; } }
 @media (min-width: 1024px) and (max-width: 1199px) { .header__logo { width: 108px; } .nav__link, .header__text-link, .header__stores .nav__link { font-size: .875rem; padding: 0 .36rem; } .nav__link::after { left: .36rem; right: .36rem; } .header__utils .icon-btn { width: 34px; } }
+
+/* Round 5: categories in bold; saving badge red with white text */
+.nav__link { font-weight: 700; }
+.badge--save { background: var(--sale); color: #fff; border: 0; }
+/* Round 5: bold labels + "Séjour et salle à manger" — sizes per width so the header stays on one line */
+@media (min-width: 1440px) { .nav__link { padding: 0 .55rem; } .nav__link::after { left: .55rem; right: .55rem; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .nav__link { font-size: 1rem; padding: 0 .45rem; } .nav__link::after { left: .45rem; right: .45rem; } .header__inner { gap: 1rem; } .header__text-link { font-size: 1rem; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav__link, .header__text-link, .header__stores .nav__link { font-size: .8125rem; padding: 0 .3rem; } .nav__link::after { left: .3rem; right: .3rem; } }
+@media (min-width: 1440px) and (max-width: 1599px) { .nav__link { padding: 0 .4rem; font-size: 1.125rem; } .nav__link::after { left: .4rem; right: .4rem; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .nav__link { padding: 0 .36rem; font-size: .96875rem; } .nav__link::after { left: .36rem; right: .36rem; } }
+/* Round 5: announcement stays on one line on phones */
+@media (max-width: 479px) { .announce__msg { font-size: clamp(.8125rem, 3.9vw, 1rem); white-space: nowrap; } }

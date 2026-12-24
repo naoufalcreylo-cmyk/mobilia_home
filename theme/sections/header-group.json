@@ -15,7 +15,7 @@
       "blocks": {
         "v1": { "type": "mega_visual", "settings": { "menu_item": "Salon", "collection": "salons-d-angle-sur-mesure", "eyebrow": "Sur mesure", "title": "Salons d’angle personnalisables" } },
         "v2": { "type": "mega_visual", "settings": { "menu_item": "Salon", "collection": "canape-sofa", "eyebrow": "Assises", "title": "Canapés & sofas" } },
-        "v3": { "type": "mega_visual", "settings": { "menu_item": "Salle à manger", "collection": "table-a-manger-1", "eyebrow": "Tables & chaises", "title": "Recevoir autour d’une belle table" } },
+        "v3": { "type": "mega_visual", "settings": { "menu_item": "Séjour et salle à manger", "collection": "table-a-manger-1", "eyebrow": "Tables & chaises", "title": "Recevoir autour d’une belle table" } },
         "v4": { "type": "mega_visual", "settings": { "menu_item": "Chambre", "collection": "lits-adulte-1", "eyebrow": "Chambre adulte", "title": "Des lits pensés pour le repos" } },
         "v5": { "type": "mega_visual", "settings": { "menu_item": "Chambre", "collection": "lits-enfants", "eyebrow": "Chambre enfant", "title": "Lit enfant & junior" } },
         "v6": { "type": "mega_visual", "settings": { "menu_item": "Rangement", "collection": "rangements", "eyebrow": "Rangement", "title": "Ranger avec style" } }

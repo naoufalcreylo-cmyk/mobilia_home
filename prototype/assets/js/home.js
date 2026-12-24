@@ -121,12 +121,15 @@ function bindRails() {
   });
 }
 
-/* Product pin on a photo: a dot + a small tag naming the product (same language as the hero tag).
+/* Product pin on a photo: only the dot shows. First click opens the tag (category, name, price),
+   second click on the dot — or a click on the tag — opens the product (handler in ui.js).
    Near the left/right edge the tag is anchored to that side so it never leaves the photo. */
 const pinSide = x => (x < 22 ? ' pin-tag--l' : x > 78 ? ' pin-tag--r' : '');
-const pin = (p, spot) => p && spot ? `<a class="pin-tag${pinSide(spot.x)}" href="${productUrl(p)}" style="left:${spot.x}%;top:${spot.y}%" data-handle="${esc(p.h)}">
-  <span class="pin-tag__dot" aria-hidden="true"></span>
-  <span class="pin-tag__card"><span class="label muted">${esc(p.c)}</span><strong>${esc(p.n)}</strong>${priceTag(p)}</span></a>` : '';
+let pinN = 0;
+const pin = (p, spot) => { if (!p || !spot) return ''; const id = `pin-${++pinN}`;
+  return `<div class="pin-tag${pinSide(spot.x)}" style="left:${spot.x}%;top:${spot.y}%" data-handle="${esc(p.h)}">
+  <button class="pin-tag__dot" type="button" aria-expanded="false" aria-controls="${id}" data-href="${productUrl(p)}" aria-label="${esc(`${p.c} ${p.n}`)}"></button>
+  <a class="pin-tag__card" id="${id}" href="${productUrl(p)}"><span class="label muted">${esc(p.c)}</span><strong>${esc(p.n)}</strong>${priceTag(p)}</a></div>`; };
 
 /* 08 Brand story — copy column aligned top/bottom with the photos, products pinned on the photos */
 function story() {

@@ -92,7 +92,7 @@ const product = {
       blocks: {
         title: { type: 'title' }, price: { type: 'price', settings: { credit_text: 'Crédit gratuit ou classique possible' } },
         stock: { type: 'stock', settings: {} }, custom: { type: 'custom', settings: {} }, buy: { type: 'buy_buttons' },
-        perks: { type: 'perks', settings: { store_link: '/#magasins' } }, details: { type: 'details', settings: {} },
+        perks: { type: 'perks', settings: {} }, details: { type: 'details', settings: {} },
       },
       block_order: ['title', 'price', 'stock', 'custom', 'buy', 'perks', 'details'],
     },
