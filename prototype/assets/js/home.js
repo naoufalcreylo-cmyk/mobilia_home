@@ -18,7 +18,6 @@ const priceTag = p => `${p.cp > p.p ? `<span class="price--sale">${money(p.p)}</
 /* 03 Hero — carousel: the copy, the CTAs and the photo change together */
 function hero() {
   const slides = SITE.hero.map(h => ({ ...h, p: DB.get(h.product) })).filter(h => h.p);
-  const rooms = SITE.rooms.slice(0, 6);
   const slide = (h, i) => `<div class="hero__slide container hero__grid${i ? '' : ' is-active'}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${slides.length}"${i ? ' inert' : ''} data-slide="${i}">
     <div class="hero__copy">
       <p class="label hero__eyebrow">${esc(h.eyebrow)}</p>
@@ -28,7 +27,6 @@ function hero() {
         <a class="btn" href="${h.primary.href}">${esc(h.primary.label)} ${icon('arrow', 'i-arrow')}</a>
         <a class="link-arrow" href="${h.secondary.href}">${esc(h.secondary.label)} ${icon('arrow')}</a>
       </div>
-      <ol class="hero__index" role="list" aria-label="Pièces de vie">${rooms.map((r, k) => `<li><a href="${r.href}"><span>0${k + 1}</span>${esc(r.title)}</a></li>`).join('')}</ol>
     </div>
     <div class="hero__media">
       <div class="media">${img(h.p.i[0][0], { alt: `${h.p.c} ${h.p.n}`, sizes: '(min-width:1024px) 58vw, 100vw', eager: !i, max: 2000, w0: h.p.i[0][1], h0: h.p.i[0][2] })}</div>
@@ -96,7 +94,7 @@ function campaign() {
   const c = SITE.campaign;
   const ps = DB.list(c.products).filter(p => p.a && p.cp > p.p);
   const max = Math.max(0, ...ps.map(p => Math.round((1 - p.p / p.cp) * 100))); // ceiling of what is shown
-  return `<section class="section section--linen" aria-labelledby="camp-title"><div class="container">
+  return `<section class="section section--latte" aria-labelledby="camp-title"><div class="container">
   <div class="campaign__grid">
     <div class="campaign__panel">
       <span class="label">${esc(c.eyebrow)}</span>
@@ -123,15 +121,17 @@ function bindRails() {
   });
 }
 
-/* Product pin on a photo: a dot + a small tag naming the product (same language as the hero tag) */
-const pin = (p, spot) => p && spot ? `<a class="pin-tag" href="${productUrl(p)}" style="left:${spot.x}%;top:${spot.y}%" data-handle="${esc(p.h)}">
+/* Product pin on a photo: a dot + a small tag naming the product (same language as the hero tag).
+   Near the left/right edge the tag is anchored to that side so it never leaves the photo. */
+const pinSide = x => (x < 22 ? ' pin-tag--l' : x > 78 ? ' pin-tag--r' : '');
+const pin = (p, spot) => p && spot ? `<a class="pin-tag${pinSide(spot.x)}" href="${productUrl(p)}" style="left:${spot.x}%;top:${spot.y}%" data-handle="${esc(p.h)}">
   <span class="pin-tag__dot" aria-hidden="true"></span>
   <span class="pin-tag__card"><span class="label muted">${esc(p.c)}</span><strong>${esc(p.n)}</strong>${priceTag(p)}</span></a>` : '';
 
 /* 08 Brand story — copy column aligned top/bottom with the photos, products pinned on the photos */
 function story() {
   const s = SITE.story; const [a, b] = DB.list(s.images);
-  return `<section class="section section--linen" aria-labelledby="story-title"><div class="container story__grid">
+  return `<section class="section" aria-labelledby="story-title"><div class="container story__grid">
   <div class="story__media">
     <div class="media story__main">${img(a.i[0][0], { alt: `${a.c} ${a.n}`, sizes: '(min-width:1024px) 45vw, 82vw', max: 1600 })}${pin(a, s.spots?.[0])}</div>
     <div class="media story__side">${img(b.i[0][0], { alt: `${b.c} ${b.n}`, sizes: '(min-width:1024px) 18vw, 40vw', max: 720 })}${pin(b, s.spots?.[1])}</div>
@@ -146,10 +146,10 @@ function story() {
 </div></section>`;
 }
 
-/* 09 Shop the look — numbered markers name every product that is visible in the scene */
+/* 09 Composez la pièce — every product visible in the scene photo is pinned like in the story section */
 function looks() {
   const L = SITE.looks;
-  return `<section class="section" aria-labelledby="looks-title"><div class="container">
+  return `<section class="section section--sand" aria-labelledby="looks-title"><div class="container">
   ${head('', 'Composez la <em>pièce</em>', '', 'looks-title')}
   <div class="tabs looks__tabs" role="tablist" aria-label="Scènes">${L.map((l, i) => `<button class="chip" type="button" role="tab" aria-selected="${!i}" aria-controls="look-${l.id}" id="look-tab-${l.id}" data-look="${l.id}"${i ? ' tabindex="-1"' : ''}>${esc(l.label)}</button>`).join('')}</div>
   ${L.map((l, i) => look(l, i)).join('')}
@@ -160,19 +160,17 @@ function look(l, i) {
   if (!hero) return '';
   const all = [hero, ...pair];
   const total = all.reduce((s, p) => s + p.p, 0);
-  // spots: { handle: {x, y} } — the hero is always in its own photo; other pieces get a marker
-  // once a scene image showing them is supplied (see docs/05-scenes-a-generer.md)
+  // spots: { handle: {x, y} } in % of the displayed 4:3 scene (see docs/05-scenes-a-generer.md)
   const spots = { [hero.h]: l.spot, ...(l.spots || {}) };
-  const num = h => all.findIndex(p => p.h === h) + 1;
   const row = (p, main) => `<li class="look__row${main ? ' is-hl' : ''}" data-handle="${esc(p.h)}">
-    <div class="media">${img(p.i[0][0], { alt: '', sizes: '104px', max: 320 })}</div>
-    <div><span class="look__tag">${spots[p.h] ? `<b class="look__num">${num(p.h)}</b>` : ''}${esc(p.c)}</span><a href="${productUrl(p)}"><strong>${esc(p.n)}</strong></a>${p.cp > p.p ? `<span class="price price--sale">${money(p.p)}</span>` : `<span class="price">${money(p.p)}</span>`}</div>
+    <div class="media">${img(p.i[0][0], { alt: '', sizes: '88px', max: 320 })}</div>
+    <div><span class="look__tag">${esc(p.c)}</span><a href="${productUrl(p)}"><strong>${esc(p.n)}</strong></a>${p.cp > p.p ? `<span class="price price--sale">${money(p.p)}</span>` : `<span class="price">${money(p.p)}</span>`}</div>
     <button class="icon-btn" type="button" data-add="${esc(p.h)}" data-list="shop_the_look" aria-label="Ajouter ${esc(p.n)} au panier">${icon('plus')}</button></li>`;
   return `<div class="look" id="look-${l.id}" role="tabpanel" aria-labelledby="look-tab-${l.id}" data-list="look_${l.id}"${i ? ' hidden' : ''}>
   <div class="look__scene">
-    <div class="media">${img(l.scene || hero.i[0][0], { alt: `${l.label} : ${all.filter(p => spots[p.h]).map(p => `${p.c} ${p.n}`).join(', ')}`, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600 })}</div>
-    ${all.filter(p => spots[p.h]).map(p => `<a class="look__mark" href="${productUrl(p)}" style="left:${spots[p.h].x}%;top:${spots[p.h].y}%">
-      <span class="look__mark-label"><strong>${esc(p.n)}</strong><span>${esc(p.c)}</span></span><b>${num(p.h)}</b></a>`).join('')}
+    <div class="media">${(() => { const alt = `${l.label} : ${all.filter(p => spots[p.h]).map(p => `${p.c} ${p.n}`).join(', ')}`;
+      return l.scene ? `<img src="${l.scene}" alt="${esc(alt)}" width="1536" height="1024" loading="lazy" decoding="async">` : img(hero.i[0][0], { alt, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600 }); })()}</div>
+    ${all.filter(p => spots[p.h]).map(p => pin(p, spots[p.h])).join('')}
   </div>
   <div class="look__side">
     <h3 class="h3">${esc(l.title)}</h3>
@@ -226,7 +224,7 @@ const services = () => `<section class="section" id="services" aria-labelledby="
 </div></section>`;
 
 /* 16 FAQ */
-const faq = () => `<section class="section" id="faq" aria-labelledby="faq-title"><div class="container faq__grid">
+const faq = () => `<section class="section section--sand" id="faq" aria-labelledby="faq-title"><div class="container faq__grid">
   <div class="faq__head"><span class="label">Questions fréquentes</span><h2 class="h2" id="faq-title">Tout savoir avant de <em>commander</em></h2>
     <p>Livraison, montage, paiement, sur-mesure : les réponses de notre service client</p>
     <a class="btn btn--wa" href="${wa('Bonjour Mobilia, j’ai une question.')}" target="_blank" rel="noopener" data-wa-context="faq">${icon('whatsapp', 'wa-icon')}Poser une autre question</a></div>

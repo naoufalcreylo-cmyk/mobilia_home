@@ -436,3 +436,28 @@
 .pin-tag__card .price--sale { font-size: .9375rem; }
 .pin-tag:hover .pin-tag__card { background: var(--ivory); }
 @media (max-width: 767px) { .pin-tag__card { min-width: 0; } }
+
+/* ==========================================================================
+   Round 4 (owner, Dec 2026): hero without room index, story photos balanced,
+   "Composez la pièce" scenes (4:3) with product pins like the story section
+   ========================================================================== */
+.hero__copy { padding-block: 2.5rem 5.5rem; }
+.hero__title { max-width: 12ch; }
+.story__media { grid-template-columns: 1.3fr 1fr; }
+.story__side img { object-position: 50% 50%; }
+.story__side .pin-tag__card { min-width: 0; }
+/* Pin card alignment near the photo edges */
+.pin-tag--l .pin-tag__card { left: -2px; transform: none; }
+.pin-tag--r .pin-tag__card { left: auto; right: -2px; transform: none; }
+.look__scene { min-height: 0; aspect-ratio: 4 / 3; align-self: start; }
+.look__scene .pin-tag__card { min-width: 150px; }
+.look__row { grid-template-columns: 80px 1fr auto; padding: .5rem 0; }
+.look__row .media { aspect-ratio: 1; }
+.look__side { align-content: start; gap: .75rem; }
+@media (max-width: 767px) {
+  /* Phones: dots only (cards stay readable by screen readers); the list below names every piece */
+  .look__scene .pin-tag__card { clip-path: inset(50%); width: 1px; height: 1px; min-width: 0; padding: 0; overflow: hidden; }
+  .look__scene .pin-tag:focus-visible .pin-tag__card { clip-path: none; width: max-content; height: auto; min-width: 140px; padding: .6rem .8rem; z-index: 3; }
+}
+.look__scene .pin-tag__card { white-space: normal; width: max-content; max-width: 200px; }
+.look__scene .pin-tag__card strong { font-size: 1rem; }

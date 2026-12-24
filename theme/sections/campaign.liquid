@@ -28,7 +28,7 @@
   endfor
   assign rail_id = 'camp-' | append: section.id
 -%}
-<section class="section section--linen" aria-labelledby="camp-{{ section.id }}">
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" aria-labelledby="camp-{{ section.id }}">
   <div class="container">
     <div class="campaign__grid">
       <div class="campaign__panel" style="background: {{ section.settings.panel_color }}; color: {{ section.settings.text_color }}">
@@ -61,6 +61,7 @@
 {
   "name": "Campagne promotionnelle",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "latte", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Offres du moment" },
     { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Les soldes" },
     { "type": "checkbox", "id": "show_upto", "label": "Afficher « jusqu’à −X % » (calculé)", "default": true },

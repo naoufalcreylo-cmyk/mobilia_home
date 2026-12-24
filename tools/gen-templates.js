@@ -30,7 +30,7 @@ const index = {
   sections: {
     hero: {
       type: 'hero-shoppable',
-      settings: { interval: 6.5, index_menu: 'pieces-de-vie' },
+      settings: { interval: 6.5 },
       ...blocks('slide', S.hero, h => ({
         eyebrow: h.eyebrow, title: h.title, text: h.text,
         cta1_label: h.primary.label, cta1_link: href(h.primary.href),
@@ -42,7 +42,7 @@ const index = {
     trust: { type: 'trust-bar', settings: { aria_label: 'Nos engagements' }, ...blocks('item', S.trust, t => ({ key: t.k, value: t.v })) },
     rooms: {
       type: 'rooms-grid',
-      settings: { eyebrow: '', title: 'Aménagez chaque <em>espace</em>' },
+      settings: { background: 'ivory', eyebrow: '', title: 'Aménagez chaque <em>espace</em>' },
       ...blocks('room', [
         ...S.rooms.map(r => {
           const q = r.href.split('?')[1] || '';
@@ -53,20 +53,20 @@ const index = {
     },
     campaign: {
       type: 'campaign',
-      settings: { eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#F0BA16', text_color: '#24201D', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
+      settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#F0BA16', text_color: '#24201D', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
     },
     story: {
       type: 'brand-story',
       settings: {
-        eyebrow: S.story.eyebrow, title: S.story.title, text: `<p>${S.story.text}</p>`, image_product: S.story.images[0], image_2_product: S.story.images[1],
+        background: 'ivory', eyebrow: S.story.eyebrow, title: S.story.title, text: `<p>${S.story.text}</p>`, image_product: S.story.images[0], image_2_product: S.story.images[1],
         show_pins: true, pin_x: S.story.spots[0].x, pin_y: S.story.spots[0].y, pin2_x: S.story.spots[1].x, pin2_y: S.story.spots[1].y,
         cta_label: S.story.cta.label, cta_link: '/#services',
       },
       ...blocks('pillar', S.story.pillars, p => ({ title: p.t, text: p.d })),
     },
     looks: {
-      type: 'shop-the-look', settings: { eyebrow: '', title: 'Composez la <em>pièce</em>' },
-      ...blocks('scene', S.looks, l => ({ label: l.label, title: l.title, product: l.hero, x: l.spot.x, y: l.spot.y, pair: l.pair, ...lookSpots(l) })),
+      type: 'shop-the-look', settings: { background: 'sand', eyebrow: '', title: 'Composez la <em>pièce</em>' },
+      ...blocks('scene', S.looks, l => ({ label: l.label, title: l.title, scene_asset: l.scene ? l.scene.split('/').pop() : '', product: l.hero, x: l.spot.x, y: l.spot.y, pair: l.pair, ...lookSpots(l) })),
     },
     project: {
       type: 'interior-project',
@@ -74,11 +74,11 @@ const index = {
       ...blocks('step', S.project.steps, s => ({ emoji: s.e, title: s.t, text: s.d })),
     },
     services: {
-      type: 'services', settings: { eyebrow: 'Nos services', title: 'Bien plus qu’un <em>meuble</em>', text: '' },
+      type: 'services', settings: { background: 'ivory', eyebrow: 'Nos services', title: 'Bien plus qu’un <em>meuble</em>', text: '' },
       ...blocks('service', S.services, s => ({ icon: s.icon, title: s.t, text: s.d, feature: !!s.feature, link_label: s.feature ? 'Prendre conseil' : '', whatsapp_message: s.feature ? 'Bonjour Mobilia, je souhaite bénéficier du service Home Décor.' : '' })),
     },
     faq: {
-      type: 'faq', settings: { eyebrow: 'Questions fréquentes', title: 'Tout savoir avant de <em>commander</em>', text: 'Livraison, montage, paiement, sur-mesure : les réponses de notre service client', cta_label: 'Poser une autre question', whatsapp_message: 'Bonjour Mobilia, j’ai une question.', open_first: true, flush_top: true },
+      type: 'faq', settings: { background: 'sand', eyebrow: 'Questions fréquentes', title: 'Tout savoir avant de <em>commander</em>', text: 'Livraison, montage, paiement, sur-mesure : les réponses de notre service client', cta_label: 'Poser une autre question', whatsapp_message: 'Bonjour Mobilia, j’ai une question.', open_first: true, flush_top: false },
       ...blocks('question', S.faq, f => ({ question: f.q, answer: `<p>${f.a}</p>` })),
     },
   },

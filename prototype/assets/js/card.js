@@ -5,8 +5,10 @@ import { icon } from './icons.js';
 const NEW = 'nouvelle-collection-1';
 const CUSTOM = 'salons-d-angle-sur-mesure';
 
-export function badges(p) {
+export function badges(p, { save = true } = {}) {
   const b = [];
+  // Promo cards: the saving, framed in red, top-left of the photo
+  if (save && p.a && p.cp > p.p) b.push(`<span class="badge badge--save">Économisez ${money(p.cp - p.p)}</span>`);
   if (!p.a) b.push('<span class="badge badge--muted">Indisponible en ligne</span>');
   else if (p.cl.includes(NEW)) b.push('<span class="badge badge--dot">Nouveau</span>');
   else if (p.cl.includes(CUSTOM)) b.push('<span class="badge">Sur mesure</span>');
@@ -48,7 +50,6 @@ export function card(p, o = {}) {
     <h3 class="card__title"><a href="${productUrl(p)}">${esc(p.n)}</a></h3>
     ${p.tl && !o.compact ? `<p class="card__tl">${esc(p.tl)}</p>` : ''}
     <p class="card__price">${priceHtml(p)}</p>
-    ${p.cp > p.p ? `<p class="card__save">Économisez ${money(p.cp - p.p)}</p>` : ''}
   </div>
 </article>`;
 }

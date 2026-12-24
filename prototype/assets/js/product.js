@@ -44,7 +44,7 @@ function info(p, desc) {
   const crumbs = breadcrumbs(p);
   return `<div class="pdp__sticky">
     <div class="pdp__crumbs"><ol class="crumbs" role="list" aria-label="Fil d’Ariane"><li><a href="index.html">Accueil</a></li>${crumbs.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ol>
-      <div class="card__badges" style="position:static">${badges(p)}</div></div>
+      <div class="card__badges" style="position:static">${badges(p, { save: false })}</div></div>
     <div>
       <p class="label pdp__cat">${esc(p.c)}</p>
       <h1 class="h1 pdp__title">${esc(p.n)}</h1>

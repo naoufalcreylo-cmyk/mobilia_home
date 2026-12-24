@@ -1,9 +1,10 @@
 {%- comment -%}
-  "Composez la pièce": shoppable scenes. Each block = one scene: photo, the main product and up to 4
-  catalogue pieces. Every piece visible in the photo gets a numbered marker naming it (position set per
-  piece; leave a position at 0 to hide that marker). "Ajouter l’ensemble" adds every available piece.
+  "Composez la pièce": shoppable scenes. Each block = one scene: a 4:3 photo showing every piece of the
+  set, the main product and up to 4 catalogue pieces. Each piece visible in the photo gets a pin naming
+  it (category, name, real price), like the brand-story pins. Positions are in % of the displayed photo;
+  leave "horizontal" at 0 to hide a pin. "Ajouter l’ensemble" adds every available piece.
 {%- endcomment -%}
-<section class="section" aria-labelledby="looks-{{ section.id }}" data-looks>
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" aria-labelledby="looks-{{ section.id }}" data-looks>
   <div class="container">
     <div class="section-head">
       <div>
@@ -21,53 +22,41 @@
     {%- for block in section.blocks -%}
       {%- liquid
         assign hero = block.settings.product
-        assign scene = block.settings.image | default: hero.featured_media.preview_image
         assign total = 0
         assign ids = ''
         if hero.available
           assign total = hero.price
           assign ids = hero.selected_or_first_available_variant.id
         endif
-        assign count = 1
         assign xs = block.settings.x | append: ',' | append: block.settings.m1_x | append: ',' | append: block.settings.m2_x | append: ',' | append: block.settings.m3_x | append: ',' | append: block.settings.m4_x | split: ','
         assign ys = block.settings.y | append: ',' | append: block.settings.m1_y | append: ',' | append: block.settings.m2_y | append: ',' | append: block.settings.m3_y | append: ',' | append: block.settings.m4_y | split: ','
       -%}
       <div class="look" id="look-{{ block.id }}" role="tabpanel" aria-labelledby="look-tab-{{ block.id }}" data-list="look_{{ block.settings.label | handleize }}"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
         <div class="look__scene">
-          <div class="media">{% render 'image', image: scene, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600, alt: block.settings.label %}</div>
-          {%- if hero -%}
-            {%- if xs[0] != '0' -%}
-              <a class="look__mark" href="{{ hero.url }}" style="left:{{ xs[0] }}%;top:{{ ys[0] }}%">
-                <span class="look__mark-label"><strong>{{ hero.metafields.mobilia.display_name.value | default: hero.title | split: ' – ' | first }}</strong><span>{{ hero.metafields.mobilia.category.value | default: hero.type }}</span></span><b>1</b>
-              </a>
+          <div class="media">
+            {%- if block.settings.image != blank -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600, alt: block.settings.label %}
+            {%- elsif block.settings.scene_asset != blank -%}
+              <img src="{{ block.settings.scene_asset | asset_url }}" alt="{{ block.settings.label | escape }}" width="1536" height="1024" loading="lazy" decoding="async">
+            {%- else -%}
+              {% render 'image', image: hero.featured_media.preview_image, sizes: '(min-width:1024px) 62vw, 100vw', max: 1600, alt: block.settings.label %}
             {%- endif -%}
-          {%- endif -%}
-          {%- assign n = 1 -%}
+          </div>
+          {%- if hero and xs[0] != '0' -%}{% render 'pin-tag', product: hero, x: xs[0], y: ys[0] %}{%- endif -%}
           {%- for p in block.settings.pair limit: 4 -%}
-            {%- if p.available -%}
-              {%- assign n = n | plus: 1 -%}
-              {%- assign k = forloop.index -%}
-              {%- if xs[k] != '0' -%}
-                <a class="look__mark" href="{{ p.url }}" style="left:{{ xs[k] }}%;top:{{ ys[k] }}%">
-                  <span class="look__mark-label"><strong>{{ p.metafields.mobilia.display_name.value | default: p.title | split: ' – ' | first }}</strong><span>{{ p.metafields.mobilia.category.value | default: p.type }}</span></span><b>{{ n }}</b>
-                </a>
-              {%- endif -%}
-            {%- endif -%}
+            {%- assign k = forloop.index -%}
+            {%- if p.available and xs[k] != '0' -%}{% render 'pin-tag', product: p, x: xs[k], y: ys[k] %}{%- endif -%}
           {%- endfor -%}
         </div>
         <div class="look__side">
           <h3 class="h3">{{ block.settings.title }}</h3>
           <ul class="look__list" role="list">
-            {%- if hero -%}{% render 'look-row', product: hero, main: true, num: 1, marked: xs[0] %}{%- endif -%}
-            {%- assign n = 1 -%}
+            {%- if hero -%}{% render 'look-row', product: hero, main: true %}{%- endif -%}
             {%- for p in block.settings.pair limit: 4 -%}
               {%- if p.available -%}
-                {%- assign n = n | plus: 1 -%}
-                {%- assign k = forloop.index -%}
-                {% render 'look-row', product: p, num: n, marked: xs[k] %}
+                {% render 'look-row', product: p %}
                 {%- assign total = total | plus: p.price -%}
                 {%- assign ids = ids | append: ',' | append: p.selected_or_first_available_variant.id -%}
-                {%- assign count = count | plus: 1 -%}
               {%- endif -%}
             {%- endfor -%}
           </ul>
@@ -82,6 +71,7 @@
 {
   "name": "Composez la pièce",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "sand", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "text", "id": "eyebrow", "label": "Surtitre" },
     { "type": "inline_richtext", "id": "title", "label": "Titre (sans point final)", "default": "Composez la <em>pièce</em>" }
   ],
@@ -89,20 +79,21 @@
     { "type": "scene", "name": "Scène", "limit": 6, "settings": [
       { "type": "text", "id": "label", "label": "Onglet", "default": "Salon contemporain" },
       { "type": "text", "id": "title", "label": "Titre", "default": "Un salon ouvert, pensé pour recevoir" },
-      { "type": "image_picker", "id": "image", "label": "Photo de la scène", "info": "Une image où figurent toutes les pièces de l’ensemble. Sinon : photo du produit principal." },
-      { "type": "product", "id": "product", "label": "Produit principal (repère 1)" },
-      { "type": "range", "id": "x", "label": "Repère 1 — horizontal (0 = masqué)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
-      { "type": "range", "id": "y", "label": "Repère 1 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
-      { "type": "product_list", "id": "pair", "label": "Pièces de l’ensemble (repères 2 à 5)", "limit": 4 },
-      { "type": "header", "content": "Repères des pièces dans la photo", "info": "Dans l’ordre de la liste. Laissez « horizontal » à 0 si la pièce n’est pas visible dans la photo." },
-      { "type": "range", "id": "m1_x", "label": "Repère 2 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
-      { "type": "range", "id": "m1_y", "label": "Repère 2 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
-      { "type": "range", "id": "m2_x", "label": "Repère 3 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
-      { "type": "range", "id": "m2_y", "label": "Repère 3 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
-      { "type": "range", "id": "m3_x", "label": "Repère 4 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
-      { "type": "range", "id": "m3_y", "label": "Repère 4 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
-      { "type": "range", "id": "m4_x", "label": "Repère 5 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
-      { "type": "range", "id": "m4_y", "label": "Repère 5 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      { "type": "image_picker", "id": "image", "label": "Photo de la scène", "info": "Format 3:2 ou 4:3, avec toutes les pièces de l’ensemble. Affichée en 4:3." },
+      { "type": "text", "id": "scene_asset", "label": "…ou photo fournie avec le thème", "info": "Nom de fichier dans assets (ex. scene-salon.jpg)." },
+      { "type": "product", "id": "product", "label": "Produit principal" },
+      { "type": "range", "id": "x", "label": "Point produit principal — horizontal (0 = masqué)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "y", "label": "Point produit principal — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
+      { "type": "product_list", "id": "pair", "label": "Pièces de l’ensemble", "limit": 4 },
+      { "type": "header", "content": "Points des pièces dans la photo", "info": "Dans l’ordre de la liste. Laissez « horizontal » à 0 si la pièce n’est pas visible." },
+      { "type": "range", "id": "m1_x", "label": "Pièce 1 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+      { "type": "range", "id": "m1_y", "label": "Pièce 1 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "m2_x", "label": "Pièce 2 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+      { "type": "range", "id": "m2_y", "label": "Pièce 2 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "m3_x", "label": "Pièce 3 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+      { "type": "range", "id": "m3_y", "label": "Pièce 3 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "m4_x", "label": "Pièce 4 — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+      { "type": "range", "id": "m4_y", "label": "Pièce 4 — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
     ] }
   ],
   "presets": [{ "name": "Composez la pièce", "blocks": [{ "type": "scene" }, { "type": "scene", "settings": { "label": "Salle à manger", "title": "Une table ronde pour six convives" } }] }]

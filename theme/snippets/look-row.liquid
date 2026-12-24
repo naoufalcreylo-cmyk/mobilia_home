@@ -1,9 +1,9 @@
-{%- comment -%} Row of a "Composez la pièce" list. Params: product, main, num (marker number), marked ('0' = no marker in the photo) {%- endcomment -%}
+{%- comment -%} Row of a "Composez la pièce" list. Params: product, main {%- endcomment -%}
 {%- assign v = product.selected_or_first_available_variant -%}
 <li class="look__row{% if main %} is-hl{% endif %}" data-handle="{{ product.handle }}">
-  <div class="media">{% render 'image', image: product.featured_media.preview_image, sizes: '104px', max: 320, alt: '' %}</div>
+  <div class="media">{% render 'image', image: product.featured_media.preview_image, sizes: '80px', max: 320, alt: '' %}</div>
   <div>
-    <span class="look__tag">{% if marked != blank and marked != '0' %}<b class="look__num">{{ num }}</b>{% endif %}{{ product.metafields.mobilia.category.value | default: product.type }}</span>
+    <span class="look__tag">{{ product.metafields.mobilia.category.value | default: product.type }}</span>
     <a href="{{ product.url }}"><strong>{{ product.metafields.mobilia.display_name.value | default: product.title | split: ' – ' | first }}</strong></a>
     <span class="price{% if v.compare_at_price > v.price %} price--sale{% endif %}">{{ v.price | money }}</span>
   </div>

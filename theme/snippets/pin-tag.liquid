@@ -1,7 +1,17 @@
 {%- comment -%}
   Product pin on a photo: dot + small tag naming the product. Params: product, x, y (percent).
+  Near the left/right edge the tag is anchored to that side so it stays inside the photo.
 {%- endcomment -%}
-<a class="pin-tag" href="{{ product.url }}" style="left:{{ x }}%;top:{{ y }}%" data-handle="{{ product.handle }}">
+{%- liquid
+  assign xn = x | plus: 0
+  assign side = ''
+  if xn < 22
+    assign side = ' pin-tag--l'
+  elsif xn > 78
+    assign side = ' pin-tag--r'
+  endif
+-%}
+<a class="pin-tag{{ side }}" href="{{ product.url }}" style="left:{{ x }}%;top:{{ y }}%" data-handle="{{ product.handle }}">
   <span class="pin-tag__dot" aria-hidden="true"></span>
   <span class="pin-tag__card"><span class="label muted">{{ product.metafields.mobilia.category.value | default: product.type }}</span><strong>{{ product.metafields.mobilia.display_name.value | default: product.title | split: ' – ' | first }}</strong>{% render 'price', product: product, show_off: false %}</span>
 </a>

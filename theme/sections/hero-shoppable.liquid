@@ -1,9 +1,8 @@
 {%- comment -%}
   Editorial, shoppable hero carousel. One block = one slide: photo, copy, CTAs and a tagged product
   (real price, sale price in red). Copy and CTAs change with the photo. Autoplay pauses on hover/focus
-  and is off under prefers-reduced-motion. The room index (menu) is shared by every slide.
+  and is off under prefers-reduced-motion.
 {%- endcomment -%}
-{%- assign index_links = linklists[section.settings.index_menu].links -%}
 {%- assign total = section.blocks.size -%}
 {%- if total > 0 -%}
 <section class="hero" aria-labelledby="hero-title-{{ section.id }}" aria-roledescription="{{ 'hero.carousel' | t }}" data-hero-root data-interval="{{ section.settings.interval | times: 1000 }}">
@@ -28,11 +27,6 @@
             {%- if block.settings.cta1_label != blank -%}<a class="btn" href="{{ block.settings.cta1_link }}">{{ block.settings.cta1_label }} {% render 'icon', name: 'arrow', class: 'i-arrow' %}</a>{%- endif -%}
             {%- if block.settings.cta2_label != blank -%}<a class="link-arrow" href="{{ block.settings.cta2_link }}">{{ block.settings.cta2_label }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
           </div>
-          {%- if index_links.size > 0 -%}
-            <ol class="hero__index" role="list" aria-label="{{ 'hero.rooms' | t }}">
-              {%- for l in index_links limit: 6 -%}<li><a href="{{ l.url }}"><span>0{{ forloop.index }}</span>{{ l.title }}</a></li>{%- endfor -%}
-            </ol>
-          {%- endif -%}
         </div>
         <div class="hero__media">
           <div class="media">
@@ -74,8 +68,7 @@
   "name": "Hero éditorial",
   "class": "section-hero",
   "settings": [
-    { "type": "range", "id": "interval", "label": "Défilement automatique", "min": 4, "max": 12, "step": 0.5, "unit": "s", "default": 6.5 },
-    { "type": "link_list", "id": "index_menu", "label": "Index des pièces (menu)", "info": "Ex. un menu « Pièces de vie » : Salon, Salle à manger, Chambre…" }
+    { "type": "range", "id": "interval", "label": "Défilement automatique", "min": 4, "max": 12, "step": 0.5, "unit": "s", "default": 6.5 }
   ],
   "blocks": [
     { "type": "slide", "name": "Diapositive", "limit": 6, "settings": [

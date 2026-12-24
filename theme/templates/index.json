@@ -3,8 +3,7 @@
     "hero": {
       "type": "hero-shoppable",
       "settings": {
-        "interval": 6.5,
-        "index_menu": "pieces-de-vie"
+        "interval": 6.5
       },
       "blocks": {
         "slide_1": {
@@ -124,6 +123,7 @@
     "rooms": {
       "type": "rooms-grid",
       "settings": {
+        "background": "ivory",
         "eyebrow": "",
         "title": "Aménagez chaque <em>espace</em>"
       },
@@ -245,6 +245,7 @@
     "campaign": {
       "type": "campaign",
       "settings": {
+        "background": "latte",
         "eyebrow": "Offres du moment",
         "title": "Les soldes",
         "show_upto": true,
@@ -275,6 +276,7 @@
     "story": {
       "type": "brand-story",
       "settings": {
+        "background": "ivory",
         "eyebrow": "Mobilia Home depuis 30 ans",
         "title": "Des meubles pensés pour être <em>vécus</em>",
         "text": "<p>Depuis trois décennies, Mobilia accompagne les familles marocaines dans l’aménagement de leur intérieur. Nous sélectionnons des pièces au design actuel, au prix d’usine, et nous les livrons et les montons chez vous.</p>",
@@ -320,6 +322,7 @@
     "looks": {
       "type": "shop-the-look",
       "settings": {
+        "background": "sand",
         "eyebrow": "",
         "title": "Composez la <em>pièce</em>"
       },
@@ -329,23 +332,24 @@
           "settings": {
             "label": "Salon contemporain",
             "title": "Un salon ouvert, pensé pour recevoir",
+            "scene_asset": "scene-salon.jpg",
             "product": "salon-angle-valmora-390x290-design-organique-bois-massif",
-            "x": 46,
-            "y": 60,
+            "x": 22,
+            "y": 56,
             "pair": [
               "duo-tables-basses-brave-ref-2555-bois-massif",
               "fauteuil-hermes-design-organique-blanc-creme",
               "pouf-andrya-rond-bouclette-socle-bois",
               "meuble-tv-chic"
             ],
-            "m1_x": 0,
-            "m1_y": 50,
-            "m2_x": 0,
-            "m2_y": 50,
-            "m3_x": 0,
-            "m3_y": 50,
-            "m4_x": 0,
-            "m4_y": 50
+            "m1_x": 41,
+            "m1_y": 68,
+            "m2_x": 85,
+            "m2_y": 64,
+            "m3_x": 66,
+            "m3_y": 76,
+            "m4_x": 68,
+            "m4_y": 52
           }
         },
         "scene_2": {
@@ -353,20 +357,21 @@
           "settings": {
             "label": "Salle à manger",
             "title": "Une table ronde pour six convives",
+            "scene_asset": "scene-salle-a-manger.jpg",
             "product": "table-a-manger-ronde-avec-6-chaises",
-            "x": 50,
-            "y": 58,
+            "x": 43,
+            "y": 57,
             "pair": [
               "buffet-chic-bois-massif",
               "buffet-1",
               "console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre"
             ],
-            "m1_x": 0,
-            "m1_y": 50,
-            "m2_x": 0,
-            "m2_y": 50,
-            "m3_x": 0,
-            "m3_y": 50
+            "m1_x": 27,
+            "m1_y": 45,
+            "m2_x": 63,
+            "m2_y": 44,
+            "m3_x": 85,
+            "m3_y": 55
           }
         },
         "scene_3": {
@@ -374,20 +379,21 @@
           "settings": {
             "label": "Chambre",
             "title": "Une chambre douce et enveloppante",
+            "scene_asset": "scene-chambre.jpg",
             "product": "lit-tapisse-hania-160x200-tissu-bouclette-design-chic",
-            "x": 50,
-            "y": 62,
+            "x": 28,
+            "y": 42,
             "pair": [
               "table-de-chevet-1",
               "commode-3-tiroirs",
               "matelas-smart-160x200cm"
             ],
-            "m1_x": 0,
-            "m1_y": 50,
-            "m2_x": 0,
+            "m1_x": 9,
+            "m1_y": 64,
+            "m2_x": 88,
             "m2_y": 50,
-            "m3_x": 0,
-            "m3_y": 50
+            "m3_x": 59,
+            "m3_y": 66
           }
         },
         "scene_4": {
@@ -395,17 +401,18 @@
           "settings": {
             "label": "Jardin",
             "title": "Le jardin comme une pièce à vivre",
+            "scene_asset": "scene-jardin.jpg",
             "product": "salon-d-exterieur-curly",
-            "x": 55,
-            "y": 62,
+            "x": 44,
+            "y": 58,
             "pair": [
               "salon-dexterieur-belen",
               "salon-dexterieur-consoude"
             ],
-            "m1_x": 0,
-            "m1_y": 50,
-            "m2_x": 0,
-            "m2_y": 50
+            "m1_x": 34,
+            "m1_y": 36,
+            "m2_x": 81,
+            "m2_y": 42
           }
         }
       },
@@ -471,6 +478,7 @@
     "services": {
       "type": "services",
       "settings": {
+        "background": "ivory",
         "eyebrow": "Nos services",
         "title": "Bien plus qu’un <em>meuble</em>",
         "text": ""
@@ -579,13 +587,14 @@
     "faq": {
       "type": "faq",
       "settings": {
+        "background": "sand",
         "eyebrow": "Questions fréquentes",
         "title": "Tout savoir avant de <em>commander</em>",
         "text": "Livraison, montage, paiement, sur-mesure : les réponses de notre service client",
         "cta_label": "Poser une autre question",
         "whatsapp_message": "Bonjour Mobilia, j’ai une question.",
         "open_first": true,
-        "flush_top": true
+        "flush_top": false
       },
       "blocks": {
         "question_1": {

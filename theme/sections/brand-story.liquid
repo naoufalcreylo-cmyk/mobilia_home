@@ -8,7 +8,7 @@
   assign img1 = section.settings.image | default: p1.featured_media.preview_image
   assign img2 = section.settings.image_2 | default: p2.featured_media.preview_image
 -%}
-<section class="section section--linen" aria-labelledby="story-{{ section.id }}">
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" aria-labelledby="story-{{ section.id }}">
   <div class="container story__grid">
     <div class="story__media">
       <div class="media story__main">
@@ -43,6 +43,7 @@
 {
   "name": "Récit de marque",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "ivory", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "image_picker", "id": "image", "label": "Image principale" },
     { "type": "image_picker", "id": "image_2", "label": "Image secondaire" },
     { "type": "product", "id": "image_product", "label": "…ou photo principale d’un produit" },

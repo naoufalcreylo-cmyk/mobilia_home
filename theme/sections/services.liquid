@@ -1,4 +1,4 @@
-<section class="section" id="services" aria-labelledby="serv-{{ section.id }}">
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" id="services" aria-labelledby="serv-{{ section.id }}">
   <div class="container">
     <div class="section-head">
       <div><span class="label">{{ section.settings.eyebrow }}</span><h2 class="h2 section-head__title" id="serv-{{ section.id }}">{{ section.settings.title }}</h2></div>
@@ -26,6 +26,7 @@
 {
   "name": "Services",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "ivory", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Nos services" },
     { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Bien plus qu’un <em>meuble</em>" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "De la livraison express au conseil en décoration, nous vous accompagnons jusqu’à l’installation." }

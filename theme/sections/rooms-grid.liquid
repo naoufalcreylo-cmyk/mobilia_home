@@ -3,7 +3,7 @@
   No product counts (owner rule, Dec 2026). Up to 12 rooms or categories.
 {%- endcomment -%}
 {%- assign rail_id = 'rooms-' | append: section.id -%}
-<section class="section" aria-labelledby="rooms-{{ section.id }}">
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" aria-labelledby="rooms-{{ section.id }}">
   <div class="container">
     <div class="section-head section-head--rail">
       <div>
@@ -40,6 +40,7 @@
 {
   "name": "Pièces de vie",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "ivory", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "text", "id": "eyebrow", "label": "Surtitre" },
     { "type": "inline_richtext", "id": "title", "label": "Titre (sans point final)", "default": "Aménagez chaque <em>espace</em>" }
   ],

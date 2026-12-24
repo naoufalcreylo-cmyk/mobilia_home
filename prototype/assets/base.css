@@ -4,7 +4,7 @@
 
 :root {
   /* Brand (sampled from the official logo) */
-  --taupe: #6C625B;
+  --taupe: #605650;
   --saffron: #F0BA16;
   --saffron-deep: #C99500;
   --chocolate: #4E2A1E;     /* logo brown — hero banner */
@@ -13,10 +13,11 @@
   /* Neutrals */
   --ink: #24201D;
   --ink-2: #3A3430;
-  --muted: #6E655E;
+  --muted: #625952;
   --ivory: #FAF8F4;
   --linen: #F3EEE6;
   --sand: #E7DED1;
+  --latte: #EADCC6;
   --stone: #CFC4B5;
   --line: #E2DACE;
   --line-strong: #CBBFAF;
@@ -43,7 +44,7 @@
   --fs-small: .875rem;
   --fs-label: .75rem;
   --fs-price: 1.0625rem;
-  --fs-nav: 1.0625rem;
+  --fs-nav: 1.1875rem;
 
   /* Spacing scale (4px base) */
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
@@ -63,10 +64,10 @@
   --t-slow: .9s;
 
   --header-h: 88px;
-  --announce-h: 46px;
+  --announce-h: 50px;
 }
 
-@media (max-width: 1023px) { :root { --header-h: 64px; --announce-h: 42px; } }
+@media (max-width: 1023px) { :root { --header-h: 64px; --announce-h: 44px; } }
 
 /* --- Reset ------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -134,6 +135,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .section--tight { padding-block: calc(var(--section) * .6); }
 .section--linen { background: var(--linen); }
 .section--sand { background: var(--sand); }
+.section--latte { background: var(--latte); }
 .section--night { background: var(--night); color: var(--ivory); }
 .section--flush-top { padding-top: 0; }
 
@@ -272,3 +274,5 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* The announcement bar scrolls away; the header itself stays pinned at the top while browsing */
 #site-header { min-height: calc(var(--announce-h) + var(--header-h)); position: sticky; top: calc(var(--announce-h) * -1); z-index: 50; }
 #main:empty { min-height: 100vh; }
+/* One-line titles in narrow columns scale with the viewport instead of overflowing */
+@media (min-width: 768px) { .story__copy .h2, .faq__head .h2 { font-size: min(var(--fs-h2), 2.9vw); } }

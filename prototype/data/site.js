@@ -114,21 +114,25 @@ window.MOBILIA_SITE = {
     cta: { label: 'Nos services', href: '#services' },
   },
 
-  /* Shop the look — the scene photo is the hero product's own photo; hotspot marks that product.
-     "À associer" items are real catalogue pieces suggested by our stylists (metaobject: look). */
+  /* Composez la pièce — scene photos supplied by the owner (Dec 2026) show every piece of the set.
+     spot / spots = pin positions in % of the photo as displayed (4:3 crop of the 3:2 image). */
   looks: [
     { id: 'salon', label: 'Salon contemporain', title: 'Un salon ouvert, pensé pour recevoir', intro: 'Le salon d’angle Valmora, ses lignes organiques et nos pièces pour l’accompagner.',
-      hero: 'salon-angle-valmora-390x290-design-organique-bois-massif', spot: { x: 46, y: 60 },
-      pair: ['duo-tables-basses-brave-ref-2555-bois-massif', 'fauteuil-hermes-design-organique-blanc-creme', 'pouf-andrya-rond-bouclette-socle-bois', 'meuble-tv-chic'] },
+      hero: 'salon-angle-valmora-390x290-design-organique-bois-massif', spot: { x: 22, y: 56 }, scene: 'assets/img/scenes/scene-salon.jpg',
+      pair: ['duo-tables-basses-brave-ref-2555-bois-massif', 'fauteuil-hermes-design-organique-blanc-creme', 'pouf-andrya-rond-bouclette-socle-bois', 'meuble-tv-chic'],
+      spots: { 'duo-tables-basses-brave-ref-2555-bois-massif': { x: 41, y: 68 }, 'fauteuil-hermes-design-organique-blanc-creme': { x: 85, y: 64 }, 'pouf-andrya-rond-bouclette-socle-bois': { x: 66, y: 76 }, 'meuble-tv-chic': { x: 68, y: 52 } } },
     { id: 'sejour', label: 'Salle à manger', title: 'Une table ronde pour six convives', intro: 'Bois chaleureux, assises enveloppantes et rangements assortis.',
-      hero: 'table-a-manger-ronde-avec-6-chaises', spot: { x: 50, y: 58 },
-      pair: ['buffet-chic-bois-massif', 'buffet-1', 'console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre'] },
+      hero: 'table-a-manger-ronde-avec-6-chaises', spot: { x: 43, y: 57 }, scene: 'assets/img/scenes/scene-salle-a-manger.jpg',
+      pair: ['buffet-chic-bois-massif', 'buffet-1', 'console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre'],
+      spots: { 'buffet-chic-bois-massif': { x: 27, y: 45 }, 'buffet-1': { x: 63, y: 44 }, 'console-dentree-avec-miroir-cadre-aluminium-plateau-console-en-verre': { x: 85, y: 55 } } },
     { id: 'chambre', label: 'Chambre', title: 'Une chambre douce et enveloppante', intro: 'Le lit Hania en bouclette, avec chevets, commode et matelas.',
-      hero: 'lit-tapisse-hania-160x200-tissu-bouclette-design-chic', spot: { x: 50, y: 62 },
-      pair: ['table-de-chevet-1', 'commode-3-tiroirs', 'matelas-smart-160x200cm'] },
+      hero: 'lit-tapisse-hania-160x200-tissu-bouclette-design-chic', spot: { x: 28, y: 42 }, scene: 'assets/img/scenes/scene-chambre.jpg',
+      pair: ['table-de-chevet-1', 'commode-3-tiroirs', 'matelas-smart-160x200cm'],
+      spots: { 'table-de-chevet-1': { x: 9, y: 64 }, 'commode-3-tiroirs': { x: 88, y: 50 }, 'matelas-smart-160x200cm': { x: 59, y: 66 } } },
     { id: 'jardin', label: 'Jardin', title: 'Le jardin comme une pièce à vivre', intro: 'Un salon d’extérieur en bois pour les longues soirées d’été.',
-      hero: 'salon-d-exterieur-curly', spot: { x: 55, y: 62 },
-      pair: ['salon-dexterieur-belen', 'salon-dexterieur-consoude'] },
+      hero: 'salon-d-exterieur-curly', spot: { x: 44, y: 58 }, scene: 'assets/img/scenes/scene-jardin.jpg',
+      pair: ['salon-dexterieur-belen', 'salon-dexterieur-consoude'],
+      spots: { 'salon-dexterieur-belen': { x: 34, y: 36 }, 'salon-dexterieur-consoude': { x: 81, y: 42 } } },
   ],
 
   packs: [

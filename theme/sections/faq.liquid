@@ -1,5 +1,5 @@
 {%- comment -%} FAQ with FAQPage structured data. Only publish answers that Mobilia has validated. {%- endcomment -%}
-<section class="section{% if section.settings.flush_top %} section--flush-top{% endif %}" id="faq" aria-labelledby="faq-{{ section.id }}">
+<section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}{% if section.settings.flush_top %} section--flush-top{% endif %}" id="faq" aria-labelledby="faq-{{ section.id }}">
   <div class="container faq__grid">
     <div class="faq__head">
       <span class="label">{{ section.settings.eyebrow }}</span>
@@ -31,6 +31,7 @@
 {
   "name": "FAQ",
   "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "default": "sand", "options": [{ "value": "ivory", "label": "Ivoire" }, { "value": "sand", "label": "Sable" }, { "value": "latte", "label": "Latte" }, { "value": "linen", "label": "Lin" }] },
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Questions fréquentes" },
     { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Tout savoir avant de <em>commander</em>" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "Livraison, montage, paiement, sur-mesure : les réponses de notre service client." },

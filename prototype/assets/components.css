@@ -14,7 +14,7 @@
 .announce__msg.is-active { opacity: 1; transform: none; }
 .announce__msg a { border-bottom: 1px solid rgba(250,248,244,.4); }
 .announce__msg strong { color: inherit; font-weight: 800; }
-.announce__msg a { color: var(--gold); font-weight: 700; letter-spacing: .04em; }
+.announce__msg a { color: var(--gold); font-weight: 800; letter-spacing: .04em; font-size: 1.125rem; }
 .announce__nav { width: 40px; height: 40px; display: grid; place-items: center; opacity: .6; }
 .announce__nav:hover { opacity: 1; }
 .announce__nav svg { width: 18px; height: 18px; }
@@ -203,7 +203,9 @@ html.is-locked { overflow: hidden; }
   .card:hover .card__media img:first-child { transform: scale(1.035); }
   .card:hover .card__alt.is-loaded { opacity: 1 !important; transform: scale(1.0); }
 }
-.card__badges { position: absolute; top: .75rem; left: .75rem; display: flex; gap: .35rem; flex-wrap: wrap; z-index: 2; pointer-events: none; }
+.card__badges { position: absolute; top: .75rem; left: .75rem; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; z-index: 2; pointer-events: none; }
+/* Saving tag on promo cards: framed in red, top-left of the photo */
+.badge--save { background: #fff; color: var(--sale); border: 1.5px solid var(--sale); font-weight: 800; font-size: .75rem; letter-spacing: .02em; text-transform: none; padding: .4rem .6rem; box-shadow: 0 6px 16px -10px rgba(28,25,23,.45); font-variant-numeric: tabular-nums; }
 .card__wish {
   position: absolute; top: .5rem; right: .5rem; z-index: 2; background: rgba(250,248,244,.85);
   width: 40px; height: 40px;
@@ -388,3 +390,12 @@ html.is-locked { overflow: hidden; }
 }
 
 .chip.is-active .muted, .chip[aria-current="page"] .muted, .chip[aria-pressed="true"] .muted { color: #CFC6BB; }
+/* Bigger nav (round 4): tighter link padding so the whole header stays on one line */
+@media (min-width: 1280px) {
+  .nav__link { padding: 0 .7rem; }
+  .nav__link::after { left: .7rem; right: .7rem; }
+  .header__inner { gap: 1.25rem; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) { .nav__link { font-size: 1.0625rem; padding: 0 .6rem; } .nav__link::after { left: .6rem; right: .6rem; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .header__text-link, .header__stores .nav__link { font-size: .9375rem; padding: 0 .4rem; } .nav__link { padding: 0 .42rem; } .header__inner { gap: .75rem; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .header__logo { width: 108px; } .nav__link, .header__text-link, .header__stores .nav__link { font-size: .875rem; padding: 0 .36rem; } .nav__link::after { left: .36rem; right: .36rem; } .header__utils .icon-btn { width: 34px; } }
