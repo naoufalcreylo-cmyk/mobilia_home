@@ -10,6 +10,7 @@ import { card, priceHtml } from './card.js';
 
 let DB;
 const LOGO = 'assets/logo-mobilia.png';
+const LOGO_LIGHT = 'assets/logo-mobilia-light.png'; /* footer: MOBILIA white, Home mustard */
 
 /* ---------------------------------------------------------------------- */
 /* Focus management for drawers & modals                                   */
@@ -116,6 +117,7 @@ function megaPanel(item) {
 const mapsUrl = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Mobilia ${s.address}, ${s.city}, Maroc`)}`;
 const tel = t => `tel:+212${t.replace(/\s/g, '').replace(/^0/, '')}`;
 const storeCities = () => [...new Set(SITE.stores.map(s => s.city))];
+const cityTitle = c => `${SITE.stores.filter(s => s.city === c).length > 1 ? 'Showrooms' : 'Showroom'} ${esc(c)}`;
 function storeItems(c) {
   return SITE.stores.filter(s => s.city === c).map(s => `<li>
         <p class="mega__store-name">${esc(s.name)}${s.tag === 'Outlet' ? '<span>Outlet</span>' : ''}</p>
@@ -124,8 +126,8 @@ function storeItems(c) {
       </li>`).join('');
 }
 function storesPanel() {
-  const groups = storeCities().map((c, i) => `<div class="mega__group mega__city mega__city--${i % 2 ? 'mustard' : 'cocoa'}">
-      <h3 class="label">Showroom ${esc(c)}</h3>
+  const groups = storeCities().map((c, i) => `<div class="mega__group mega__city mega__city--${i % 2 ? 'grey' : 'beige'}">
+      <h3 class="label">${cityTitle(c)}</h3>
       <ul class="mega__list mega__list--stores" role="list">${storeItems(c)}</ul>
     </div>`).join('');
   return `<div class="mega mega--stores" id="mega-stores" role="region" aria-label="Nos magasins">
@@ -225,7 +227,7 @@ function mobileNav() {
     <div class="drawer__body mnav__body">
       <ul class="mnav__rooms" role="list">${rooms}
         <li><button class="mnav__toggle" type="button" id="mnav-stores-btn" aria-expanded="false" aria-controls="mnav-stores">Nos magasins${icon('plus')}</button>
-          <div class="mnav__panel mnav__stores" id="mnav-stores" hidden>${storeCities().map((c, i) => `<div class="mega__city mega__city--${i % 2 ? 'mustard' : 'cocoa'}"><h3 class="label">Showroom ${esc(c)}</h3><ul class="mega__list--stores" role="list">${storeItems(c)}</ul></div>`).join('')}</div></li>
+          <div class="mnav__panel mnav__stores" id="mnav-stores" hidden>${storeCities().map((c, i) => `<div class="mega__city mega__city--${i % 2 ? 'grey' : 'beige'}"><h3 class="label">${cityTitle(c)}</h3><ul class="mega__list--stores" role="list">${storeItems(c)}</ul></div>`).join('')}</div></li>
       </ul>
       <div class="mnav__util">
         <a href="${wa('Bonjour Mobilia, j’aimerais être conseillé(e) pour mon intérieur.')}" target="_blank" rel="noopener">${icon('whatsapp')}Conseil déco sur WhatsApp</a>
@@ -449,10 +451,10 @@ function footer() {
   return `<footer class="footer on-dark" id="contact">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__brand"><img src="${LOGO}" alt="Mobilia Home" width="900" height="355" loading="lazy">
+      <div class="footer__brand"><img src="${LOGO_LIGHT}" alt="Mobilia Home" width="900" height="355" loading="lazy">
         <p>Depuis 30 ans, Mobilia Home meuble les intérieurs marocains : salons, salles à manger, chambres et rangements, au prix d’usine, livrés et montés chez vous.</p></div>
       <div class="footer__news">
-        <h2 class="h3">Rejoignez la famille Mobilia</h2>
+        <h2 class="h3">Rejoignez la famille Mobilia Home</h2>
         <p>Promotions, nouveaux produits et soldes, directement dans votre boîte de réception.</p>
         <form class="footer__form" data-newsletter novalidate>
           <label class="visually-hidden" for="nl-email">Adresse e-mail</label>
@@ -470,11 +472,11 @@ function footer() {
         <li><a class="link-u" href="${SITE.shopUrl}/pages/mobilia-pro-votre-partenaire-pour-l-amenagement-de-bureaux-et-de-maisons">Mobilia Pro</a></li>
         <li><a class="link-u" href="https://www.mobiliaoffice.ma" target="_blank" rel="noopener">Mobilia Office</a></li></ul></div>
       <div><h3 class="label">Services</h3><ul role="list">
-        <li><a class="link-u" href="index.html#services">Livraison express</a></li>
-        <li><a class="link-u" href="index.html#services">Montage gratuit</a></li>
-        <li><a class="link-u" href="index.html#services">Home Décor</a></li>
-        <li><a class="link-u" href="index.html#services">Crédit gratuit</a></li>
-        <li><a class="link-u" href="index.html#services">My Wishlist</a></li></ul></div>
+        <li><a class="link-u" href="service.html?s=livraison-express">Livraison express</a></li>
+        <li><a class="link-u" href="service.html?s=montage-gratuit">Montage gratuit</a></li>
+        <li><a class="link-u" href="service.html?s=home-decor">Home Décor</a></li>
+        <li><a class="link-u" href="service.html?s=credit-gratuit">Crédit gratuit</a></li>
+        <li><a class="link-u" href="service.html?s=my-wishlist">My Wishlist</a></li></ul></div>
       <div><h3 class="label">Aide</h3><ul role="list">
         <li><a class="link-u" href="${SITE.shopUrl}/pages/contact">Contact</a></li>
         <li><a class="link-u" href="index.html#faq">Questions fréquentes</a></li>

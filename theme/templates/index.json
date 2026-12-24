@@ -249,8 +249,8 @@
         "eyebrow": "Offres du moment",
         "title": "Les soldes",
         "show_upto": true,
-        "panel_color": "#F0BA16",
-        "text_color": "#24201D",
+        "panel_color": "#4E2A1E",
+        "text_color": "#FAF8F4",
         "products": [
           "meridienne-bobo-bouclette-gris-perle-sur-mesure",
           "lit-tapisse-tio-creme-boucle-design-galbe-sommier",
@@ -490,9 +490,8 @@
             "icon": "truck",
             "title": "Livraison express",
             "text": "Recevez vos achats sous 48h, qu’ils soient effectués en magasin ou en ligne. Livraison partout au Maroc.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "chocolate",
+            "link": "/pages/livraison-express"
           }
         },
         "service_2": {
@@ -501,9 +500,8 @@
             "icon": "pin",
             "title": "Livraison offerte",
             "text": "Gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "latte",
+            "link": "/pages/livraison-offerte"
           }
         },
         "service_3": {
@@ -512,9 +510,8 @@
             "icon": "tool",
             "title": "Montage gratuit",
             "text": "Une équipe de techniciens menuisiers formés et expérimentés installe votre mobilier.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "mustard",
+            "link": "/pages/montage-gratuit"
           }
         },
         "service_4": {
@@ -523,9 +520,8 @@
             "icon": "spark",
             "title": "Home Décor",
             "text": "Un service conseil en décoration adapté à tous les budgets.",
-            "feature": true,
-            "link_label": "Prendre conseil",
-            "whatsapp_message": "Bonjour Mobilia, je souhaite bénéficier du service Home Décor."
+            "tone": "night",
+            "link": "/pages/home-decor"
           }
         },
         "service_5": {
@@ -534,9 +530,8 @@
             "icon": "card",
             "title": "Crédit gratuit",
             "text": "Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "sand",
+            "link": "/pages/credit-gratuit"
           }
         },
         "service_6": {
@@ -545,9 +540,8 @@
             "icon": "ruler",
             "title": "Sur mesure",
             "text": "Salons d’angle et packs chambre personnalisables : dimensions, coloris, tissus anti-taches.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "cocoa",
+            "link": "/pages/sur-mesure"
           }
         },
         "service_7": {
@@ -556,9 +550,8 @@
             "icon": "gift",
             "title": "My Wishlist",
             "text": "Mariage, naissance, anniversaire : ouvrez votre liste et profitez de −5 % sur les achats de vos proches, et d’un bon cadeau surprise.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "linen",
+            "link": "/pages/my-wishlist"
           }
         },
         "service_8": {
@@ -567,9 +560,8 @@
             "icon": "chat",
             "title": "À votre écoute",
             "text": "Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.",
-            "feature": false,
-            "link_label": "",
-            "whatsapp_message": ""
+            "tone": "stone",
+            "link": "/pages/service-client"
           }
         }
       },

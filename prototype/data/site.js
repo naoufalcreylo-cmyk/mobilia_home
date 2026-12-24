@@ -162,14 +162,14 @@ window.MOBILIA_SITE = {
   },
 
   services: [
-    { icon: 'truck', t: 'Livraison express', d: 'Recevez vos achats sous 48h, qu’ils soient effectués en magasin ou en ligne. Livraison partout au Maroc.' },
-    { icon: 'pin', t: 'Livraison offerte', d: 'Gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.' },
-    { icon: 'tool', t: 'Montage gratuit', d: 'Une équipe de techniciens menuisiers formés et expérimentés installe votre mobilier.' },
-    { icon: 'spark', t: 'Home Décor', d: 'Un service conseil en décoration adapté à tous les budgets.', feature: true },
-    { icon: 'card', t: 'Crédit gratuit', d: 'Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.' },
-    { icon: 'ruler', t: 'Sur mesure', d: 'Salons d’angle et packs chambre personnalisables : dimensions, coloris, tissus anti-taches.' },
-    { icon: 'gift', t: 'My Wishlist', d: 'Mariage, naissance, anniversaire : ouvrez votre liste et profitez de −5 % sur les achats de vos proches, et d’un bon cadeau surprise.' },
-    { icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.' },
+    { id: 'livraison-express', tone: 'chocolate', faq: [0, 1], icon: 'truck', t: 'Livraison express', d: 'Recevez vos achats sous 48h, qu’ils soient effectués en magasin ou en ligne. Livraison partout au Maroc.' },
+    { id: 'livraison-offerte', tone: 'latte', faq: [1, 0], icon: 'pin', t: 'Livraison offerte', d: 'Gratuite dans un rayon de 25 km dès 2 500 Dh d’achat.' },
+    { id: 'montage-gratuit', tone: 'mustard', faq: [2], icon: 'tool', t: 'Montage gratuit', d: 'Une équipe de techniciens menuisiers formés et expérimentés installe votre mobilier.' },
+    { id: 'home-decor', tone: 'night', faq: [7, 6], icon: 'spark', t: 'Home Décor', d: 'Un service conseil en décoration adapté à tous les budgets.', feature: true },
+    { id: 'credit-gratuit', tone: 'sand', faq: [4, 3], icon: 'card', t: 'Crédit gratuit', d: 'Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.' },
+    { id: 'sur-mesure', tone: 'cocoa', faq: [5, 3], icon: 'ruler', t: 'Sur mesure', d: 'Salons d’angle et packs chambre personnalisables : dimensions, coloris, tissus anti-taches.' },
+    { id: 'my-wishlist', tone: 'linen', faq: [], icon: 'gift', t: 'My Wishlist', d: 'Mariage, naissance, anniversaire : ouvrez votre liste et profitez de −5 % sur les achats de vos proches, et d’un bon cadeau surprise.' },
+    { id: 'service-client', tone: 'stone', faq: [9, 8], icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.' },
   ],
 
   journal: [

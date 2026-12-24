@@ -131,3 +131,13 @@ Recommandé : créer des **collections automatiques par pièce** (`salon`, `sall
 - Le thème a passé Theme Check mais **n’a pas pu être exécuté sur la boutique** (pas d’accès Admin) : une recette sur un thème non publié est indispensable.
 - Le méga-menu suppose la structure de menu décrite §5.
 - Les visuels « flyers » (prix incrustés) restent visibles tant que les médias ne sont pas réordonnés — voir `migration/data-quality-report.md`.
+
+## Pages service (décembre 2026)
+
+Chaque carte de la section « Services » mène à une page Shopify qui utilise le modèle `page.service`
+(section `main-service` : bandeau coloré, titre, texte de la page, bouton WhatsApp). À créer dans
+Boutique en ligne › Pages, avec le modèle **page.service** et ces identifiants (handle) :
+`livraison-express`, `livraison-offerte`, `montage-gratuit`, `home-decor`, `credit-gratuit`,
+`sur-mesure`, `my-wishlist`, `service-client`. Le texte de chaque page reprend la phrase du service
+(voir `prototype/data/site.js` › `services`). Couleur et icône sont réglées par page dans les blocs
+« Service » de la section (handle → couleur, icône).

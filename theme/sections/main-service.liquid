@@ -1,0 +1,72 @@
+{%- comment -%}
+  Service page (template page.service). Coloured hero with the page title and its text.
+  Each "service" block maps a page handle to a colour and an icon, so one template serves every
+  service page: create /pages/livraison-express, /pages/montage-gratuit… with this template.
+{%- endcomment -%}
+{%- liquid
+  assign tone = section.settings.tone
+  assign icon_name = section.settings.icon
+  for block in section.blocks
+    if block.settings.page_handle == page.handle
+      assign tone = block.settings.tone
+      assign icon_name = block.settings.icon
+    endif
+  endfor
+  capture wa_msg
+    echo section.settings.whatsapp_message | replace: '[service]', page.title
+  endcapture
+-%}
+<section class="svc-hero service--{{ tone }}" aria-labelledby="svc-{{ section.id }}">
+  <div class="container svc-hero__inner">
+    <nav aria-label="{{ 'accessibility.breadcrumb' | t }}"><ol class="crumbs" role="list">
+      <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+      <li><a href="{{ routes.root_url }}#services">{{ 'general.our_services' | t }}</a></li>
+      <li aria-current="page">{{ page.title }}</li>
+    </ol></nav>
+    <div class="svc-hero__body">
+      <span class="svc-hero__icon">{% render 'icon', name: icon_name %}</span>
+      <div>
+        <h1 class="svc-hero__title" id="svc-{{ section.id }}">{{ page.title }}</h1>
+        {%- if page.content != blank -%}<div class="svc-hero__lead prose">{{ page.content }}</div>{%- endif -%}
+        <div class="svc-hero__ctas">
+          <a class="btn btn--wa" href="{% render 'whatsapp-url', message: wa_msg %}" target="_blank" rel="noopener" data-wa-context="service_{{ page.handle }}">{% render 'icon', name: 'whatsapp', class: 'wa-icon' %}{{ section.settings.cta_label }}</a>
+          {%- if section.settings.link_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.link | default: '/#magasins' }}">{{ section.settings.link_label }} {% render 'icon', name: 'arrow', class: 'i-arrow' %}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Page service",
+  "settings": [
+    { "type": "select", "id": "tone", "label": "Couleur par défaut", "default": "chocolate", "options": [
+      { "value": "chocolate", "label": "Chocolat" }, { "value": "cocoa", "label": "Cacao" }, { "value": "night", "label": "Nuit" }, { "value": "mustard", "label": "Moutarde" },
+      { "value": "latte", "label": "Latte" }, { "value": "sand", "label": "Sable" }, { "value": "linen", "label": "Lin" }, { "value": "stone", "label": "Pierre" }
+    ] },
+    { "type": "select", "id": "icon", "label": "Icône par défaut", "default": "spark", "options": [
+      { "value": "truck", "label": "Livraison" }, { "value": "pin", "label": "Lieu" }, { "value": "tool", "label": "Montage" },
+      { "value": "spark", "label": "Décoration" }, { "value": "card", "label": "Paiement / crédit" }, { "value": "ruler", "label": "Sur mesure" },
+      { "value": "gift", "label": "Cadeau / liste" }, { "value": "chat", "label": "Service client" }
+    ] },
+    { "type": "text", "id": "cta_label", "label": "Bouton WhatsApp", "default": "En parler sur WhatsApp" },
+    { "type": "textarea", "id": "whatsapp_message", "label": "Message WhatsApp", "info": "[service] est remplacé par le titre de la page", "default": "Bonjour Mobilia, je souhaite en savoir plus sur le service [service]." },
+    { "type": "text", "id": "link_label", "label": "Second bouton — texte", "default": "Nos showrooms" },
+    { "type": "url", "id": "link", "label": "Second bouton — lien", "info": "Vide : ouvre la liste des showrooms" }
+  ],
+  "blocks": [
+    { "type": "service", "name": "Service", "settings": [
+      { "type": "text", "id": "page_handle", "label": "Identifiant de la page (handle)", "info": "ex. livraison-express" },
+      { "type": "select", "id": "tone", "label": "Couleur", "default": "chocolate", "options": [
+        { "value": "chocolate", "label": "Chocolat" }, { "value": "cocoa", "label": "Cacao" }, { "value": "night", "label": "Nuit" }, { "value": "mustard", "label": "Moutarde" },
+        { "value": "latte", "label": "Latte" }, { "value": "sand", "label": "Sable" }, { "value": "linen", "label": "Lin" }, { "value": "stone", "label": "Pierre" }
+      ] },
+      { "type": "select", "id": "icon", "label": "Icône", "default": "truck", "options": [
+        { "value": "truck", "label": "Livraison" }, { "value": "pin", "label": "Lieu" }, { "value": "tool", "label": "Montage" },
+        { "value": "spark", "label": "Décoration" }, { "value": "card", "label": "Paiement / crédit" }, { "value": "ruler", "label": "Sur mesure" },
+        { "value": "gift", "label": "Cadeau / liste" }, { "value": "chat", "label": "Service client" }
+      ] }
+    ] }
+  ]
+}
+{% endschema %}

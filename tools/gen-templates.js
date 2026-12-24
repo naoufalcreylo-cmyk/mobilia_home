@@ -53,7 +53,7 @@ const index = {
     },
     campaign: {
       type: 'campaign',
-      settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#F0BA16', text_color: '#24201D', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
+      settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#4E2A1E', text_color: '#FAF8F4', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
     },
     story: {
       type: 'brand-story',
@@ -75,7 +75,7 @@ const index = {
     },
     services: {
       type: 'services', settings: { background: 'ivory', eyebrow: 'Nos services', title: 'Bien plus qu’un <em>meuble</em>', text: '' },
-      ...blocks('service', S.services, s => ({ icon: s.icon, title: s.t, text: s.d, feature: !!s.feature, link_label: s.feature ? 'Prendre conseil' : '', whatsapp_message: s.feature ? 'Bonjour Mobilia, je souhaite bénéficier du service Home Décor.' : '' })),
+      ...blocks('service', S.services, s => ({ icon: s.icon, title: s.t, text: s.d, tone: s.tone, link: `/pages/${s.id}` })),
     },
     faq: {
       type: 'faq', settings: { background: 'sand', eyebrow: 'Questions fréquentes', title: 'Tout savoir avant de <em>commander</em>', text: 'Livraison, montage, paiement, sur-mesure : les réponses de notre service client', cta_label: 'Poser une autre question', whatsapp_message: 'Bonjour Mobilia, j’ai une question.', open_first: true, flush_top: false },
@@ -113,6 +113,15 @@ const files = {
   '404.json': simple('main-404'),
   'page.json': simple('main-page'),
   'page.wishlist.json': simple('main-wishlist'),
+  // One template for every service page (/pages/<service id>): coloured hero, FAQ tiles, the service tiles
+  'page.service.json': {
+    sections: {
+      main: { type: 'main-service', settings: {}, ...blocks('service', S.services, s => ({ page_handle: s.id, tone: s.tone, icon: s.icon })) },
+      faq: { ...index.sections.faq, settings: { ...index.sections.faq.settings, title: 'Ce qu’il faut <em>savoir</em>', text: '' } },
+      services: { ...index.sections.services, settings: { ...index.sections.services.settings, title: 'Nos autres <em>services</em>' } },
+    },
+    order: ['main', 'faq', 'services'],
+  },
   'blog.json': simple('main-blog'),
   'article.json': simple('main-article'),
   'list-collections.json': { sections: { main: { type: 'rooms-grid', settings: { eyebrow: 'Catalogue', title: 'Toutes nos <em>collections</em>' }, ...blocks('room', S.rooms, r => ({ title: r.title, collection: r.collections[0], image_product: r.image })) } }, order: ['main'] },

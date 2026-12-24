@@ -254,3 +254,26 @@
 /* Round 5: tighter gutter between the sticky gallery and the info column */
 @media (min-width: 1024px) { .pdp__gallery { grid-column: 1 / span 6; } .pdp__info { grid-column: 7 / -1; padding-left: clamp(.5rem, 2vw, 2.5rem); } .pdp__gallery .gallery__item { max-height: calc(100vh - var(--header-h) - 5rem); } }
 .pdp__credit a { white-space: nowrap; }
+
+/* ==== Round 6: service page (service.html / page.service) ============== */
+.svc-hero { background: var(--tone-bg); color: var(--tone-fg); padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.svc-hero .crumbs, .svc-hero .crumbs a { color: var(--tone-muted); }
+.svc-hero .crumbs li + li::before { color: var(--tone-muted); }
+.svc-hero__body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 2rem; align-items: start; margin-top: clamp(1.5rem, 1rem + 2vw, 3rem); max-width: 980px; }
+.svc-hero__icon { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--tone-glow); border: 1px solid currentColor; }
+.svc-hero__icon svg { width: 40px; height: 40px; color: var(--tone-accent); stroke-width: 1.3; }
+.svc-hero__title { font: 400 clamp(2.75rem, 2rem + 3vw, 4.5rem)/1 var(--font-display); letter-spacing: -.03em; }
+.svc-hero__lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.55; color: var(--tone-muted); max-width: 52ch; margin-top: 1rem; }
+.svc-hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.svc-hero:is(.service--chocolate, .service--night, .service--cocoa) .btn--wa { --btn-bg: var(--ivory); --btn-fg: var(--ink); --btn-bd: var(--ivory); }
+.svc-hero:is(.service--chocolate, .service--night, .service--cocoa) .btn--ghost { --btn-fg: var(--ivory); --btn-bd: rgba(250,248,244,.5); }
+.svc-hero:is(.service--chocolate, .service--night, .service--cocoa) .btn--ghost:hover { --btn-bg: var(--ivory); --btn-fg: var(--ink); --btn-bd: var(--ivory); }
+.svc-hero:is(.service--latte, .service--mustard, .service--sand, .service--linen, .service--stone) .btn--wa { --btn-bg: var(--ink); --btn-fg: var(--ivory); --btn-bd: var(--ink); }
+.svc-hero:is(.service--latte, .service--mustard, .service--sand, .service--linen, .service--stone) .btn--ghost { --btn-bd: rgba(36,32,29,.45); }
+.svc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.svc-steps li { background: var(--ivory); padding: 1.5rem 1.4rem; display: grid; gap: .5rem; align-content: start; }
+.svc-steps b { font-size: 1.75rem; line-height: 1; }
+.svc-steps h3 { font: 800 1.125rem/1.25 var(--font-ui); }
+.svc-steps p { color: var(--muted); font-size: .9375rem; }
+@media (max-width: 599px) { .svc-hero__body { grid-template-columns: 1fr; } .svc-hero__icon { width: 64px; height: 64px; } .svc-hero__icon svg { width: 30px; height: 30px; } }
+.svc-hero .crumbs [aria-current] { color: var(--tone-fg); font-weight: 600; }

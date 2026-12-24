@@ -411,3 +411,31 @@ html.is-locked { overflow: hidden; }
 @media (min-width: 1280px) and (max-width: 1439px) { .nav__link { padding: 0 .36rem; font-size: .96875rem; } .nav__link::after { left: .36rem; right: .36rem; } }
 /* Round 5: announcement stays on one line on phones */
 @media (max-width: 479px) { .announce__msg { font-size: clamp(.8125rem, 3.9vw, 1rem); white-space: nowrap; } }
+
+/* ==== Round 6 (owner, Dec 2026) ======================================== */
+/* Announcement: "Soldes" in white */
+.announce__msg a { color: var(--ivory); }
+/* Logo about 1 cm smaller */
+.header__logo { width: 128px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .header__logo { width: 112px; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .header__logo { width: 100px; } }
+@media (max-width: 1023px) { .header__logo { width: 108px; } }
+/* "Magasins": Casablanca beige and wider, Rabat grey, bigger city titles */
+.mega__groups--stores { grid-template-columns: 1.55fr 1fr; }
+.mega__city h3 { font-size: 1.0625rem; letter-spacing: .08em; }
+.mega__city--beige { background: linear-gradient(135deg, #F1E7D6 0%, #EADCC6 55%, #E0CEB1 100%); color: var(--ink); }
+.mega__city--beige h3 { color: var(--chocolate); }
+.mega__city--grey { background: linear-gradient(135deg, #EEE9E2 0%, #E7DED1 55%, #DAD0C3 100%); color: var(--ink); }
+.mega__city--grey h3 { color: var(--ink-2); }
+.mega__city--beige .mega__store-meta, .mega__city--grey .mega__store-meta { opacity: 1; color: var(--ink-2); }
+.mega__city--beige .mega__store-name span, .mega__city--grey .mega__store-name span { border-color: rgba(36,32,29,.4); }
+.mnav__stores .mega__city--beige h3 { color: var(--chocolate); }
+.mnav__stores .mega__city--grey h3 { color: var(--ink-2); }
+/* Footer: chocolate, logo with white MOBILIA and mustard Home */
+.footer { background: linear-gradient(165deg, #5A3122 0%, #4E2A1E 45%, #3B1E14 100%); color: #EFE5DA; }
+.footer__brand img { filter: none; width: 150px; }
+.footer__brand p, .footer__news p, .footer__contact span { color: #D3C4B5; }
+.footer__form .input::placeholder { color: #BFAE9D; }
+.footer__top, .footer__bottom { border-color: rgba(255,255,255,.14); }
+.mega__groups--stores { align-items: start; }
+@media (max-width: 1023px) { .footer__top { padding-bottom: 2.5rem; } .footer__cols { padding-block: 2.5rem; } }

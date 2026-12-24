@@ -12,6 +12,7 @@ loadData().then(async db => {
   if (page === 'home') (await import('./home.js')).mountHome(db);
   if (page === 'collection') (await import('./collection.js')).mountCollection(db);
   if (page === 'product') (await import('./product.js')).mountProduct(db);
+  if (page === 'service') (await import('./service.js')).mountService(db);
   markLoaded();
 }).catch(err => {
   console.error(err);

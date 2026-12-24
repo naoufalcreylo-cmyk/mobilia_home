@@ -103,9 +103,16 @@
             <div class="container mega__inner">
               <div class="mega__groups mega__groups--stores">
                 {%- for city in cities -%}
-                  {%- capture city_cls -%}{% cycle 'cocoa', 'mustard' %}{%- endcapture -%}
+                  {%- capture city_cls -%}{% cycle 'beige', 'grey' %}{%- endcapture -%}
                   <div class="mega__group mega__city mega__city--{{ city_cls }}">
-                    <h3 class="label">{{ 'header.stores_city' | t: city: city }}</h3>
+                    <h3 class="label">{%- liquid
+                      assign n_city = 0
+                      for s in stores
+                        if s.city.value == city
+                          assign n_city = n_city | plus: 1
+                        endif
+                      endfor
+                    -%}{% if n_city > 1 %}{{ 'header.stores_city_plural' | t: city: city }}{% else %}{{ 'header.stores_city' | t: city: city }}{% endif %}</h3>
                     <ul class="mega__list mega__list--stores" role="list">
                       {%- for s in stores -%}
                         {%- if s.city.value == city -%}
@@ -181,8 +188,15 @@
           <li><button class="mnav__toggle" type="button" id="mnav-stores-btn" aria-expanded="false" aria-controls="mnav-stores">{{ 'header.stores_all' | t }}{% render 'icon', name: 'plus' %}</button>
             <div class="mnav__panel mnav__stores" id="mnav-stores" hidden>
               {%- for city in cities -%}
-                {%- capture city_cls -%}{% cycle 'mcity': 'cocoa', 'mustard' %}{%- endcapture -%}
-                <div class="mega__city mega__city--{{ city_cls }}"><h3 class="label">{{ 'header.stores_city' | t: city: city }}</h3>
+                {%- capture city_cls -%}{% cycle 'mcity': 'beige', 'grey' %}{%- endcapture -%}
+                <div class="mega__city mega__city--{{ city_cls }}"><h3 class="label">{%- liquid
+                      assign n_city = 0
+                      for s in stores
+                        if s.city.value == city
+                          assign n_city = n_city | plus: 1
+                        endif
+                      endfor
+                    -%}{% if n_city > 1 %}{{ 'header.stores_city_plural' | t: city: city }}{% else %}{{ 'header.stores_city' | t: city: city }}{% endif %}</h3>
                   <ul class="mega__list--stores" role="list">
                     {%- for s in stores -%}{%- if s.city.value == city -%}
                       {%- assign map = s.map_url.value -%}
@@ -214,7 +228,7 @@
   "class": "section-header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu principal", "default": "main-menu" },
-    { "type": "range", "id": "logo_width", "label": "Largeur du logo", "min": 90, "max": 240, "step": 2, "unit": "px", "default": 168 },
+    { "type": "range", "id": "logo_width", "label": "Largeur du logo", "min": 90, "max": 240, "step": 2, "unit": "px", "default": 128 },
     { "type": "text", "id": "accent_item", "label": "Élément de menu mis en avant (ex. Outlet)", "default": "Outlet" },
     { "type": "url", "id": "stores_link", "label": "Lien « Magasins »" },
     { "type": "textarea", "id": "advice_message", "label": "Message WhatsApp « Conseil déco »", "default": "Bonjour Mobilia, j’aimerais être conseillé(e) pour mon intérieur." }

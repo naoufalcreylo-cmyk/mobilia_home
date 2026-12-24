@@ -1,6 +1,8 @@
 {
   "general": {
     "home": "Accueil",
+    "discover": "Découvrir",
+    "our_services": "Nos services",
     "close": "Fermer",
     "page": "Page {{ page }}",
     "pagination": "Pagination",
@@ -23,6 +25,7 @@
     "stores": "Magasins",
     "stores_all": "Nos magasins",
     "stores_city": "Showroom {{ city }}",
+    "stores_city_plural": "Showrooms {{ city }}",
     "stores_question": "Une question avant de venir ?",
     "stores_whatsapp": "Écrire sur WhatsApp",
     "stores_message": "Bonjour Mobilia, je souhaite passer dans un de vos magasins.",

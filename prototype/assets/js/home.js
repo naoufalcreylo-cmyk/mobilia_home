@@ -221,18 +221,20 @@ const project = () => {
 /* 13 Services */
 const services = () => `<section class="section" id="services" aria-labelledby="serv-title"><div class="container">
   ${head('Nos services', 'Bien plus qu’un <em>meuble</em>', '', 'serv-title')}
-  <div class="services__grid">${SITE.services.map(s => `<div class="service${s.feature ? ' service--feature' : ''}">
+  <ul class="services__grid" role="list">${SITE.services.map(s => `<li><a class="service service--${s.tone}" href="service.html?s=${s.id}">
     ${icon(s.icon)}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
-    ${s.feature ? `<a class="link-arrow" href="${wa('Bonjour Mobilia, je souhaite bénéficier du service Home Décor.')}" target="_blank" rel="noopener" data-wa-context="home_decor">Prendre conseil ${icon('arrow')}</a>` : ''}</div>`).join('')}</div>
+    <span class="service__more">Découvrir ${icon('arrow')}</span></a></li>`).join('')}</ul>
 </div></section>`;
 
 /* 16 FAQ */
-const faq = () => `<section class="section section--sand" id="faq" aria-labelledby="faq-title"><div class="container faq__grid">
-  <div class="faq__head"><span class="label">Questions fréquentes</span><h2 class="h2" id="faq-title">Tout savoir avant de <em>commander</em></h2>
-    <p>Livraison, montage, paiement, sur-mesure : les réponses de notre service client</p>
-    <a class="btn btn--wa" href="${wa('Bonjour Mobilia, j’ai une question.')}" target="_blank" rel="noopener" data-wa-context="faq">${icon('whatsapp', 'wa-icon')}Poser une autre question</a></div>
-  <div class="faq__list">${accordion(SITE.faq.map(f => ({ title: esc(f.q), html: `<p>${esc(f.a)}</p>` })), { lg: true, open: 0 })}</div>
+const faq = () => `<section class="section section--sand" id="faq" aria-labelledby="faq-title"><div class="container">
+  <div class="faq__head"><div><span class="label">Questions fréquentes</span><h2 class="h2" id="faq-title">Tout savoir avant de <em>commander</em></h2></div>
+    <div class="faq__aside"><p>Livraison, montage, paiement, sur-mesure : les réponses de notre service client</p>
+    <a class="btn btn--wa" href="${wa('Bonjour Mobilia, j’ai une question.')}" target="_blank" rel="noopener" data-wa-context="faq">${icon('whatsapp', 'wa-icon')}Poser une autre question</a></div></div>
+  ${faqTiles(SITE.faq)}
 </div></section>`;
+/* FAQ as tiles: two columns of question cards, each opens in place (native <details>, one open at a time per page) */
+export const faqTiles = (items, cls = '') => `<div class="faq__tiles${cls}">${items.map(f => `<details class="faq__tile" name="faq"><summary><span>${esc(f.q)}</span><span class="plus" aria-hidden="true"></span></summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
 
 function schema() {
   jsonld({

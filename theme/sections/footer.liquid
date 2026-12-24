@@ -2,7 +2,8 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        {%- if settings.logo != blank -%}{{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia.png' | asset_url }}" alt="{{ shop.name }}" width="150" height="59" style="width:150px;height:auto" loading="lazy">{%- endif -%}
+        {%- comment -%} Light logo on the chocolate footer: MOBILIA white, Home mustard {%- endcomment -%}
+        {%- if section.settings.logo_light != blank -%}{{ section.settings.logo_light | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia-light.png' | asset_url }}" alt="{{ shop.name }}" width="900" height="355" style="width:150px;height:auto" loading="lazy">{%- endif -%}
         {%- if section.settings.brand_text != blank -%}<p>{{ section.settings.brand_text }}</p>{%- endif -%}
       </div>
       {%- if section.settings.show_newsletter -%}
@@ -65,9 +66,10 @@
   "name": "Pied de page",
   "class": "section-footer",
   "settings": [
+    { "type": "image_picker", "id": "logo_light", "label": "Logo clair (pied de page)", "info": "Version claire du logo pour le fond chocolat" },
     { "type": "textarea", "id": "brand_text", "label": "Texte de marque", "default": "Depuis 30 ans, Mobilia Home meuble les intérieurs marocains : salons, salles à manger, chambres et rangements, au prix d’usine, livrés et montés chez vous." },
     { "type": "checkbox", "id": "show_newsletter", "label": "Afficher la newsletter", "default": true },
-    { "type": "text", "id": "newsletter_heading", "label": "Titre newsletter", "default": "Rejoignez la famille Mobilia" },
+    { "type": "text", "id": "newsletter_heading", "label": "Titre newsletter", "default": "Rejoignez la famille Mobilia Home" },
     { "type": "text", "id": "newsletter_text", "label": "Texte newsletter", "default": "Promotions, nouveaux produits et soldes, directement dans votre boîte de réception." },
     { "type": "link_list", "id": "legal_menu", "label": "Menu légal", "default": "footer" },
     { "type": "text", "id": "extra_payments", "label": "Autres moyens de paiement (séparés par des virgules)", "default": "Virement, En magasin" }
