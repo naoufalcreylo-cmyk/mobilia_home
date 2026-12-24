@@ -2,7 +2,7 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        {%- if settings.logo != blank -%}{{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia.png' | asset_url }}" alt="{{ shop.name }}" width="150" height="59" loading="lazy">{%- endif -%}
+        {%- if settings.logo != blank -%}{{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia.png' | asset_url }}" alt="{{ shop.name }}" width="150" height="59" style="width:150px;height:auto" loading="lazy">{%- endif -%}
         {%- if section.settings.brand_text != blank -%}<p>{{ section.settings.brand_text }}</p>{%- endif -%}
       </div>
       {%- if section.settings.show_newsletter -%}
@@ -58,7 +58,6 @@
       </div>
     </div>
   </div>
-  {%- if section.settings.show_wordmark -%}<div class="footer__wordmark" aria-hidden="true" data-text="{{ shop.name }}"></div>{%- endif -%}
 </footer>
 <style>.footer__pay-icon { height: 28px; width: auto; border-radius: 2px; }</style>
 {% schema %}
@@ -68,11 +67,10 @@
   "settings": [
     { "type": "textarea", "id": "brand_text", "label": "Texte de marque", "default": "Depuis 30 ans, Mobilia Home meuble les intérieurs marocains : salons, salles à manger, chambres et rangements, au prix d’usine, livrés et montés chez vous." },
     { "type": "checkbox", "id": "show_newsletter", "label": "Afficher la newsletter", "default": true },
-    { "type": "text", "id": "newsletter_heading", "label": "Titre newsletter", "default": "Rejoignez la famille Mobilia." },
+    { "type": "text", "id": "newsletter_heading", "label": "Titre newsletter", "default": "Rejoignez la famille Mobilia" },
     { "type": "text", "id": "newsletter_text", "label": "Texte newsletter", "default": "Promotions, nouveaux produits et soldes, directement dans votre boîte de réception." },
     { "type": "link_list", "id": "legal_menu", "label": "Menu légal", "default": "footer" },
-    { "type": "text", "id": "extra_payments", "label": "Autres moyens de paiement (séparés par des virgules)", "default": "Virement, En magasin" },
-    { "type": "checkbox", "id": "show_wordmark", "label": "Afficher le grand logotype typographique", "default": true }
+    { "type": "text", "id": "extra_payments", "label": "Autres moyens de paiement (séparés par des virgules)", "default": "Virement, En magasin" }
   ],
   "blocks": [
     { "type": "menu", "name": "Colonne de liens", "limit": 5, "settings": [

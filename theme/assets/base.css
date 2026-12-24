@@ -35,7 +35,7 @@
 
   --fs-display: clamp(3rem, 1.6rem + 5.6vw, 7.25rem);
   --fs-h1: clamp(2.5rem, 1.7rem + 3.4vw, 4.75rem);
-  --fs-h2: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
   --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
   --fs-h4: clamp(1.125rem, 1.05rem + .3vw, 1.3125rem);
   --fs-body-l: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
@@ -48,7 +48,7 @@
   /* Spacing scale (4px base) */
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
   --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
-  --section: clamp(4rem, 2.5rem + 6vw, 9rem);
+  --section: clamp(2.25rem, 1.6rem + 2vw, 3.75rem);   /* tight: no empty bands between sections */
   --gutter: clamp(1rem, .6rem + 1.4vw, 1.5rem);
   --margin: clamp(1rem, 4vw, 4rem);
   --maxw: 1600px;
@@ -115,8 +115,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 }
 .display em, .h1 em, .h2 em, .h3 em { font-style: italic; }
 .price { font: 600 var(--fs-price)/1.2 var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: -.005em; }
-.price--compare { font-weight: 400; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
-.price--sale { color: var(--sale); }
+.price--compare { font-weight: 400; font-size: .875rem; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+/* Rule: reduced price = red, bold, larger than the struck-through price (everywhere) */
+.price--sale { color: var(--sale); font-weight: 800; font-size: 1.1875rem; }
 .prose p + p { margin-top: 1em; }
 .prose ul { padding-left: 1.1em; margin: .75em 0; }
 .prose li { margin: .35em 0; }
@@ -138,9 +139,11 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 .section-head {
   display: flex; align-items: end; justify-content: space-between; gap: var(--s-5) var(--s-7);
-  margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.5rem); flex-wrap: wrap;
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); flex-wrap: wrap;
 }
-.section-head__title { max-width: 18ch; }
+/* Rule: section titles on one line */
+.section-head__title { max-width: none; }
+@media (min-width: 768px) { .section-head__title, .story__copy .h2, .project__copy .h2, .faq__head .h2 { white-space: nowrap; } }
 .section-head .label { display: block; margin-bottom: var(--s-4); color: var(--taupe); }
 .section--night .section-head .label { color: var(--saffron); }
 .section-head__aside { max-width: 42ch; color: var(--muted); }
@@ -266,5 +269,6 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 }
 
 /* Reserve chrome space before JS mounts (prevents layout shift) */
-#site-header { min-height: calc(var(--announce-h) + var(--header-h)); }
+/* The announcement bar scrolls away; the header itself stays pinned at the top while browsing */
+#site-header { min-height: calc(var(--announce-h) + var(--header-h)); position: sticky; top: calc(var(--announce-h) * -1); z-index: 50; }
 #main:empty { min-height: 100vh; }

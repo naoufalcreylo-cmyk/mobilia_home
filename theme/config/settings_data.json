@@ -1,12 +1,12 @@
 {
   "current": {
     "main_menu": "main-menu",
-    "whatsapp_number": "212661054742",
-    "whatsapp_display": "+212 661 05 47 42",
+    "whatsapp_number": "212661430645",
+    "whatsapp_display": "06 61 43 06 45",
     "help_message": "Bonjour Mobilia, j’ai besoin d’aide.",
     "show_help_button": true,
-    "phone_display": "06 61 05 47 64",
-    "phone_e164": "+212661054764",
+    "phone_display": "06 61 43 06 45",
+    "phone_e164": "+212661430645",
     "contact_email": "triangledormobilia@gmail.com",
     "free_shipping_threshold": 2500,
     "free_shipping_note": "Livraison gratuite dans un rayon de 25 km dès 2 500 DH d’achat.",

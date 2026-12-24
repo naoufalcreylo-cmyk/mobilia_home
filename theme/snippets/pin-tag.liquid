@@ -1,0 +1,7 @@
+{%- comment -%}
+  Product pin on a photo: dot + small tag naming the product. Params: product, x, y (percent).
+{%- endcomment -%}
+<a class="pin-tag" href="{{ product.url }}" style="left:{{ x }}%;top:{{ y }}%" data-handle="{{ product.handle }}">
+  <span class="pin-tag__dot" aria-hidden="true"></span>
+  <span class="pin-tag__card"><span class="label muted">{{ product.metafields.mobilia.category.value | default: product.type }}</span><strong>{{ product.metafields.mobilia.display_name.value | default: product.title | split: ' – ' | first }}</strong>{% render 'price', product: product, show_off: false %}</span>
+</a>

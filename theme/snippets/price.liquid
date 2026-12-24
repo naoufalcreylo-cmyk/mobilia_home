@@ -1,5 +1,6 @@
 {%- comment -%}
-  Elegant price hierarchy: price · compare-at · discount. Params: product (or variant), show_off (bool, default true), size ('lg')
+  Price hierarchy: price · compare-at · discount. Params: product (or variant), show_off (bool, default true), size ('lg').
+  Rule: a reduced price is red, bold and larger than the struck-through price (.price--sale).
 {%- endcomment -%}
 {%- liquid
   assign target = variant | default: product.selected_or_first_available_variant
@@ -7,7 +8,7 @@
   assign compare = target.compare_at_price
   assign show_off = show_off | default: true
 -%}
-<span class="price">{{ price | money }}</span>
+<span class="price{% if compare > price %} price--sale{% endif %}">{{ price | money }}</span>
 {%- if compare > price -%}
   <s class="price price--compare"><span class="visually-hidden">{{ 'products.regular_price' | t }} </span>{{ compare | money }}</s>
   {%- if show_off -%}

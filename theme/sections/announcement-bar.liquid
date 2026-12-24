@@ -32,10 +32,6 @@
       {%- endfor -%}
     </div>
     {%- if section.blocks.size > 1 -%}<button class="announce__nav" type="button" data-ann="1" aria-label="{{ 'announcement.next' | t }}">{% render 'icon', name: 'chev-r' %}</button>{%- endif -%}
-    <div class="announce__side">
-      {%- if section.settings.side_link != blank -%}<a href="{{ section.settings.side_link }}">{{ section.settings.side_label }}</a>{%- endif -%}
-      {%- if settings.phone_display != blank -%}<a href="tel:{{ settings.phone_e164 }}">{{ settings.phone_display }}</a>{%- endif -%}
-    </div>
   </div>
 </div>
 {%- endif -%}
@@ -44,9 +40,7 @@
   "name": "Barre d’annonce",
   "class": "section-announcement",
   "settings": [
-    { "type": "collection", "id": "discount_collection", "label": "Collection pour le jeton {max_discount}", "info": "La remise maximale réelle de cette collection remplace {max_discount}. Le message est masqué si elle est inférieure à 10 %." },
-    { "type": "text", "id": "side_label", "label": "Lien latéral — texte", "default": "Nos magasins" },
-    { "type": "url", "id": "side_link", "label": "Lien latéral — URL" }
+    { "type": "collection", "id": "discount_collection", "label": "Collection pour le jeton {max_discount}", "info": "La remise maximale réelle de cette collection remplace {max_discount}. Le message est masqué si elle est inférieure à 10 %." }
   ],
   "blocks": [
     { "type": "message", "name": "Message", "limit": 6, "settings": [

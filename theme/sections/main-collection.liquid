@@ -38,7 +38,7 @@
     <div class="plp-head__grid">
       <div class="plp-head__copy">
         {%- if eyebrow != blank -%}<p class="label" style="color:{% if dark %}var(--saffron){% else %}var(--taupe){% endif %};margin-bottom:1rem">{{ eyebrow }}</p>{%- endif -%}
-        <h1 class="h1 plp-head__title">{{ collection.title }}<sup data-plp-count-sup>{{ collection.products_count }}</sup></h1>
+        <h1 class="h1 plp-head__title">{{ collection.title }}</h1>
         {%- if collection.description != blank -%}<div class="plp-head__desc body-l rte">{{ collection.description }}</div>{%- endif -%}
       </div>
       {%- if collection.image and section.settings.show_image -%}
@@ -49,7 +49,7 @@
       <nav class="subnav" aria-label="{{ 'collections.subnav' | t }}"><div class="scroller">
         {%- for s in siblings -%}
           {%- assign current = false -%}{%- if s.type == 'collection_link' and s.object.id == collection.id -%}{%- assign current = true -%}{%- endif -%}
-          <a class="chip{% if current %} is-active{% endif %}" href="{{ s.url }}"{% if current %} aria-current="page"{% endif %}>{{ s.title }}{% if s.type == 'collection_link' %} <span class="muted small">{{ s.object.all_products_count }}</span>{% endif %}</a>
+          <a class="chip{% if current %} is-active{% endif %}" href="{{ s.url }}"{% if current %} aria-current="page"{% endif %}>{{ s.title }}</a>
         {%- endfor -%}
       </div></nav>
     {%- endif -%}
@@ -70,7 +70,7 @@
       endfor
     -%}
     <span class="count" data-count="{{ active_count }}">{% if active_count > 0 %}{{ active_count }}{% endif %}</span></button>
-  <span class="toolbar__count" data-plp-count aria-live="polite">{{ 'collections.count' | t: count: collection.products_count }}</span>
+  <span class="toolbar__count" data-plp-count aria-live="polite"></span>
   <div class="toolbar__sort"><label for="sort">{{ 'collections.sort_by' | t }}</label>
     <select id="sort" name="sort_by" data-sort>
       {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
@@ -127,7 +127,6 @@
       <div class="plp-more" data-plp-more{% unless paginate.next %} hidden{% endunless %}>
         {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
         <div class="plp-more__meter"><span style="width: {{ shown | times: 100 | divided_by: paginate.items }}%"></span></div>
-        <p>{{ 'collections.progress' | t: shown: shown, total: paginate.items }}</p>
         {%- if paginate.next -%}<a class="btn btn--ghost" href="{{ paginate.next.url }}" data-load-more>{{ 'collections.load_more' | t }}</a>{%- endif -%}
       </div>
     </div>
@@ -146,7 +145,7 @@
     { "type": "header", "content": "Tuile conseil (après 8 produits)" },
     { "type": "checkbox", "id": "show_tile", "label": "Afficher", "default": true },
     { "type": "text", "id": "tile_eyebrow", "label": "Surtitre", "default": "Besoin d’aide pour choisir ?" },
-    { "type": "text", "id": "tile_title", "label": "Titre", "default": "Un conseiller vous répond sur WhatsApp." },
+    { "type": "text", "id": "tile_title", "label": "Titre", "default": "Un conseiller vous répond sur WhatsApp" },
     { "type": "textarea", "id": "tile_text", "label": "Texte", "default": "Dimensions, coloris, sur-mesure, délais : envoyez-nous votre question ou la photo de votre pièce." },
     { "type": "text", "id": "tile_cta", "label": "Bouton", "default": "Demander conseil" }
   ]

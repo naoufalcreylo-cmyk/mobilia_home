@@ -3,7 +3,7 @@
   Menu shape supported:
     Salon (top level)
       ├─ Salons          ← 2nd level with children = a column heading
-      │    ├─ Salon d’angle (collection link → product count shown)
+      │    ├─ Salon d’angle (collection link; no product counts are shown)
       │    └─ …
       └─ Assises …
   If a 2nd-level item has no children it is listed directly in a single column.
@@ -43,7 +43,7 @@
                           <h3 class="label">{{ child.title }}</h3>
                           <ul class="mega__list" role="list">
                             {%- for grand in child.links -%}
-                              <li><a href="{{ grand.url }}">{{ grand.title }}{% if grand.type == 'collection_link' %}<span>{{ grand.object.all_products_count }}</span>{% endif %}</a></li>
+                              <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
                             {%- endfor -%}
                           </ul>
                         </div>
@@ -53,7 +53,7 @@
                         <h3 class="label">{{ link.title }}</h3>
                         <ul class="mega__list" role="list">
                           {%- for child in link.links -%}
-                            <li><a href="{{ child.url }}">{{ child.title }}{% if child.type == 'collection_link' %}<span>{{ child.object.all_products_count }}</span>{% endif %}</a></li>
+                            <li><a href="{{ child.url }}">{{ child.title }}</a></li>
                           {%- endfor -%}
                         </ul>
                       </div>
@@ -96,7 +96,6 @@
             assign cities = cities | append: s.city.value | append: '|'
           endfor
           assign cities = cities | split: '|' | uniq
-          assign stores_url = section.settings.stores_link | default: '/#magasins'
         -%}
         <div class="nav__item header__stores">
           <button class="nav__link header__text-link" type="button" aria-expanded="false" aria-controls="mega-stores">{% render 'icon', name: 'pin' %}{{ 'header.stores' | t }}</button>
@@ -104,15 +103,16 @@
             <div class="container mega__inner">
               <div class="mega__groups mega__groups--stores">
                 {%- for city in cities -%}
-                  <div class="mega__group">
-                    <h3 class="label">{{ city }}</h3>
+                  {%- capture city_cls -%}{% cycle 'cocoa', 'mustard' %}{%- endcapture -%}
+                  <div class="mega__group mega__city mega__city--{{ city_cls }}">
+                    <h3 class="label">{{ 'header.stores_city' | t: city: city }}</h3>
                     <ul class="mega__list mega__list--stores" role="list">
                       {%- for s in stores -%}
                         {%- if s.city.value == city -%}
                           {%- assign map = s.map_url.value -%}
                           {%- if map == blank -%}{%- capture map -%}https://www.google.com/maps/search/?api=1&query={{ shop.name | append: ' ' | append: s.address | append: ', ' | append: s.city | url_encode }}{%- endcapture -%}{%- endif -%}
                           <li>
-                            <a href="{{ stores_url }}">{{ s.name }}{% if s.tag != blank %}<span>{{ s.tag }}</span>{% endif %}</a>
+                            <p class="mega__store-name">{{ s.name }}{% if s.tag.value == 'Outlet' %}<span>{{ s.tag }}</span>{% endif %}</p>
                             <p class="mega__store-meta">{{ s.address }}<br>
                               {%- for t in s.phones.value -%}<a href="tel:+212{{ t | remove: ' ' | remove_first: '0' }}">{{ t }}</a> · {% endfor -%}
                               <a href="{{ map }}" target="_blank" rel="noopener">{{ 'stores.directions' | t }}</a></p>
@@ -122,7 +122,6 @@
                     </ul>
                   </div>
                 {%- endfor -%}
-                <div class="mega__all"><a class="link-arrow" href="{{ stores_url }}">{{ 'header.stores_all' | t }} {% render 'icon', name: 'arrow', class: 'i-arrow' %}</a></div>
               </div>
               <div class="mega__contact">
                 <span class="label muted">{{ 'header.stores_question' | t }}</span>
@@ -164,7 +163,7 @@
                 {%- for child in link.links -%}
                   {%- if child.links.size > 0 -%}
                     <h3 class="label">{{ child.title }}</h3>
-                    <ul role="list">{%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title }}{% if grand.type == 'collection_link' %}<span>{{ grand.object.all_products_count }}</span>{% endif %}</a></li>{%- endfor -%}</ul>
+                    <ul role="list">{%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title }}</a></li>{%- endfor -%}</ul>
                   {%- else -%}
                     {%- if forloop.first -%}<ul role="list">{%- endif -%}
                     <li><a href="{{ child.url }}">{{ child.title }}</a></li>
@@ -178,9 +177,26 @@
             <li><a class="mnav__link" href="{{ link.url }}">{{ link.title }}{% render 'icon', name: 'arrow', class: 'icon' %}</a></li>
           {%- endif -%}
         {%- endfor -%}
+        {%- if stores.size > 0 -%}
+          <li><button class="mnav__toggle" type="button" id="mnav-stores-btn" aria-expanded="false" aria-controls="mnav-stores">{{ 'header.stores_all' | t }}{% render 'icon', name: 'plus' %}</button>
+            <div class="mnav__panel mnav__stores" id="mnav-stores" hidden>
+              {%- for city in cities -%}
+                {%- capture city_cls -%}{% cycle 'mcity': 'cocoa', 'mustard' %}{%- endcapture -%}
+                <div class="mega__city mega__city--{{ city_cls }}"><h3 class="label">{{ 'header.stores_city' | t: city: city }}</h3>
+                  <ul class="mega__list--stores" role="list">
+                    {%- for s in stores -%}{%- if s.city.value == city -%}
+                      {%- assign map = s.map_url.value -%}
+                      {%- if map == blank -%}{%- capture map -%}https://www.google.com/maps/search/?api=1&query={{ shop.name | append: ' ' | append: s.address | append: ', ' | append: s.city | url_encode }}{%- endcapture -%}{%- endif -%}
+                      <li><p class="mega__store-name">{{ s.name }}{% if s.tag.value == 'Outlet' %}<span>{{ s.tag }}</span>{% endif %}</p>
+                        <p class="mega__store-meta">{{ s.address }}<br>{%- for t in s.phones.value -%}<a href="tel:+212{{ t | remove: ' ' | remove_first: '0' }}">{{ t }}</a> · {% endfor -%}<a href="{{ map }}" target="_blank" rel="noopener">{{ 'stores.directions' | t }}</a></p></li>
+                    {%- endif -%}{%- endfor -%}
+                  </ul></div>
+              {%- endfor -%}
+            </div></li>
+        {%- endif -%}
       </ul>
       <div class="mnav__util">
-        {%- if section.settings.stores_link != blank -%}<a href="{{ section.settings.stores_link }}">{% render 'icon', name: 'pin' %}{{ 'header.stores' | t }}</a>{%- endif -%}
+        {%- if stores.size == 0 and section.settings.stores_link != blank -%}<a href="{{ section.settings.stores_link }}">{% render 'icon', name: 'pin' %}{{ 'header.stores' | t }}</a>{%- endif -%}
         <a href="{% render 'whatsapp-url', message: section.settings.advice_message %}" target="_blank" rel="noopener" data-wa-context="menu">{% render 'icon', name: 'whatsapp' %}{{ 'header.advice_whatsapp' | t }}</a>
         <a href="{{ settings.wishlist_page.url | default: '/pages/favoris' }}" data-wishlist-link>{% render 'icon', name: 'heart' %}{{ 'wishlist.title' | t }}</a>
         {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">{% render 'icon', name: 'user' %}{{ 'header.account' | t }}</a>{%- endif -%}

@@ -74,7 +74,7 @@
                     {%- if item.product.metafields.mobilia.dimensions != blank -%}<p class="cart-line__meta">{{ item.product.metafields.mobilia.dimensions.value }}</p>{%- endif -%}
                   </div>
                   <div class="cart-line__price">
-                    <span class="price">{{ item.final_line_price | money }}</span>
+                    <span class="price{% if item.variant.compare_at_price > item.variant.price %} price--sale{% endif %}">{{ item.final_line_price | money }}</span>
                     {%- if item.variant.compare_at_price > item.variant.price -%}<s class="price price--compare small">{{ item.variant.compare_at_price | times: item.quantity | money }}</s>{%- endif -%}
                   </div>
                 </div>

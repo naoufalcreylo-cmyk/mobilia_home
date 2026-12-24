@@ -7,9 +7,8 @@
   - compact: smaller title, no tagline (secondary lists)
 
   Data (see docs/03-shopify-architecture.md):
-  - mobilia.category (single line)     → eyebrow; falls back to product.type
+  - mobilia.category (single line)     → analytics category only (not shown on the card); falls back to product.type
   - mobilia.display_name (single line) → title; falls back to the part of the title before " – "
-  - mobilia.dimensions (single line)   → e.g. "270 × 205 cm"
   - mobilia.card_image (file)          → merchandised card photo; falls back to featured media
   - mobilia.customizable (boolean)     → "Sur mesure" badge
   - tag "nouveau"                      → "Nouveau" badge
@@ -59,10 +58,9 @@
     {%- endif -%}
   </div>
   <div class="card__body">
-    {%- if category != blank -%}<p class="card__cat label">{{ category }}</p>{%- endif -%}
     <h3 class="card__title"><a href="{{ product.url }}">{{ name }}</a></h3>
     {%- if tagline != blank and compact != true -%}<p class="card__tl">{{ tagline }}</p>{%- endif -%}
-    {%- if mf.dimensions != blank -%}<p class="card__dims">{{ mf.dimensions.value }}</p>{%- endif -%}
     <p class="card__price">{% render 'price', product: product %}</p>
+    {%- if v.compare_at_price > v.price -%}{%- assign saved = v.compare_at_price | minus: v.price | money -%}<p class="card__save">{{ 'products.save' | t: amount: saved }}</p>{%- endif -%}
   </div>
 </article>

@@ -1,12 +1,14 @@
 {%- comment -%}
-  Campaign module (Soldes, Super Deals, seasonal…). The "jusqu’à −X %" ceiling is computed from the
-  products actually displayed, never typed by hand.
+  Campaign module (Soldes, Super Deals, seasonal…): compact panel aligned on the product row and a
+  rail of real sale products. The "jusqu’à −X %" ceiling is computed from the products actually
+  displayed, never typed by hand.
 {%- endcomment -%}
 {%- liquid
   assign products = section.settings.products
   if products == blank and section.settings.collection != blank
     assign products = section.settings.collection.products
   endif
+  assign limit = section.settings.limit
   assign max_off = 0
   assign shown = 0
   for p in products
@@ -19,33 +21,39 @@
         endif
       endif
       assign shown = shown | plus: 1
-      if shown == 3
+      if shown == limit
         break
       endif
     endif
   endfor
+  assign rail_id = 'camp-' | append: section.id
 -%}
 <section class="section section--linen" aria-labelledby="camp-{{ section.id }}">
-  <div class="container campaign__grid">
-    <div class="campaign__panel reveal" style="background: {{ section.settings.panel_color }}; color: {{ section.settings.text_color }}">
-      <div>
+  <div class="container">
+    <div class="campaign__grid">
+      <div class="campaign__panel" style="background: {{ section.settings.panel_color }}; color: {{ section.settings.text_color }}">
         <span class="label">{{ section.settings.eyebrow }}</span>
         <h2 class="campaign__title" id="camp-{{ section.id }}">{{ section.settings.title }}</h2>
         {%- if section.settings.show_upto and max_off >= 10 -%}<p class="campaign__upto"><span>{{ 'campaign.up_to' | t }}</span><strong>−{{ max_off }}&nbsp;%</strong></p>{%- endif -%}
-      </div>
-      <div>
-        {%- if section.settings.text != blank -%}<p class="campaign__text">{{ section.settings.text }}</p>{%- endif -%}
-        {%- if section.settings.cta_label != blank -%}<a class="btn" style="margin-top:1.75rem" href="{{ section.settings.cta_link | default: section.settings.collection.url }}">{{ section.settings.cta_label }} {% render 'icon', name: 'arrow', class: 'i-arrow' %}</a>{%- endif -%}
-      </div>
-    </div>
-    <div class="campaign__products" data-list="{{ section.settings.list_name | escape }}">
-      {%- assign shown = 0 -%}
-      {%- for p in products -%}
-        {%- if p.available -%}
-          {% render 'product-card', product: p, compact: true, sizes: '(min-width:1024px) 18vw, 60vw', list: section.settings.list_name %}
-          {%- assign shown = shown | plus: 1 -%}{%- if shown == 3 -%}{%- break -%}{%- endif -%}
+        {%- if shown > 3 -%}
+          <div class="rail__nav" data-rail-nav="{{ rail_id }}">
+            <button class="icon-btn" type="button" data-rail-prev aria-label="{{ 'rail.previous' | t }}" disabled>{% render 'icon', name: 'arrow' %}</button>
+            <button class="icon-btn" type="button" data-rail-next aria-label="{{ 'rail.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+          </div>
         {%- endif -%}
-      {%- endfor -%}
+        {%- if section.settings.cta_label != blank -%}<a class="btn" href="{{ section.settings.cta_link | default: section.settings.collection.url }}">{{ section.settings.cta_label }} {% render 'icon', name: 'arrow', class: 'i-arrow' %}</a>{%- endif -%}
+      </div>
+      <div class="rail campaign__rail" data-rail="{{ rail_id }}">
+        <ul class="rail__track" role="list" data-list="{{ section.settings.list_name | escape }}">
+          {%- assign shown = 0 -%}
+          {%- for p in products -%}
+            {%- if p.available -%}
+              <li>{% render 'product-card', product: p, compact: true, sizes: '(min-width:1024px) 18vw, 60vw', list: section.settings.list_name %}</li>
+              {%- assign shown = shown | plus: 1 -%}{%- if shown == limit -%}{%- break -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -54,13 +62,13 @@
   "name": "Campagne promotionnelle",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Offres du moment" },
-    { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Les<br>Soldes" },
-    { "type": "textarea", "id": "text", "label": "Texte", "default": "Méridiennes, lits et fauteuils à prix doux, dans la limite des stocks disponibles." },
+    { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Les soldes" },
     { "type": "checkbox", "id": "show_upto", "label": "Afficher « jusqu’à −X % » (calculé)", "default": true },
     { "type": "color", "id": "panel_color", "label": "Couleur du panneau", "default": "#F0BA16" },
     { "type": "color", "id": "text_color", "label": "Couleur du texte", "default": "#24201D" },
-    { "type": "product_list", "id": "products", "label": "Produits mis en avant (3)", "limit": 3 },
+    { "type": "product_list", "id": "products", "label": "Produits soldés", "limit": 24 },
     { "type": "collection", "id": "collection", "label": "…ou collection" },
+    { "type": "range", "id": "limit", "label": "Nombre de produits", "min": 3, "max": 24, "step": 1, "default": 12 },
     { "type": "text", "id": "cta_label", "label": "Bouton", "default": "Voir toutes les offres" },
     { "type": "url", "id": "cta_link", "label": "Lien du bouton" },
     { "type": "text", "id": "list_name", "label": "Nom de liste (analytics)", "default": "campaign" }

@@ -46,17 +46,10 @@
     toastT = setTimeout(() => t.classList.remove('is-on'), 2600);
   }
 
-  /* --- Header: hide on scroll down, mega menu disclosure -------------------- */
+  /* --- Header: stays pinned (sticky #site-header), mega menu disclosure ------ */
   function initHeader() {
     const hdr = $('[data-header]'); if (!hdr) return;
-    let last = scrollY;
-    const onScroll = () => {
-      const y = scrollY;
-      hdr.classList.toggle('is-scrolled', y > 8);
-      if (y < last - 4 || y < 400) { hdr.classList.remove('is-hidden'); document.body.classList.remove('header-hidden'); }
-      else if (y > last + 4 && !hdr.classList.contains('is-open')) { hdr.classList.add('is-hidden'); document.body.classList.add('header-hidden'); }
-      last = y;
-    };
+    const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
     let current = null, tOpen, tClose;
@@ -69,6 +62,15 @@
       b.addEventListener('click', () => (current === b ? close() : open(b)));
       li.addEventListener('mouseenter', () => { if (!fine.matches) return; clearTimeout(tClose); tOpen = setTimeout(() => open(b), current ? 0 : 140); });
       li.addEventListener('mouseleave', () => { if (!fine.matches) return; clearTimeout(tOpen); tClose = setTimeout(close, 180); });
+    });
+    $$('.nav__item').forEach(li => { if (!$('[aria-controls]', li)) li.addEventListener('mouseenter', () => { clearTimeout(tOpen); close(); }); });
+    // Links to "#magasins" open the stores menu (desktop) or the drawer's stores accordion (mobile)
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href$="#magasins"]'); const sb = $('.header__stores .nav__link'); if (!a || !sb) return;
+      e.preventDefault();
+      if (matchMedia('(min-width: 1024px)').matches) { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => open(sb), 250); return; }
+      const mnav = $('#mnav'), t = $('#mnav-stores-btn'); if (!mnav || !t) return;
+      openLayer(mnav, '#mnav-stores-btn'); t.setAttribute('aria-expanded', 'true'); $('#mnav-stores').hidden = false;
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) { const b = current; close(); b.focus(); } });
     document.addEventListener('click', e => { if (current && !e.target.closest('.nav__item')) close(); });
@@ -89,6 +91,38 @@
     const bar = $('.announce');
     bar.addEventListener('mouseenter', () => clearInterval(timer)); bar.addEventListener('mouseleave', play); bar.addEventListener('focusin', () => clearInterval(timer));
     play();
+  }
+
+  /* --- Hero carousel: copy, CTAs and photo change together ------------------ */
+  function initHero() {
+    const root = $('[data-hero-root]'); if (!root) return;
+    const slides = $$('.hero__slide', root); if (slides.length < 2) return;
+    const dots = $$('[data-hero-dot]', root); let i = 0, timer;
+    const show = n => {
+      slides[i].classList.remove('is-active'); slides[i].inert = true; dots[i].removeAttribute('aria-current');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); slides[i].inert = false; dots[i].setAttribute('aria-current', 'true');
+      markLoaded(slides[i]);
+    };
+    const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), +root.dataset.interval || 6500); };
+    $$('[data-hero]', root).forEach(b => b.addEventListener('click', () => { show(i + +b.dataset.hero); play(); }));
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+    root.addEventListener('mouseenter', () => clearInterval(timer)); root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', () => clearInterval(timer));
+    play();
+  }
+
+  /* --- Rails: prev/next scroll by one view, disabled at the ends ------------ */
+  function initRails(root = document) {
+    $$('[data-rail]', root).forEach(rail => {
+      const track = $('.rail__track', rail); const nav = document.querySelector(`[data-rail-nav="${rail.dataset.rail}"]`); if (!track || !nav) return;
+      const prev = $('[data-rail-prev]', nav), next = $('[data-rail-next]', nav);
+      const step = () => Math.max(track.clientWidth * .85, 240);
+      const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    });
   }
 
   /* --- Tabs (selection, looks): roving tabindex + arrow keys ---------------- */
@@ -215,11 +249,12 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    initHeader(); initAnnouncement(); initTabs(); initReveal(); initHelp(); syncWish(); markLoaded();
+    initHeader(); initAnnouncement(); initHero(); initRails(); initTabs(); initReveal(); initHelp(); syncWish(); markLoaded();
     initWishlistPage(); initRecent();
     const msg = $('[data-newsletter-msg]');
     if (msg && /customer_posted=true/.test(location.search)) { msg.textContent = msg.dataset.success; window.dataLayer.push({ event: 'newsletter_signup' }); }
   });
+  document.addEventListener('shopify:section:load', e => { initHero(); initRails(e.target); initTabs(e.target); markLoaded(e.target); });
 
   window.MobiliaUI = { openLayer, closeLayer, toast, markLoaded, initReveal, initTabs, syncWish };
 })();

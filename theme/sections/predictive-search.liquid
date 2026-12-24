@@ -25,7 +25,7 @@
           {%- if collections.size > 0 -%}
             <h3 class="label">{{ 'search.categories' | t }}</h3>
             <ul class="search__terms" role="list">
-              {%- for c in collections limit: 6 -%}<li><a href="{{ c.url }}"><span class="search__term">{{ c.title }}</span><span>{{ c.all_products_count }}</span></a></li>{%- endfor -%}
+              {%- for c in collections limit: 6 -%}<li><a href="{{ c.url }}"><span class="search__term">{{ c.title }}</span></a></li>{%- endfor -%}
             </ul>
           {%- endif -%}
           {%- if queries.size > 0 -%}
@@ -41,7 +41,7 @@
             {%- for p in products limit: 8 -%}
               <a class="search__product" href="{{ p.url }}" data-handle="{{ p.handle }}">
                 <div class="media">{% render 'image', image: p.featured_media.preview_image, sizes: '(min-width:1024px) 15vw, 45vw', max: 720, alt: '' %}</div>
-                <p><span class="label muted" style="display:block;margin-bottom:.2rem">{{ p.metafields.mobilia.category.value | default: p.type }}</span>{{ p.title | split: ' – ' | first }}<br><span class="price">{{ p.price | money }}</span></p>
+                <p><span class="label muted" style="display:block;margin-bottom:.2rem">{{ p.metafields.mobilia.category.value | default: p.type }}</span>{{ p.title | split: ' – ' | first }}<br><span class="price{% if p.compare_at_price > p.price %} price--sale{% endif %}">{{ p.price | money }}</span></p>
               </a>
             {%- endfor -%}
           </div>
@@ -54,7 +54,7 @@
       <div class="search__col">
         <h3 class="label">{{ 'search.popular' | t }}</h3>
         <ul class="search__terms" role="list">
-          {%- for c in section.settings.popular_collections -%}<li><a href="{{ c.url }}"><span class="search__term">{{ c.title }}</span><span>{{ c.all_products_count }}</span></a></li>{%- endfor -%}
+          {%- for c in section.settings.popular_collections -%}<li><a href="{{ c.url }}"><span class="search__term">{{ c.title }}</span></a></li>{%- endfor -%}
         </ul>
       </div>
       <div class="search__col">

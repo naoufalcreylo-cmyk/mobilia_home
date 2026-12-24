@@ -20,7 +20,7 @@
 {%- if search.performed -%}
 <div class="toolbar"><div class="container toolbar__inner">
   <button class="toolbar__filter" type="button" data-filters-toggle aria-controls="filters" aria-expanded="true">{% render 'icon', name: 'filter' %}<span data-filter-label>{{ 'facets.title' | t }}</span></button>
-  <span class="toolbar__count" data-plp-count aria-live="polite">{{ 'collections.count' | t: count: search.results_count }}</span>
+  <span class="toolbar__count" data-plp-count aria-live="polite"></span>
   <div class="toolbar__sort"><label for="sort">{{ 'collections.sort_by' | t }}</label>
     <select id="sort" name="sort_by" data-sort>{%- for o in search.sort_options -%}<option value="{{ o.value }}"{% if o.value == search.sort_by %} selected{% endif %}>{{ o.name }}</option>{%- endfor -%}</select>
   </div>

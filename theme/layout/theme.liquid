@@ -68,7 +68,7 @@
   <a class="skip-link" href="#main">{{ 'accessibility.skip_to_content' | t }}</a>
   {% render 'icon-sprite' %}
 
-  {% sections 'header-group' %}
+  <div id="site-header">{% sections 'header-group' %}</div>
 
   <main id="main" tabindex="-1">
     {{ content_for_layout }}

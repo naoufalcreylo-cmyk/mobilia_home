@@ -90,7 +90,7 @@ Filtres recommandés dans *Search & Discovery* : Type de produit, Prix, Disponib
   `Salle à manger` → `Salle à manger` (Table à manger, Chaise, Buffet, Console) · `Séjour` (Table basse, Table de coin, Meuble TV)
   `Chambre` → `Chambre adulte` (Lit, Chevet, Commode, Matelas) · `Chambre enfant` (Lit enfant & junior, Bureau junior, Chaise de bureau)
   `Rangement` → Armoire, Meuble à chaussures, Commode, Étagère & bibliothèque
-  `Jardin`, `Packs`, `Outlet` (liens directs)
+  `Jardin`, `Packs`, `Outlet` (liens directs), puis `Office` → lien web `https://www.mobiliaoffice.ma`, à droite d’Outlet
 - **pieces-de-vie** : index du hero (Salon, Salle à manger, Chambre, Rangement, Chambre enfant, Jardin)
 - **footer-collections**, **footer-mobilia**, **footer-services**, **footer-aide**, **footer** (légal)
 

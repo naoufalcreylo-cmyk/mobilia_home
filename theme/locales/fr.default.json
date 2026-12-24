@@ -21,7 +21,8 @@
     "main_nav": "Navigation principale",
     "see_all": "Tout l’univers {{ name }}",
     "stores": "Magasins",
-    "stores_all": "Tous nos magasins",
+    "stores_all": "Nos magasins",
+    "stores_city": "Showroom {{ city }}",
     "stores_question": "Une question avant de venir ?",
     "stores_whatsapp": "Écrire sur WhatsApp",
     "stores_message": "Bonjour Mobilia, je souhaite passer dans un de vos magasins.",
@@ -33,7 +34,8 @@
     "short": "Besoin d’aide ?",
     "button": "Besoin d’aide ? Écrire sur WhatsApp"
   },
-  "hero": { "rooms": "Pièces de vie" },
+  "hero": { "rooms": "Pièces de vie", "carousel": "Carrousel", "slide": "diapositive", "slide_of": "{{ index }} sur {{ total }}", "previous": "Diapositive précédente", "next": "Diapositive suivante", "go_to": "Diapositive {{ index }} : {{ name }}" },
+  "rail": { "previous": "Précédents", "next": "Suivants" },
   "rooms": {
     "pieces": {
       "one": "{{ count }} pièce",
@@ -47,6 +49,8 @@
     "pair": "À associer",
     "view": "Voir {{ name }}",
     "add_set": "Ajouter l’ensemble au panier",
+    "set_label": "L’ensemble",
+    "scenes": "Scènes",
     "set": {
       "one": "L’ensemble, {{ count }} pièce",
       "other": "L’ensemble, {{ count }} pièces"
@@ -67,6 +71,7 @@
     "unavailable_online": "Indisponible en ligne",
     "quick_view": "Aperçu rapide",
     "regular_price": "Prix initial",
+    "save": "Économisez {{ amount }}",
     "you_save": "Vous économisez {{ amount }}",
     "you_save_html": "Vous économisez <b>{{ amount }}</b>",
     "add_to_cart": "Ajouter au panier",
@@ -108,7 +113,7 @@
     "load_more": "Voir plus de produits",
     "progress": "{{ shown }} sur {{ total }} produits",
     "tile_message": "Bonjour Mobilia, j’hésite dans la catégorie « {{ name }} ». Pouvez-vous me conseiller ?",
-    "empty_title": "Cette collection se renouvelle.",
+    "empty_title": "Cette collection se renouvelle",
     "empty_text": "Nos nouvelles pièces arrivent bientôt. Découvrez en attendant le reste du catalogue.",
     "browse_all": "Voir tout le catalogue"
   },
@@ -122,7 +127,7 @@
     "to": "Prix maximum",
     "price_hint": "En dirhams",
     "show_results": "Voir les résultats",
-    "no_results_title": "Aucune pièce ne correspond à ces filtres.",
+    "no_results_title": "Aucune pièce ne correspond à ces filtres",
     "no_results_text": "Retirez un filtre ou élargissez la fourchette de prix pour voir plus de résultats."
   },
   "search": {
@@ -143,7 +148,7 @@
   "cart": {
     "title": "Panier",
     "close": "Fermer le panier",
-    "empty_title": "Votre panier attend sa première pièce.",
+    "empty_title": "Votre panier attend sa première pièce",
     "empty_text": "Commencez par une pièce de vie, ou laissez-nous vous conseiller.",
     "talk_to_advisor": "Parler à un conseiller",
     "free_shipping_left_html": "Plus que <strong>{{ amount }}</strong> pour la livraison offerte.",
@@ -168,7 +173,7 @@
     "add_short": "Ajouter à mes favoris",
     "added": "Ajouté à vos favoris",
     "removed": "Retiré de vos favoris",
-    "empty_title": "Aucun favori pour l’instant.",
+    "empty_title": "Aucun favori pour l’instant",
     "empty_text": "Touchez le cœur sur une pièce pour la retrouver ici, et la partager avec vos proches.",
     "share": "Partager ma sélection sur WhatsApp",
     "share_message": "Voici ma sélection Mobilia :"
@@ -188,7 +193,7 @@
     "payment_methods": "Moyens de paiement"
   },
   "errors": {
-    "not_found_title": "Cette page est introuvable.",
+    "not_found_title": "Cette page est introuvable",
     "not_found_text": "Elle a peut-être été déplacée. Retrouvez toutes nos pièces par univers."
   }
 }
