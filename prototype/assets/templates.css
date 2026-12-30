@@ -332,3 +332,7 @@
 @media (max-width: 1023px) { .plp-hero, .plp-hero--noimg { grid-template-columns: minmax(0, 1fr); } }
 .plp-hero--noimg { grid-template-columns: minmax(0, 1fr); }
 .plp-hero .subnav .scroller { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2rem; }
+
+/* Round 8: Home Décor steps on the service page use line pictograms */
+.svc-steps__icon { color: var(--chocolate); }
+.svc-steps__icon svg { width: 2.25rem; height: 2.25rem; }

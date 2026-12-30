@@ -48,7 +48,7 @@ export function mountService() {
   </div></section>
   ${steps.length ? `<section class="section section--latte" aria-labelledby="svc-steps"><div class="container">
     <div class="section-head"><div><span class="label">Home Décor</span><h2 class="h2 section-head__title" id="svc-steps">Comment ça <em>marche</em></h2></div></div>
-    <ol class="svc-steps" role="list">${steps.map(st => `<li><b aria-hidden="true">${st.e}</b><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></li>`).join('')}</ol>
+    <ol class="svc-steps" role="list">${steps.map(st => `<li><span class="svc-steps__icon" aria-hidden="true">${icon(st.i)}</span><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></li>`).join('')}</ol>
   </div></section>` : ''}
   ${faqs.length ? `<section class="section section--sand" aria-labelledby="svc-faq"><div class="container">
     <div class="section-head"><div><span class="label">Questions fréquentes</span><h2 class="h2 section-head__title" id="svc-faq">Ce qu’il faut <em>savoir</em></h2></div></div>

@@ -1,6 +1,6 @@
 {%- comment -%}
   Interior project (Home Décor): both columns share the same top and bottom lines; each step is marked
-  by an emoji instead of a number.
+  by a thin line pictogram (owner, Dec 2026); the old emoji field stays as a fallback.
 {%- endcomment -%}
 <section class="section project on-dark" aria-labelledby="proj-{{ section.id }}">
   <div class="container project__grid">
@@ -17,7 +17,7 @@
     </div>
     <ol class="project__steps" role="list">
       {%- for block in section.blocks -%}
-        <li class="project__step" {{ block.shopify_attributes }}><b aria-hidden="true">{{ block.settings.emoji | default: forloop.index }}</b><div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div></li>
+        <li class="project__step" {{ block.shopify_attributes }}>{%- if block.settings.icon != blank -%}<span class="project__icon" aria-hidden="true">{% render 'icon', name: block.settings.icon %}</span>{%- else -%}<b aria-hidden="true">{{ block.settings.emoji | default: forloop.index }}</b>{%- endif -%}<div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div></li>
       {%- endfor -%}
     </ol>
   </div>
@@ -36,16 +36,17 @@
   ],
   "blocks": [
     { "type": "step", "name": "Étape", "limit": 5, "settings": [
-      { "type": "text", "id": "emoji", "label": "Émoticône", "default": "✨" },
+      { "type": "select", "id": "icon", "label": "Pictogramme", "default": "bubble", "options": [{ "value": "bubble", "label": "Bulle" }, { "value": "chat2", "label": "Conversation" }, { "value": "sofa", "label": "Canapé" }, { "value": "truck", "label": "Camion" }, { "value": "tool", "label": "Outil" }, { "value": "ruler", "label": "Mesure" }, { "value": "spark", "label": "Étincelle" }, { "value": "store", "label": "Magasin" }, { "value": "gift", "label": "Cadeau" }, { "value": "map", "label": "Carte" }] },
+      { "type": "text", "id": "emoji", "label": "Émoticône (si pas de pictogramme)" },
       { "type": "text", "id": "title", "label": "Titre" },
       { "type": "textarea", "id": "text", "label": "Texte" }
     ] }
   ],
   "presets": [{ "name": "Projet d’aménagement", "blocks": [
-    { "type": "step", "settings": { "emoji": "📸", "title": "Vous partagez votre espace", "text": "Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée." } },
-    { "type": "step", "settings": { "emoji": "💡", "title": "Nous vous conseillons", "text": "Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés." } },
-    { "type": "step", "settings": { "emoji": "🛋️", "title": "Vous choisissez votre mobilier", "text": "En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit." } },
-    { "type": "step", "settings": { "emoji": "🚚", "title": "Mobilia livre et installe", "text": "Livraison partout au Maroc et montage offert par nos techniciens menuisiers." } }
+    { "type": "step", "settings": { "icon": "bubble", "title": "Vous partagez votre espace", "text": "Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée." } },
+    { "type": "step", "settings": { "icon": "chat2", "title": "Nous vous conseillons", "text": "Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés." } },
+    { "type": "step", "settings": { "icon": "sofa", "title": "Vous choisissez votre mobilier", "text": "En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit." } },
+    { "type": "step", "settings": { "icon": "truck", "title": "Mobilia livre et installe", "text": "Livraison partout au Maroc et montage offert par nos techniciens menuisiers." } }
   ] }]
 }
 {% endschema %}

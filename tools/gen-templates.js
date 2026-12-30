@@ -48,14 +48,19 @@ const index = {
       ...blocks('room', [
         ...S.rooms.map(r => {
           const q = r.href.split('?')[1] || '';
-          return { title: r.title, collection: ROOM_COLLECTION[q] || (q.startsWith('c=') ? q.slice(2) : r.collections[0]), image_product: r.image };
+          return { title: r.title, collection: ROOM_COLLECTION[q] || (q.startsWith('c=') ? q.slice(2) : r.collections[0]), image_product: r.image, image_asset: r.src ? r.src.split('/').pop() : '' };
         }),
         ...(S.roomsExtra || []).map(h => ({ title: navTitle(h), collection: h, image_product: firstProduct(h) })),
-      ], r => ({ title: r.title, collection: r.collection, image_product: r.image_product, link: '' })),
+      ], r => ({ title: r.title, collection: r.collection, image_asset: r.image_asset || '', image_product: r.image_product, link: '' })),
     },
     campaign: {
       type: 'campaign',
-      settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#4E2A1E', text_color: '#FAF8F4', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
+      settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#6E0712', text_color: '#FAF8F4', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
+    },
+    delivery: {
+      type: 'delivery-banner',
+      settings: { eyebrow: S.delivery.eyebrow, title: S.delivery.title, text: S.delivery.text, image_asset: S.delivery.image.split('/').pop(), cta_label: S.delivery.cta.label, cta_link: '/pages/livraison-express', cta2_label: S.delivery.cta2.label, cta2_link: '/pages/montage-gratuit' },
+      ...blocks('point', S.delivery.points, p => ({ icon: p.i, text: p.t })),
     },
     story: {
       type: 'brand-story',
@@ -73,7 +78,7 @@ const index = {
     project: {
       type: 'interior-project',
       settings: { eyebrow: '', title: S.project.title, text: S.project.text, cta_label: 'Parler à un conseiller déco', whatsapp_message: S.project.message, cta2_label: 'Venir en showroom', cta2_link: '/#magasins' },
-      ...blocks('step', S.project.steps, s => ({ emoji: s.e, title: s.t, text: s.d })),
+      ...blocks('step', S.project.steps, s => ({ icon: s.i, title: s.t, text: s.d })),
     },
     services: {
       type: 'services', settings: { background: 'ivory', eyebrow: 'Nos services', title: 'Bien plus qu’un <em>meuble</em>', text: '' },
@@ -84,7 +89,7 @@ const index = {
       ...blocks('question', S.faq, f => ({ question: f.q, answer: `<p>${f.a}</p>` })),
     },
   },
-  order: ['hero', 'trust', 'rooms', 'campaign', 'story', 'looks', 'project', 'services', 'faq'],
+  order: ['hero', 'trust', 'rooms', 'campaign', 'delivery', 'story', 'looks', 'project', 'services', 'faq'],
 };
 
 const product = {

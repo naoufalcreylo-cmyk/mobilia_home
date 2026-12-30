@@ -3,7 +3,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         {%- comment -%} Light logo on the chocolate footer: MOBILIA white, Home mustard {%- endcomment -%}
-        {%- if section.settings.logo_light != blank -%}{{ section.settings.logo_light | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia-light.png' | asset_url }}" alt="{{ shop.name }}" width="900" height="355" style="width:150px;height:auto" loading="lazy">{%- endif -%}
+        {%- if section.settings.logo_light != blank -%}{{ section.settings.logo_light | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy', style: 'width:150px;height:auto' }}{%- else -%}<img src="{{ 'logo-mobilia-light.png' | asset_url }}" alt="{{ shop.name }}" width="1200" height="472" style="width:150px;height:auto" loading="lazy">{%- endif -%}
         {%- if section.settings.brand_text != blank -%}<p>{{ section.settings.brand_text }}</p>{%- endif -%}
       </div>
       {%- if section.settings.show_newsletter -%}

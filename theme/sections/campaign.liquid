@@ -31,7 +31,7 @@
 <section class="section{% unless section.settings.background == 'ivory' %} section--{{ section.settings.background }}{% endunless %}" aria-labelledby="camp-{{ section.id }}">
   <div class="container">
     <div class="campaign__grid">
-      <div class="campaign__panel"{% assign pc = section.settings.panel_color | downcase %}{% unless pc == '#4e2a1e' %} style="background: {{ section.settings.panel_color }}; color: {{ section.settings.text_color }}"{% endunless %}>
+      <div class="campaign__panel"{% assign pc = section.settings.panel_color | downcase %}{% unless pc == '#6e0712' %} style="background: {{ section.settings.panel_color }}; color: {{ section.settings.text_color }}"{% endunless %}>
         <span class="label">{{ section.settings.eyebrow }}</span>
         <h2 class="campaign__title" id="camp-{{ section.id }}">{{ section.settings.title }}</h2>
         {%- if section.settings.show_upto and max_off >= 10 -%}<p class="campaign__upto"><span>{{ 'campaign.up_to' | t }}</span><strong>−{{ max_off }}&nbsp;%</strong></p>{%- endif -%}
@@ -65,7 +65,7 @@
     { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Offres du moment" },
     { "type": "inline_richtext", "id": "title", "label": "Titre", "default": "Les soldes" },
     { "type": "checkbox", "id": "show_upto", "label": "Afficher « jusqu’à −X % » (calculé)", "default": true },
-    { "type": "color", "id": "panel_color", "label": "Couleur du panneau", "default": "#4E2A1E", "info": "Chocolat par défaut (avec dégradé)" },
+    { "type": "color", "id": "panel_color", "label": "Couleur du panneau", "default": "#6E0712", "info": "Rouge profond par défaut (avec dégradé radial)" },
     { "type": "color", "id": "text_color", "label": "Couleur du texte", "default": "#FAF8F4" },
     { "type": "product_list", "id": "products", "label": "Produits soldés", "limit": 24 },
     { "type": "collection", "id": "collection", "label": "…ou collection" },

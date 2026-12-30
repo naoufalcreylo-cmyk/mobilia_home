@@ -133,6 +133,7 @@
           "settings": {
             "title": "Salon",
             "collection": "salons-d-angle-sur-mesure",
+            "image_asset": "",
             "image_product": "salon-angle-lumia-400x220-panoramique-bois-massif",
             "link": ""
           }
@@ -142,6 +143,7 @@
           "settings": {
             "title": "Séjour et salle à manger",
             "collection": "table-a-manger-1",
+            "image_asset": "",
             "image_product": "table-a-manger-ronde-avec-6-chaises",
             "link": ""
           }
@@ -151,6 +153,7 @@
           "settings": {
             "title": "Chambre",
             "collection": "lits-adulte-1",
+            "image_asset": "room-chambre.jpg",
             "image_product": "lit-terracotta-design-audacieux-confort-premium",
             "link": ""
           }
@@ -160,6 +163,7 @@
           "settings": {
             "title": "Rangement",
             "collection": "rangements",
+            "image_asset": "room-rangement.jpg",
             "image_product": "buffet-1",
             "link": ""
           }
@@ -169,6 +173,7 @@
           "settings": {
             "title": "Chambre enfant",
             "collection": "lits-enfants",
+            "image_asset": "room-chambre-enfant.jpg",
             "image_product": "lit-enfant-tapisse-arc-en-ciel-90x200-multicolore",
             "link": ""
           }
@@ -178,6 +183,7 @@
           "settings": {
             "title": "Jardin",
             "collection": "espace-dexterieur",
+            "image_asset": "",
             "image_product": "salon-dexterieur-belen",
             "link": ""
           }
@@ -187,6 +193,7 @@
           "settings": {
             "title": "Canapé & sofa",
             "collection": "canape-sofa",
+            "image_asset": "",
             "image_product": "canape-sofa-salda-beige-pieds-noir",
             "link": ""
           }
@@ -196,6 +203,7 @@
           "settings": {
             "title": "Table basse",
             "collection": "table-basse-1",
+            "image_asset": "",
             "image_product": "meuble-tv-table-de-salon",
             "link": ""
           }
@@ -205,6 +213,7 @@
           "settings": {
             "title": "Fauteuil",
             "collection": "fauteuil-1",
+            "image_asset": "",
             "image_product": "fauteil-jane",
             "link": ""
           }
@@ -214,6 +223,7 @@
           "settings": {
             "title": "Chaise",
             "collection": "chaises-1",
+            "image_asset": "",
             "image_product": "salda-chair",
             "link": ""
           }
@@ -223,6 +233,7 @@
           "settings": {
             "title": "Meuble TV",
             "collection": "meuble-tv-1",
+            "image_asset": "",
             "image_product": "meuble-tv-avec-deux-tiroirs",
             "link": ""
           }
@@ -249,7 +260,7 @@
         "eyebrow": "Offres du moment",
         "title": "Les soldes",
         "show_upto": true,
-        "panel_color": "#4E2A1E",
+        "panel_color": "#6E0712",
         "text_color": "#FAF8F4",
         "products": [
           "meridienne-bobo-bouclette-gris-perle-sur-mesure",
@@ -272,6 +283,47 @@
         "cta_link": "shopify://collections/super-deals",
         "list_name": "campaign_soldes"
       }
+    },
+    "delivery": {
+      "type": "delivery-banner",
+      "settings": {
+        "eyebrow": "Livraison et montage",
+        "title": "Partout au <em>Maroc</em>",
+        "text": "Commandez en ligne ou en showroom : nous livrons vos meubles chez vous et nos menuisiers les montent gratuitement.",
+        "image_asset": "banner-livraison.jpg",
+        "cta_label": "La livraison",
+        "cta_link": "/pages/livraison-express",
+        "cta2_label": "Le montage gratuit",
+        "cta2_link": "/pages/montage-gratuit"
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "truck",
+            "text": "Livraison express sous 48h"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "tool",
+            "text": "Montage gratuit à domicile"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "gift",
+            "text": "Livraison offerte dès 2 500 Dh, dans un rayon de 25 km"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
     },
     "story": {
       "type": "brand-story",
@@ -438,7 +490,7 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "emoji": "📸",
+            "icon": "bubble",
             "title": "Vous partagez votre espace",
             "text": "Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée."
           }
@@ -446,7 +498,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "emoji": "💡",
+            "icon": "chat2",
             "title": "Nous vous conseillons",
             "text": "Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés."
           }
@@ -454,7 +506,7 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "emoji": "🛋️",
+            "icon": "sofa",
             "title": "Vous choisissez votre mobilier",
             "text": "En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit."
           }
@@ -462,7 +514,7 @@
         "step_4": {
           "type": "step",
           "settings": {
-            "emoji": "🚚",
+            "icon": "truck",
             "title": "Mobilia livre et installe",
             "text": "Livraison partout au Maroc et montage offert par nos techniciens menuisiers."
           }
@@ -679,6 +731,7 @@
     "trust",
     "rooms",
     "campaign",
+    "delivery",
     "story",
     "looks",
     "project",

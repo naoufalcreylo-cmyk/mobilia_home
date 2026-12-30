@@ -76,11 +76,11 @@ function rooms() {
     const c = DB.cols.get(h); const p = DB.collection(h).find(x => x.a && x.i.length);
     return c && p ? { title: colTitle(h), href: collectionUrl(h), src: p.i[0][0] } : null;
   }).filter(Boolean);
-  const items = [...SITE.rooms.map(r => ({ title: r.title, href: r.href, src: DB.get(r.image)?.i[0][0] })), ...extra];
+  const items = [...SITE.rooms.map(r => ({ title: r.title, href: r.href, src: DB.get(r.image)?.i[0][0], local: r.src })), ...extra];
   return `<section class="section" aria-labelledby="rooms-title"><div class="container">
   <div class="section-head section-head--rail"><h2 class="h2 section-head__title" id="rooms-title">Aménagez chaque <em>espace</em></h2>${railNav('rooms', 'Univers')}</div>
   <div class="rail" data-rail="rooms"><ul class="rail__track rooms__rail" role="list">${items.map(r => `<li><a class="room-card" href="${r.href}">
-      <div class="media">${img(r.src, { alt: '', sizes: '(min-width:1024px) 22vw, 70vw', max: 900 })}</div>
+      <div class="media">${r.local ? `<img src="${r.local}" alt="" width="800" height="800" loading="lazy" decoding="async">` : img(r.src, { alt: '', sizes: '(min-width:1024px) 22vw, 70vw', max: 900 })}</div>
       <span class="room-card__title">${esc(r.title)}</span></a></li>`).join('')}</ul></div>
 </div></section>`;
 }
@@ -109,6 +109,21 @@ function campaign() {
 }
 
 /* Rails: prev/next scroll by one view; buttons disable at the ends */
+/* Livraison et montage partout au Maroc — owner banner (sections/delivery-banner.liquid) */
+function delivery() {
+  const d = SITE.delivery; if (!d) return '';
+  return `<section class="section ship" aria-labelledby="ship-title"><div class="container ship__grid">
+  <div class="ship__copy">
+    <span class="label">${esc(d.eyebrow)}</span>
+    <h2 class="h2 ship__title" id="ship-title">${d.title}</h2>
+    <p class="body-l">${esc(d.text)}</p>
+    <ul class="ship__points" role="list">${d.points.map(p => `<li>${icon(p.i)}<span>${esc(p.t)}</span></li>`).join('')}</ul>
+    <div class="ship__ctas"><a class="btn" href="${d.cta.href}">${esc(d.cta.label)}${icon('arrow')}</a><a class="link-arrow" href="${d.cta2.href}">${esc(d.cta2.label)}</a></div>
+  </div>
+  <a class="ship__media" href="${d.cta.href}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" width="1344" height="1170" loading="lazy" decoding="async"></a>
+</div></section>`;
+}
+
 function bindRails() {
   $$('[data-rail]').forEach(rail => {
     const track = $('.rail__track', rail); const nav = $(`[data-rail-nav="${rail.dataset.rail}"]`); if (!nav) return;
@@ -214,7 +229,7 @@ const project = () => {
       <a class="btn btn--outline-light" href="#magasins">Venir en showroom</a>
     </div>
   </div>
-  <ol class="project__steps" role="list">${s.steps.map(st => `<li class="project__step"><b aria-hidden="true">${st.e}</b><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div></li>`).join('')}</ol>
+  <ol class="project__steps" role="list">${s.steps.map(st => `<li class="project__step"><span class="project__icon" aria-hidden="true">${icon(st.i)}</span><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div></li>`).join('')}</ol>
 </div></section>`;
 };
 
@@ -253,7 +268,7 @@ function schema() {
 
 export function mountHome(db) {
   DB = db;
-  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + story() + looks() + project() + services() + faq();
+  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + delivery() + story() + looks() + project() + services() + faq();
   bindHero(); bindRails(); bindLooks(); reveal(); markLoaded();
   $$('[data-list]').forEach(observeList);
   schema();

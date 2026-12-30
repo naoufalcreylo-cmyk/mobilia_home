@@ -21,7 +21,7 @@
       {%- if settings.logo != blank -%}
         {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, widths: '200,300,400', sizes: '140px', loading: 'eager' }}
       {%- else -%}
-        <img src="{{ 'logo-mobilia.png' | asset_url }}" alt="{{ shop.name }}" width="900" height="355">
+        <img src="{{ 'logo-mobilia.png' | asset_url }}" alt="{{ shop.name }}" width="1200" height="472">
       {%- endif -%}
     </a>
 

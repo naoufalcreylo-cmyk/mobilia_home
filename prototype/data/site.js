@@ -76,14 +76,29 @@ window.MOBILIA_SITE = {
   rooms: [
     { title: 'Salon', href: 'collection.html?room=salon', collections: ['salons-d-angle-sur-mesure', 'salon-en-u', 'salon-marocain', 'salon-3-2-1', 'canape-sofa', 'canapes-clic-clac', 'meridienne-1', 'fauteuil-1', 'poufs'], image: 'salon-angle-lumia-400x220-panoramique-bois-massif' },
     { title: 'Séjour et salle à manger', href: 'collection.html?room=sejour', collections: ['table-a-manger-1', 'chaises-1', 'buffets', 'console-1'], image: 'table-a-manger-ronde-avec-6-chaises' },
-    { title: 'Chambre', href: 'collection.html?room=chambre', collections: ['lits-adulte-1', 'chevet', 'commode-1', 'matelas'], image: 'lit-terracotta-design-audacieux-confort-premium' },
-    { title: 'Rangement', href: 'collection.html?c=rangements', collections: ['armoire-1', 'meuble-a-chaussures-1', 'petit-rangement-1', 'rangements'], image: 'buffet-1' },
-    { title: 'Chambre enfant', href: 'collection.html?room=enfant', collections: ['lits-enfants', 'bureaux-enfants', 'chaises-de-bureaux'], image: 'lit-enfant-tapisse-arc-en-ciel-90x200-multicolore' },
+    { title: 'Chambre', href: 'collection.html?room=chambre', collections: ['lits-adulte-1', 'chevet', 'commode-1', 'matelas'], image: 'lit-terracotta-design-audacieux-confort-premium', src: 'assets/img/rooms/room-chambre.jpg' },
+    { title: 'Rangement', href: 'collection.html?c=rangements', collections: ['armoire-1', 'meuble-a-chaussures-1', 'petit-rangement-1', 'rangements'], image: 'buffet-1', src: 'assets/img/rooms/room-rangement.jpg' },
+    { title: 'Chambre enfant', href: 'collection.html?room=enfant', collections: ['lits-enfants', 'bureaux-enfants', 'chaises-de-bureaux'], image: 'lit-enfant-tapisse-arc-en-ciel-90x200-multicolore', src: 'assets/img/rooms/room-chambre-enfant.jpg' },
     { title: 'Jardin', href: 'collection.html?c=espace-dexterieur', collections: ['espace-dexterieur'], image: 'salon-dexterieur-belen' },
   ],
 
   /* Extra category cards in the "Aménagez chaque espace" rail (real collections) */
   roomsExtra: ['canape-sofa', 'table-basse-1', 'fauteuil-1', 'chaises-1', 'meuble-tv-1'],
+
+  /* Banner supplied by the owner (Dec 2026): delivery + assembly everywhere in Morocco */
+  delivery: {
+    eyebrow: 'Livraison et montage',
+    title: 'Partout au <em>Maroc</em>',
+    text: 'Commandez en ligne ou en showroom : nous livrons vos meubles chez vous et nos menuisiers les montent gratuitement.',
+    image: 'assets/img/banner-livraison.jpg',
+    points: [
+      { i: 'truck', t: 'Livraison express sous 48h' },
+      { i: 'tool', t: 'Montage gratuit à domicile' },
+      { i: 'gift', t: 'Livraison offerte dès 2 500 Dh, dans un rayon de 25 km' },
+    ],
+    cta: { label: 'La livraison', href: 'service.html?s=livraison-express' },
+    cta2: { label: 'Le montage gratuit', href: 'service.html?s=montage-gratuit' },
+  },
 
   campaign: {
     eyebrow: 'Offres du moment',
@@ -148,10 +163,10 @@ window.MOBILIA_SITE = {
     text: 'Envoyez-nous vos dimensions, votre budget et vos inspirations. Nos experts en décoration vous écoutent, vous conseillent et vous accompagnent — pour tous les budgets.',
     message: 'Bonjour Mobilia, j’ai un projet d’aménagement et j’aimerais être conseillé(e). Pièce : … / Dimensions : … / Budget : …',
     steps: [
-      { e: '📸', t: 'Vous partagez votre espace', d: 'Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée.' },
-      { e: '💡', t: 'Nous vous conseillons', d: 'Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés.' },
-      { e: '🛋️', t: 'Vous choisissez votre mobilier', d: 'En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit.' },
-      { e: '🚚', t: 'Mobilia livre et installe', d: 'Livraison partout au Maroc et montage offert par nos techniciens menuisiers.' },
+      { i: 'bubble', t: 'Vous partagez votre espace', d: 'Un message WhatsApp avec vos mesures, quelques photos ou simplement une idée.' },
+      { i: 'chat2', t: 'Nous vous conseillons', d: 'Nos experts Home Décor proposent les pièces, les formats et les teintes adaptés.' },
+      { i: 'sofa', t: 'Vous choisissez votre mobilier', d: 'En ligne ou en showroom, avec la possibilité du sur-mesure et du crédit gratuit.' },
+      { i: 'truck', t: 'Mobilia livre et installe', d: 'Livraison partout au Maroc et montage offert par nos techniciens menuisiers.' },
     ],
   },
 

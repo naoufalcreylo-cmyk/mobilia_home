@@ -27,7 +27,7 @@
           -%}
           <li {{ block.shopify_attributes }}>
             <a class="room-card" href="{{ href }}">
-              <div class="media">{% render 'image', image: img, sizes: '(min-width:1024px) 22vw, 70vw', alt: '', max: 900 %}</div>
+              <div class="media">{%- if block.settings.image == blank and block.settings.image_asset != blank -%}<img src="{{ block.settings.image_asset | asset_url }}" alt="" width="800" height="800" loading="lazy" decoding="async">{%- else -%}{% render 'image', image: img, sizes: '(min-width:1024px) 22vw, 70vw', alt: '', max: 900 %}{%- endif -%}</div>
               <span class="room-card__title">{{ block.settings.title | default: c.title }}</span>
             </a>
           </li>
@@ -49,6 +49,7 @@
       { "type": "text", "id": "title", "label": "Titre" },
       { "type": "collection", "id": "collection", "label": "Collection" },
       { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "image_asset", "label": "…ou photo fournie avec le thème", "info": "Nom de fichier dans assets (ex. room-chambre.jpg). Prioritaire sur la photo produit." },
       { "type": "product", "id": "image_product", "label": "…ou photo de ce produit" },
       { "type": "url", "id": "link", "label": "Lien (sinon collection)" }
     ] }
