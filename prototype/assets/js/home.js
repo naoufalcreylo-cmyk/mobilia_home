@@ -17,7 +17,7 @@ const priceTag = p => `${p.cp > p.p ? `<span class="price--sale">${money(p.p)}</
 
 /* 03 Hero — carousel: the copy, the CTAs and the photo change together */
 function hero() {
-  const slides = SITE.hero.map(h => ({ ...h, p: DB.get(h.product) })).filter(h => h.p);
+  const slides = SITE.hero.map(h => ({ ...h, p: DB.get(h.product) })).filter(h => h.p || h.image);
   const slide = (h, i) => `<div class="hero__slide container hero__grid${i ? '' : ' is-active'}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${slides.length}"${i ? ' inert' : ''} data-slide="${i}">
     <div class="hero__copy">
       <p class="label hero__eyebrow">${esc(h.eyebrow)}</p>
@@ -29,13 +29,13 @@ function hero() {
       </div>
     </div>
     <div class="hero__media">
-      <div class="media">${img(h.p.i[0][0], { alt: `${h.p.c} ${h.p.n}`, sizes: '(min-width:1024px) 58vw, 100vw', eager: !i, max: 2000, w0: h.p.i[0][1], h0: h.p.i[0][2] })}</div>
-      ${h.hotspot ? `<span class="hero__hotspot" style="left:${h.hotspot.x}%;top:${h.hotspot.y}%" aria-hidden="true"></span>` : ''}
-      <a class="hero__tag" href="${productUrl(h.p)}" data-handle="${esc(h.p.h)}">
+      <div class="media">${!h.p ? `<img src="${h.image}" alt="${esc(h.title.replace(/<[^>]+>/g, ''))}" width="${h.imageSize[0]}" height="${h.imageSize[1]}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">` : img(h.p.i[0][0], { alt: `${h.p.c} ${h.p.n}`, sizes: '(min-width:1024px) 58vw, 100vw', eager: !i, max: 2000, w0: h.p.i[0][1], h0: h.p.i[0][2] })}</div>
+      ${h.p && h.hotspot ? `<span class="hero__hotspot" style="left:${h.hotspot.x}%;top:${h.hotspot.y}%" aria-hidden="true"></span>` : ''}
+      ${h.p ? `<a class="hero__tag" href="${productUrl(h.p)}" data-handle="${esc(h.p.h)}">
         <span class="pin" aria-hidden="true"></span>
         <p><span class="label muted" style="font-size:.625rem">${esc(h.p.c)}</span><strong>${esc(h.p.n)}</strong>${priceTag(h.p)}</p>
         ${icon('arrow')}
-      </a>
+      </a>` : ''}
     </div>
   </div>`;
   return `<section class="hero" aria-labelledby="hero-title" aria-roledescription="carrousel">
@@ -109,21 +109,6 @@ function campaign() {
 }
 
 /* Rails: prev/next scroll by one view; buttons disable at the ends */
-/* Livraison et montage partout au Maroc — owner banner (sections/delivery-banner.liquid) */
-function delivery() {
-  const d = SITE.delivery; if (!d) return '';
-  return `<section class="section ship" aria-labelledby="ship-title"><div class="container ship__grid">
-  <div class="ship__copy">
-    <span class="label">${esc(d.eyebrow)}</span>
-    <h2 class="h2 ship__title" id="ship-title">${d.title}</h2>
-    <p class="body-l">${esc(d.text)}</p>
-    <ul class="ship__points" role="list">${d.points.map(p => `<li>${icon(p.i)}<span>${esc(p.t)}</span></li>`).join('')}</ul>
-    <div class="ship__ctas"><a class="btn" href="${d.cta.href}">${esc(d.cta.label)}${icon('arrow')}</a><a class="link-arrow" href="${d.cta2.href}">${esc(d.cta2.label)}</a></div>
-  </div>
-  <a class="ship__media" href="${d.cta.href}" tabindex="-1" aria-hidden="true"><img src="${d.image}" alt="" width="1344" height="1170" loading="lazy" decoding="async"></a>
-</div></section>`;
-}
-
 function bindRails() {
   $$('[data-rail]').forEach(rail => {
     const track = $('.rail__track', rail); const nav = $(`[data-rail-nav="${rail.dataset.rail}"]`); if (!nav) return;
@@ -268,7 +253,7 @@ function schema() {
 
 export function mountHome(db) {
   DB = db;
-  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + delivery() + story() + looks() + project() + services() + faq();
+  $('#main').innerHTML = hero() + trust() + rooms() + campaign() + story() + looks() + project() + services() + faq();
   bindHero(); bindRails(); bindLooks(); reveal(); markLoaded();
   $$('[data-list]').forEach(observeList);
   schema();

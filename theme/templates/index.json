@@ -19,10 +19,28 @@
             "product": "salon-aura-canape-d-angle-design",
             "hotspot_x": 47,
             "hotspot_y": 56,
+            "image_asset": "",
             "image_alt": "Le design qui transforme votre intérieur"
           }
         },
         "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Livraison et montage partout au Maroc",
+            "title": "Livré et monté <em>chez vous</em>",
+            "text": "Commandez en ligne ou en showroom : livraison express sous 48h et montage gratuit par nos menuisiers",
+            "cta1_label": "La livraison",
+            "cta1_link": "/pages/livraison-express",
+            "cta2_label": "Le montage gratuit",
+            "cta2_link": "/pages/montage-gratuit",
+            "product": "",
+            "hotspot_x": 50,
+            "hotspot_y": 56,
+            "image_asset": "banner-livraison.jpg",
+            "image_alt": "Livré et monté chez vous"
+          }
+        },
+        "slide_3": {
           "type": "slide",
           "settings": {
             "eyebrow": "Séjour et salle à manger",
@@ -35,10 +53,11 @@
             "product": "table-a-manger-ronde-avec-6-chaises",
             "hotspot_x": 50,
             "hotspot_y": 56,
+            "image_asset": "",
             "image_alt": "Recevoir autour d’une belle table"
           }
         },
-        "slide_3": {
+        "slide_4": {
           "type": "slide",
           "settings": {
             "eyebrow": "Chambre",
@@ -51,10 +70,11 @@
             "product": "lit-tapisse-hania-160x200-tissu-bouclette-design-chic",
             "hotspot_x": 50,
             "hotspot_y": 60,
+            "image_asset": "",
             "image_alt": "Une chambre douce et enveloppante"
           }
         },
-        "slide_4": {
+        "slide_5": {
           "type": "slide",
           "settings": {
             "eyebrow": "Offres du moment",
@@ -67,6 +87,7 @@
             "product": "lit-tapisse-serenity-gris-clair-sommier-personnalisable",
             "hotspot_x": 50,
             "hotspot_y": 60,
+            "image_asset": "",
             "image_alt": "Les soldes Mobilia"
           }
         }
@@ -75,7 +96,8 @@
         "slide_1",
         "slide_2",
         "slide_3",
-        "slide_4"
+        "slide_4",
+        "slide_5"
       ]
     },
     "trust": {
@@ -283,47 +305,6 @@
         "cta_link": "shopify://collections/super-deals",
         "list_name": "campaign_soldes"
       }
-    },
-    "delivery": {
-      "type": "delivery-banner",
-      "settings": {
-        "eyebrow": "Livraison et montage",
-        "title": "Partout au <em>Maroc</em>",
-        "text": "Commandez en ligne ou en showroom : nous livrons vos meubles chez vous et nos menuisiers les montent gratuitement.",
-        "image_asset": "banner-livraison.jpg",
-        "cta_label": "La livraison",
-        "cta_link": "/pages/livraison-express",
-        "cta2_label": "Le montage gratuit",
-        "cta2_link": "/pages/montage-gratuit"
-      },
-      "blocks": {
-        "point_1": {
-          "type": "point",
-          "settings": {
-            "icon": "truck",
-            "text": "Livraison express sous 48h"
-          }
-        },
-        "point_2": {
-          "type": "point",
-          "settings": {
-            "icon": "tool",
-            "text": "Montage gratuit à domicile"
-          }
-        },
-        "point_3": {
-          "type": "point",
-          "settings": {
-            "icon": "gift",
-            "text": "Livraison offerte dès 2 500 Dh, dans un rayon de 25 km"
-          }
-        }
-      },
-      "block_order": [
-        "point_1",
-        "point_2",
-        "point_3"
-      ]
     },
     "story": {
       "type": "brand-story",
@@ -731,7 +712,6 @@
     "trust",
     "rooms",
     "campaign",
-    "delivery",
     "story",
     "looks",
     "project",

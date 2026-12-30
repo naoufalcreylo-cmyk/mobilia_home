@@ -30,12 +30,16 @@
         </div>
         <div class="hero__media">
           <div class="media">
+            {%- if img_d == blank and block.settings.image_asset != blank -%}
+            <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.image_alt | escape }}" width="1344" height="1170"{% if first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+            {%- else -%}
             <picture>
               {%- if img_m != img_d -%}
                 <source media="(max-width: 1023px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w, {{ img_m | image_url: width: 1500 }} 1500w" sizes="100vw">
               {%- endif -%}
               {% render 'image', image: img_d, sizes: '(min-width:1024px) 58vw, 100vw', eager: first, max: 2000, alt: block.settings.image_alt %}
             </picture>
+            {%- endif -%}
           </div>
           {%- if p != blank -%}
             <span class="hero__hotspot" style="left:{{ block.settings.hotspot_x }}%;top:{{ block.settings.hotspot_y }}%" aria-hidden="true"></span>
@@ -74,6 +78,7 @@
     { "type": "slide", "name": "Diapositive", "limit": 6, "settings": [
       { "type": "image_picker", "id": "image", "label": "Image desktop", "info": "Sinon : photo du produit mis en avant." },
       { "type": "image_picker", "id": "image_mobile", "label": "Image mobile (optionnelle)" },
+      { "type": "text", "id": "image_asset", "label": "…ou image fournie avec le thème", "info": "Nom de fichier dans assets (ex. banner-livraison.jpg), utilisé sans image ni produit." },
       { "type": "text", "id": "image_alt", "label": "Texte alternatif de l’image" },
       { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Nouvelle collection" },
       { "type": "inline_richtext", "id": "title", "label": "Titre (italique = mot mis en valeur, sans point final)", "default": "Le design qui <em>transforme</em> votre intérieur" },

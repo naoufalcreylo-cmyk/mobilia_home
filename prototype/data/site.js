@@ -50,6 +50,12 @@ window.MOBILIA_SITE = {
       product: 'salon-aura-canape-d-angle-design', hotspot: { x: 47, y: 56 },
       primary: { label: 'Découvrir la collection', href: 'collection.html?c=nouvelle-collection-1' },
       secondary: { label: 'Voir nos salons', href: 'collection.html?c=salons-d-angle-sur-mesure' } },
+    /* Owner banner (Dec 2026): no product tag, the photo is the owner's own visual */
+    { eyebrow: 'Livraison et montage partout au Maroc', title: 'Livré et monté <em>chez vous</em>',
+      text: 'Commandez en ligne ou en showroom : livraison express sous 48h et montage gratuit par nos menuisiers',
+      image: 'assets/img/banner-livraison.jpg', imageSize: [1344, 1170],
+      primary: { label: 'La livraison', href: 'service.html?s=livraison-express' },
+      secondary: { label: 'Le montage gratuit', href: 'service.html?s=montage-gratuit' } },
     { eyebrow: 'Séjour et salle à manger', title: 'Recevoir autour d’une <em>belle</em> table',
       text: 'Tables à manger, chaises et buffets en bois massif, livrés et montés par nos menuisiers',
       product: 'table-a-manger-ronde-avec-6-chaises', hotspot: { x: 50, y: 56 },
@@ -84,21 +90,6 @@ window.MOBILIA_SITE = {
 
   /* Extra category cards in the "Aménagez chaque espace" rail (real collections) */
   roomsExtra: ['canape-sofa', 'table-basse-1', 'fauteuil-1', 'chaises-1', 'meuble-tv-1'],
-
-  /* Banner supplied by the owner (Dec 2026): delivery + assembly everywhere in Morocco */
-  delivery: {
-    eyebrow: 'Livraison et montage',
-    title: 'Partout au <em>Maroc</em>',
-    text: 'Commandez en ligne ou en showroom : nous livrons vos meubles chez vous et nos menuisiers les montent gratuitement.',
-    image: 'assets/img/banner-livraison.jpg',
-    points: [
-      { i: 'truck', t: 'Livraison express sous 48h' },
-      { i: 'tool', t: 'Montage gratuit à domicile' },
-      { i: 'gift', t: 'Livraison offerte dès 2 500 Dh, dans un rayon de 25 km' },
-    ],
-    cta: { label: 'La livraison', href: 'service.html?s=livraison-express' },
-    cta2: { label: 'Le montage gratuit', href: 'service.html?s=montage-gratuit' },
-  },
 
   campaign: {
     eyebrow: 'Offres du moment',

@@ -14,7 +14,7 @@ const blocks = (type, list, map) => {
   list.forEach((x, i) => { const id = `${type}_${i + 1}`; b[id] = { type, settings: map(x, i) }; order.push(id); });
   return { blocks: b, block_order: order };
 };
-const href = h => h.replace(/^collection\.html\?c=/, 'shopify://collections/').replace(/^index\.html/, '/').replace(/^#/, '/#');
+const href = h => h.replace(/^collection\.html\?c=/, 'shopify://collections/').replace(/^index\.html/, '/').replace(/^#/, '/#').replace(/^service\.html\?s=/, '/pages/');
 const strip = s => s.replace(/<[^>]+>/g, '');
 
 // Homepage (owner layout rules, Dec 2026): tight spacing, one-line titles without full stops, no product
@@ -37,7 +37,8 @@ const index = {
         eyebrow: h.eyebrow, title: h.title, text: h.text,
         cta1_label: h.primary.label, cta1_link: href(h.primary.href),
         cta2_label: h.secondary.label, cta2_link: href(h.secondary.href),
-        product: h.product, hotspot_x: h.hotspot.x, hotspot_y: h.hotspot.y,
+        product: h.product || '', hotspot_x: h.hotspot ? h.hotspot.x : 50, hotspot_y: h.hotspot ? h.hotspot.y : 56,
+        image_asset: h.image ? h.image.split('/').pop() : '',
         image_alt: strip(h.title),
       })),
     },
@@ -56,11 +57,6 @@ const index = {
     campaign: {
       type: 'campaign',
       settings: { background: 'latte', eyebrow: S.campaign.eyebrow, title: 'Les soldes', show_upto: true, panel_color: '#6E0712', text_color: '#FAF8F4', products: S.campaign.products, collection: 'super-deals', limit: Math.min(24, S.campaign.products.length), cta_label: S.campaign.cta.label, cta_link: 'shopify://collections/super-deals', list_name: 'campaign_soldes' },
-    },
-    delivery: {
-      type: 'delivery-banner',
-      settings: { eyebrow: S.delivery.eyebrow, title: S.delivery.title, text: S.delivery.text, image_asset: S.delivery.image.split('/').pop(), cta_label: S.delivery.cta.label, cta_link: '/pages/livraison-express', cta2_label: S.delivery.cta2.label, cta2_link: '/pages/montage-gratuit' },
-      ...blocks('point', S.delivery.points, p => ({ icon: p.i, text: p.t })),
     },
     story: {
       type: 'brand-story',
@@ -89,7 +85,7 @@ const index = {
       ...blocks('question', S.faq, f => ({ question: f.q, answer: `<p>${f.a}</p>` })),
     },
   },
-  order: ['hero', 'trust', 'rooms', 'campaign', 'delivery', 'story', 'looks', 'project', 'services', 'faq'],
+  order: ['hero', 'trust', 'rooms', 'campaign', 'story', 'looks', 'project', 'services', 'faq'],
 };
 
 const product = {
