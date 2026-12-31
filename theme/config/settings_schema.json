@@ -19,12 +19,12 @@
   {
     "name": "Contact & WhatsApp",
     "settings": [
-      { "type": "text", "id": "whatsapp_number", "label": "Numéro WhatsApp (format international, sans +)", "default": "212661430645" },
-      { "type": "text", "id": "whatsapp_display", "label": "Numéro WhatsApp affiché", "default": "06 61 43 06 45" },
+      { "type": "text", "id": "whatsapp_number", "label": "Numéro WhatsApp (format international, sans +)", "default": "212661054742" },
+      { "type": "text", "id": "whatsapp_display", "label": "Numéro WhatsApp affiché", "default": "06 61 05 47 42" },
       { "type": "textarea", "id": "help_message", "label": "Message WhatsApp « Besoin d’aide ? »", "default": "Bonjour Mobilia, j’ai besoin d’aide." },
       { "type": "checkbox", "id": "show_help_button", "label": "Bouton flottant « Besoin d’aide ? » (hors fiche produit)", "default": true },
-      { "type": "text", "id": "phone_display", "label": "Téléphone service client (affiché)", "default": "06 61 43 06 45" },
-      { "type": "text", "id": "phone_e164", "label": "Téléphone service client (format +212…)", "default": "+212661430645" },
+      { "type": "text", "id": "phone_display", "label": "Téléphone service client (affiché)", "default": "06 61 05 47 42" },
+      { "type": "text", "id": "phone_e164", "label": "Téléphone service client (format +212…)", "default": "+212661054742" },
       { "type": "text", "id": "contact_email", "label": "E-mail de contact", "default": "direction@mobilia.ma" }
     ]
   },

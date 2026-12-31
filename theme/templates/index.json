@@ -592,7 +592,7 @@
           "settings": {
             "icon": "chat",
             "title": "À votre écoute",
-            "text": "Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.",
+            "text": "Une question, une réclamation ? Notre service client répond au 06 61 05 47 42 et sur WhatsApp.",
             "tone": "stone",
             "link": "/pages/service-client"
           }
@@ -689,7 +689,7 @@
           "type": "question",
           "settings": {
             "question": "Comment faire une réclamation ?",
-            "answer": "<p>Notre service client est à votre écoute au 06 61 43 06 45 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.</p>"
+            "answer": "<p>Notre service client est à votre écoute au 06 61 05 47 42 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.</p>"
           }
         }
       },

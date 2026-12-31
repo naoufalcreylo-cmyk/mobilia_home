@@ -4,9 +4,9 @@
    anything Mobilia has not published (e.g. opening hours) is left null and hidden in the UI. */
 window.MOBILIA_SITE = {
   shopUrl: 'https://mobilia.ma',
-  whatsapp: '212661430645',
+  whatsapp: '212661054742',
   email: 'direction@mobilia.ma',
-  phone: { label: '06 61 43 06 45', tel: '+212661430645' },
+  phone: { label: '06 61 05 47 42', tel: '+212661054742' },
 
   /* One message only: the sale, shown in mustard bold (computed ceiling, see {superDealsMax}) */
   announcements: [
@@ -14,14 +14,14 @@ window.MOBILIA_SITE = {
   ],
   stores: [
     { id: 'bourgogne', city: 'Casablanca', name: 'Bourgogne', tag: 'Showroom',
-      address: 'Av. Dr Med Sijilmassi (ex av. du Phare), Bourgogne', phones: ['06 61 43 06 45', '0522 20 27 79'], hours: null,
+      address: 'Av. Dr Med Sijilmassi (ex av. du Phare), Bourgogne', phones: ['06 61 05 47 42', '0522 20 27 79'], hours: null,
       page: 'https://mobilia.ma/pages/nos-magasins-bourgogne-casablanca' },
     { id: 'ghandi', city: 'Casablanca', name: 'Boulevard Ghandi', tag: 'Showroom',
-      address: '230, Boulevard Ghandi', phones: ['06 61 43 06 45'], hours: null },
+      address: '230, Boulevard Ghandi', phones: ['06 61 05 47 42'], hours: null },
     { id: 'roches-noires', city: 'Casablanca', name: 'Roches Noires', tag: 'Outlet',
-      address: '315, Av. Ambassadeur Ben Aicha, Quartier Roches Noires', phones: ['06 61 43 06 45'], hours: null },
+      address: '315, Av. Ambassadeur Ben Aicha, Quartier Roches Noires', phones: ['06 61 05 47 42'], hours: null },
     { id: 'agdal', city: 'Rabat', name: 'Agdal', tag: 'Showroom',
-      address: '15, Avenue Hassan II, Résidence Meriam, Agdal', phones: ['06 61 43 06 45'], hours: null },
+      address: '15, Avenue Hassan II, Résidence Meriam, Agdal', phones: ['06 61 05 47 42'], hours: null },
   ],
 
   social: [
@@ -175,7 +175,7 @@ window.MOBILIA_SITE = {
     { id: 'credit-gratuit', tone: 'sand', faq: [4, 3], icon: 'card', t: 'Crédit gratuit', d: 'Crédits gratuits ou classiques à taux très intéressants, avec des organismes de crédit de renom.' },
     { id: 'sur-mesure', tone: 'cocoa', faq: [5, 3], icon: 'ruler', t: 'Sur mesure', d: 'Salons d’angle et packs chambre personnalisables : dimensions, coloris, tissus anti-taches.' },
     { id: 'my-wishlist', tone: 'linen', faq: [], icon: 'gift', t: 'My Wishlist', d: 'Mariage, naissance, anniversaire : ouvrez votre liste et profitez de −5 % sur les achats de vos proches, et d’un bon cadeau surprise.' },
-    { id: 'service-client', tone: 'stone', faq: [9, 8], icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 43 06 45 et sur WhatsApp.' },
+    { id: 'service-client', tone: 'stone', faq: [9, 8], icon: 'chat', t: 'À votre écoute', d: 'Une question, une réclamation ? Notre service client répond au 06 61 05 47 42 et sur WhatsApp.' },
   ],
 
   journal: [
@@ -204,7 +204,7 @@ window.MOBILIA_SITE = {
     { q: 'Puis-je voir les meubles avant d’acheter ?', a: 'Oui. Nos showrooms de Casablanca (Bourgogne, Boulevard Ghandi, Roches Noires) et de Rabat (Agdal) vous accueillent. Certains modèles sont disponibles à l’essai au showroom Bourgogne.' },
     { q: 'Proposez-vous un conseil en décoration ?', a: 'Oui, avec Home Décor : nos experts en décoration vous écoutent, vous conseillent et vous accompagnent dans la réalisation de vos projets. Un service adapté à tous les budgets.' },
     { q: 'Comment retourner un article ?', a: 'Pour être éligible à un retour, l’article doit être dans l’état où vous l’avez reçu, inutilisé, dans son emballage d’origine et accompagné de la preuve d’achat. Les articles soldés et les produits sur mesure ne peuvent pas être retournés. Contactez-nous à direction@mobilia.ma pour toute demande.' },
-    { q: 'Comment faire une réclamation ?', a: 'Notre service client est à votre écoute au 06 61 43 06 45 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.' },
+    { q: 'Comment faire une réclamation ?', a: 'Notre service client est à votre écoute au 06 61 05 47 42 et sur WhatsApp (service réclamation). Inspectez votre commande à la réception et contactez-nous immédiatement en cas de défaut.' },
   ],
 
   /* Rules for "Complétez votre intérieur" (in Shopify: product metafield mobilia.complements,
